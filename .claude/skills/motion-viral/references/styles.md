@@ -36,10 +36,19 @@ Vues relevées le 22/12/2026 (TikTok via recherche ; X via la page de classement
 | Drame sombre | @negu.story | 1,05 M | pluie, contre-jour rouge, yeux lumineux | À faire |
 | Dessin animé en coupe | @kemal.hibatullah (reproduit un format annoncé à 16 M) | 1,4 M | contour brun épais, sol en coupe, étiquette « Jour N » ; `s11` | Fait |
 | Et si… en 3D | @whatif.sim ; You Built It (58,6 M cumulés selon Subclip) | 2,2 M | question, personnage + mascotte, chiffres affichés | À faire |
-| Zoom infini | Zénon (@anxuanng) | 24 M | plan-séquence, règle graduée fixe au centre, échelle qui change de nom | À faire |
+| Zoom infini | Zénon (@anxuanng) | 24 M | niveaux emboîtés autour d'un seul point fixe ; `scenes/plus-pres.mjs`, voir plus bas | Fait |
 | Même sujet, époques différentes | Phare (@aollivier82) | 637 k | un cadrage fixe, balayage qui change le rendu (fil de fer, pixel, faible polygone, réaliste) | À faire |
 | Clip illustré trame | @donaldjewkes | 3,4 M | 4 encres, trame, grain papier, paroles soulignées | À faire |
 | Collage d'archives | @brivael | 637 k | papier, portraits détourés, tampons rouges | À faire |
+
+### Zoom infini : ce qui le fait marcher
+
+- Le portail suivant est centré sur **le même point fixe** à tous les niveaux : sinon la caméra change de direction à chaque passage et la coupe se sent.
+- Zoom exponentiel (`Z ** -u`), vitesse presque constante, avec une légère retenue à l'arrivée de chaque niveau.
+- Dessiner 5 niveaux à la fois (un derrière, quatre devant) : avec moins, un portail lointain apparaît noir.
+- Le niveau suivant doit **déjà être le décor** du précédent (la façade est la maison de la ville), pas une image collée.
+- Boucle : le dernier niveau est le premier. Tout mouvement ambiant (neige, regard) a une période qui divise la durée du film.
+- Au second passage, changer un détail (ici l'enfant lève les yeux et sourit) : c'est la chute, et la raison de revoir.
 
 ## D. L'emballage
 

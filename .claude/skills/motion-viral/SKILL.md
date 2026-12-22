@@ -12,6 +12,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 | Rendu voulu | Outil | Départ |
 |---|---|---|
 | Typo, formes, interface, données, dessin animé, particules, 3D stylisée | `motion/` (canvas Node, 60 i/s) | copier une scène de `motion/scenes/un-point.mjs` |
+| Zoom infini, boucle parfaite | `motion/` | copier `motion/scenes/plus-pres.mjs` (portails et niveaux) |
 | Personnages en blocs, décors, lumière réaliste | `blender/` (Cycles) | `blender/ombre.py` et ses décors |
 | Un objet réaliste dans un film 2D (chrome, verre) | Blender à fond transparent, incrusté | `blender/chrome.py` + `prepare()` dans `un-point.mjs` |
 

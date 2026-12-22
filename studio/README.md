@@ -8,6 +8,16 @@ Trois films, trois styles, un même moteur image par image (1080×1920). Le déc
 | Cent | Conte sombre 3D, visages manga, ouverture tournante | `films/cent.js` |
 | Ankou | Horreur folklorique 2D, fiche d'archive, karaoké | `films/ankou.js` |
 
+Deux autres moteurs, sans voix ni son (image et sous-titres seulement) :
+
+| Film | Style | Fichier |
+|---|---|---|
+| Un point | Démonstration de motion design, 15 scènes, 60 i/s | `../motion/scenes/un-point.mjs` |
+| Plus près | Zoom infini en boucle, conte sombre | `../motion/scenes/plus-pres.mjs` |
+| Ombre, version Blender | « Dans cette ville… » en Cycles | `../blender/ombre.py` |
+
+La méthode complète est dans `../.claude/skills/motion-viral/SKILL.md`.
+
 ## Refaire un film
 
 Prérequis : Node 22, ffmpeg, Playwright avec Chromium, Python avec numpy, accès à l'API ElevenLabs. Depuis `studio/`, après `npm install` :
