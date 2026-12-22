@@ -15,6 +15,7 @@ def image(f):
     p=f'{D}/{f:04d}.png';a=cv2.imread(p)
     if a is None:raise SystemExit('manque '+p)
     a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4)[...,::-1].astype(np.float32)/255
+    if f<82:l=a.max(2,keepdims=True);a=a*(np.maximum(l,1e-3)**(-.30*(1-l)))  # deux premiers plans a contre-jour : ombres relevees, hautes lumieres intactes
     a=a+.45*(a-cv2.GaussianBlur(a,(0,0),1.3));a=np.clip(a,0,1);q=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA);l=q.max(2,keepdims=True);h=q*np.clip((l-.74)/.26,0,1)**1.5;b=.5*cv2.GaussianBlur(h,(0,0),5)+.5*cv2.GaussianBlur(h,(0,0),22);b=cv2.resize(b,(W,H));a=1-(1-a)*(1-.34*np.clip(b,0,1))
     g=a.mean(2,keepdims=True);a=g+(a-g)*1.07;a=a*VIG+GR[f*5%8]*(1.1-g);t=f/FPS
     for d,e,m in T:
