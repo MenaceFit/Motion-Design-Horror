@@ -1,0 +1,417 @@
+[
+{
+"mot": "Dans",
+"debut": 0.0,
+"fin": 0.16
+},
+{
+"mot": "cette",
+"debut": 0.2,
+"fin": 0.32
+},
+{
+"mot": "ville,",
+"debut": 0.4,
+"fin": 0.88
+},
+{
+"mot": "plus",
+"debut": 0.96,
+"fin": 1.04
+},
+{
+"mot": "tu",
+"debut": 1.12,
+"fin": 1.2
+},
+{
+"mot": "as",
+"debut": 1.24,
+"fin": 1.28
+},
+{
+"mot": "de",
+"debut": 1.32,
+"fin": 1.36
+},
+{
+"mot": "secrets,",
+"debut": 1.44,
+"fin": 2.0
+},
+{
+"mot": "plus",
+"debut": 2.08,
+"fin": 2.16
+},
+{
+"mot": "ton",
+"debut": 2.24,
+"fin": 2.32
+},
+{
+"mot": "ombre",
+"debut": 2.4,
+"fin": 2.56
+},
+{
+"mot": "est",
+"debut": 2.6,
+"fin": 2.64
+},
+{
+"mot": "grande.",
+"debut": 2.72,
+"fin": 3.24
+},
+{
+"mot": "La",
+"debut": 3.28,
+"fin": 3.32
+},
+{
+"mot": "boulangère",
+"debut": 3.4,
+"fin": 3.88
+},
+{
+"mot": "cache",
+"debut": 4.0,
+"fin": 4.12
+},
+{
+"mot": "sa",
+"debut": 4.2,
+"fin": 4.28
+},
+{
+"mot": "recette.",
+"debut": 4.36,
+"fin": 4.95
+},
+{
+"mot": "Son",
+"debut": 5.03,
+"fin": 5.11
+},
+{
+"mot": "ombre",
+"debut": 5.19,
+"fin": 5.51
+},
+{
+"mot": "dépasse",
+"debut": 5.59,
+"fin": 5.83
+},
+{
+"mot": "le",
+"debut": 5.91,
+"fin": 5.95
+},
+{
+"mot": "trottoir.",
+"debut": 5.99,
+"fin": 6.61
+},
+{
+"mot": "Le",
+"debut": 6.65,
+"fin": 6.69
+},
+{
+"mot": "directeur",
+"debut": 6.77,
+"fin": 7.17
+},
+{
+"mot": "a",
+"debut": 7.21,
+"fin": 7.25
+},
+{
+"mot": "triché",
+"debut": 7.33,
+"fin": 7.65
+},
+{
+"mot": "aux",
+"debut": 7.73,
+"fin": 7.81
+},
+{
+"mot": "élections.",
+"debut": 7.97,
+"fin": 8.4
+},
+{
+"mot": "La",
+"debut": 8.48,
+"fin": 8.56
+},
+{
+"mot": "sienne",
+"debut": 8.64,
+"fin": 8.88
+},
+{
+"mot": "recouvre",
+"debut": 9.0,
+"fin": 9.44
+},
+{
+"mot": "toute",
+"debut": 9.48,
+"fin": 9.68
+},
+{
+"mot": "l'école.",
+"debut": 9.733,
+"fin": 10.24
+},
+{
+"mot": "Et",
+"debut": 10.28,
+"fin": 10.32
+},
+{
+"mot": "le",
+"debut": 10.36,
+"fin": 10.4
+},
+{
+"mot": "maire",
+"debut": 10.48,
+"fin": 10.72
+},
+{
+"mot": "Quand",
+"debut": 10.913,
+"fin": 11.02
+},
+{
+"mot": "il",
+"debut": 11.1,
+"fin": 11.26
+},
+{
+"mot": "sort,",
+"debut": 11.42,
+"fin": 11.77
+},
+{
+"mot": "il",
+"debut": 11.85,
+"fin": 11.93
+},
+{
+"mot": "fait",
+"debut": 12.01,
+"fin": 12.09
+},
+{
+"mot": "nuit.",
+"debut": 12.17,
+"fin": 12.47
+},
+{
+"mot": "Moi,",
+"debut": 12.51,
+"fin": 12.977
+},
+{
+"mot": "j'ai",
+"debut": 13.003,
+"fin": 13.11
+},
+{
+"mot": "onze",
+"debut": 13.19,
+"fin": 13.35
+},
+{
+"mot": "ans.",
+"debut": 13.43,
+"fin": 13.66
+},
+{
+"mot": "Mon",
+"debut": 13.74,
+"fin": 13.82
+},
+{
+"mot": "ombre",
+"debut": 13.9,
+"fin": 14.14
+},
+{
+"mot": "tient",
+"debut": 14.22,
+"fin": 14.46
+},
+{
+"mot": "sous",
+"debut": 14.487,
+"fin": 14.54
+},
+{
+"mot": "mes",
+"debut": 14.62,
+"fin": 14.7
+},
+{
+"mot": "chaussures.",
+"debut": 14.74,
+"fin": 15.27
+},
+{
+"mot": "Mais",
+"debut": 15.35,
+"fin": 15.43
+},
+{
+"mot": "ce",
+"debut": 15.47,
+"fin": 15.51
+},
+{
+"mot": "matin,",
+"debut": 15.59,
+"fin": 16.123
+},
+{
+"mot": "elle",
+"debut": 16.177,
+"fin": 16.23
+},
+{
+"mot": "recouvrait",
+"debut": 16.31,
+"fin": 16.63
+},
+{
+"mot": "ma",
+"debut": 16.71,
+"fin": 16.79
+},
+{
+"mot": "maison.",
+"debut": 16.83,
+"fin": 17.29
+},
+{
+"mot": "Pourtant,",
+"debut": 17.343,
+"fin": 17.797
+},
+{
+"mot": "je",
+"debut": 17.823,
+"fin": 17.85
+},
+{
+"mot": "n'ai",
+"debut": 17.93,
+"fin": 18.09
+},
+{
+"mot": "aucun",
+"debut": 18.17,
+"fin": 18.33
+},
+{
+"mot": "secret.",
+"debut": 18.41,
+"fin": 18.97
+},
+{
+"mot": "J'ai",
+"debut": 19.01,
+"fin": 19.13
+},
+{
+"mot": "cherché",
+"debut": 19.17,
+"fin": 19.53
+},
+{
+"mot": "partout.",
+"debut": 19.65,
+"fin": 20.1
+},
+{
+"mot": "Alors",
+"debut": 20.14,
+"fin": 20.34
+},
+{
+"mot": "j'ai",
+"debut": 20.42,
+"fin": 20.5
+},
+{
+"mot": "levé",
+"debut": 20.58,
+"fin": 20.74
+},
+{
+"mot": "la",
+"debut": 20.78,
+"fin": 20.82
+},
+{
+"mot": "main.",
+"debut": 20.9,
+"fin": 21.21
+},
+{
+"mot": "L'ombre,",
+"debut": 21.25,
+"fin": 21.85
+},
+{
+"mot": "elle,",
+"debut": 21.93,
+"fin": 22.25
+},
+{
+"mot": "n'a",
+"debut": 22.303,
+"fin": 22.41
+},
+{
+"mot": "pas",
+"debut": 22.45,
+"fin": 22.49
+},
+{
+"mot": "bougé.",
+"debut": 22.57,
+"fin": 22.97
+},
+{
+"mot": "Ce",
+"debut": 23.01,
+"fin": 23.05
+},
+{
+"mot": "n'était",
+"debut": 23.13,
+"fin": 23.37
+},
+{
+"mot": "pas",
+"debut": 23.41,
+"fin": 23.45
+},
+{
+"mot": "la",
+"debut": 23.49,
+"fin": 23.53
+},
+{
+"mot": "mienne.",
+"debut": 23.61,
+"fin": 24.01
+}
+]

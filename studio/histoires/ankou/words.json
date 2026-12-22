@@ -1,0 +1,432 @@
+[
+{
+"mot": "Si",
+"debut": 0.0,
+"fin": 0.16
+},
+{
+"mot": "tu",
+"debut": 0.24,
+"fin": 0.32
+},
+{
+"mot": "entends",
+"debut": 0.4,
+"fin": 0.64
+},
+{
+"mot": "l'essieu",
+"debut": 0.68,
+"fin": 0.96
+},
+{
+"mot": "grincer,",
+"debut": 1.04,
+"fin": 1.76
+},
+{
+"mot": "quelqu'un",
+"debut": 1.88,
+"fin": 2.16
+},
+{
+"mot": "va",
+"debut": 2.24,
+"fin": 2.32
+},
+{
+"mot": "mourir.",
+"debut": 2.4,
+"fin": 2.8
+},
+{
+"mot": "S'il",
+"debut": 3.06,
+"fin": 3.22
+},
+{
+"mot": "s'arrête,",
+"debut": 3.3,
+"fin": 3.94
+},
+{
+"mot": "c'est",
+"debut": 3.993,
+"fin": 4.1
+},
+{
+"mot": "devant",
+"debut": 4.18,
+"fin": 4.34
+},
+{
+"mot": "chez",
+"debut": 4.42,
+"fin": 4.5
+},
+{
+"mot": "toi.",
+"debut": 4.62,
+"fin": 4.82
+},
+{
+"mot": "En",
+"debut": 4.98,
+"fin": 5.06
+},
+{
+"mot": "Bretagne,",
+"debut": 5.14,
+"fin": 5.78
+},
+{
+"mot": "on",
+"debut": 5.82,
+"fin": 5.86
+},
+{
+"mot": "l'appelle",
+"debut": 5.9,
+"fin": 6.26
+},
+{
+"mot": "l'Ankou.",
+"debut": 6.34,
+"fin": 6.9
+},
+{
+"mot": "On",
+"debut": 7.08,
+"fin": 7.16
+},
+{
+"mot": "raconte",
+"debut": 7.24,
+"fin": 7.56
+},
+{
+"mot": "que",
+"debut": 7.6,
+"fin": 7.64
+},
+{
+"mot": "le",
+"debut": 7.72,
+"fin": 7.8
+},
+{
+"mot": "dernier",
+"debut": 7.88,
+"fin": 8.12
+},
+{
+"mot": "mort",
+"debut": 8.2,
+"fin": 8.36
+},
+{
+"mot": "de",
+"debut": 8.4,
+"fin": 8.44
+},
+{
+"mot": "l'année",
+"debut": 8.52,
+"fin": 8.76
+},
+{
+"mot": "prend",
+"debut": 8.84,
+"fin": 9.0
+},
+{
+"mot": "sa",
+"debut": 9.08,
+"fin": 9.16
+},
+{
+"mot": "place,",
+"debut": 9.24,
+"fin": 9.87
+},
+{
+"mot": "et",
+"debut": 9.95,
+"fin": 10.03
+},
+{
+"mot": "conduit",
+"debut": 10.11,
+"fin": 10.35
+},
+{
+"mot": "la",
+"debut": 10.39,
+"fin": 10.43
+},
+{
+"mot": "charrette",
+"debut": 10.51,
+"fin": 10.83
+},
+{
+"mot": "jusqu'à",
+"debut": 10.91,
+"fin": 11.15
+},
+{
+"mot": "l'hiver",
+"debut": 11.177,
+"fin": 11.39
+},
+{
+"mot": "suivant.",
+"debut": 11.47,
+"fin": 11.87
+},
+{
+"mot": "Ce",
+"debut": 12.13,
+"fin": 12.21
+},
+{
+"mot": "soir,",
+"debut": 12.29,
+"fin": 12.85
+},
+{
+"mot": "c'est",
+"debut": 12.877,
+"fin": 12.93
+},
+{
+"mot": "le",
+"debut": 13.01,
+"fin": 13.09
+},
+{
+"mot": "trente",
+"debut": 13.17,
+"fin": 13.33
+},
+{
+"mot": "et",
+"debut": 13.41,
+"fin": 13.437
+},
+{
+"mot": "un",
+"debut": 13.463,
+"fin": 13.49
+},
+{
+"mot": "décembre.",
+"debut": 13.57,
+"fin": 14.13
+},
+{
+"mot": "Et",
+"debut": 14.28,
+"fin": 14.36
+},
+{
+"mot": "cette",
+"debut": 14.4,
+"fin": 14.6
+},
+{
+"mot": "année,",
+"debut": 14.72,
+"fin": 15.0
+},
+{
+"mot": "au",
+"debut": 15.04,
+"fin": 15.08
+},
+{
+"mot": "village,",
+"debut": 15.16,
+"fin": 15.87
+},
+{
+"mot": "personne",
+"debut": 16.03,
+"fin": 16.27
+},
+{
+"mot": "n'est",
+"debut": 16.31,
+"fin": 16.43
+},
+{
+"mot": "mort.",
+"debut": 16.55,
+"fin": 16.825
+},
+{
+"mot": "Mamie",
+"debut": 16.94,
+"fin": 17.26
+},
+{
+"mot": "a",
+"debut": 17.3,
+"fin": 17.34
+},
+{
+"mot": "fermé",
+"debut": 17.42,
+"fin": 17.66
+},
+{
+"mot": "les",
+"debut": 17.7,
+"fin": 17.74
+},
+{
+"mot": "volets.",
+"debut": 17.78,
+"fin": 18.155
+},
+{
+"mot": "Vingt-trois",
+"debut": 18.35,
+"fin": 18.67
+},
+{
+"mot": "heures",
+"debut": 18.75,
+"fin": 18.91
+},
+{
+"mot": "cinquante-huit.",
+"debut": 18.95,
+"fin": 19.8
+},
+{
+"mot": "On",
+"debut": 19.84,
+"fin": 19.88
+},
+{
+"mot": "a",
+"debut": 19.96,
+"fin": 20.0
+},
+{
+"mot": "entendu",
+"debut": 20.04,
+"fin": 20.36
+},
+{
+"mot": "l'essieu.",
+"debut": 20.4,
+"fin": 20.84
+},
+{
+"mot": "Puis,",
+"debut": 21.08,
+"fin": 21.48
+},
+{
+"mot": "plus",
+"debut": 21.64,
+"fin": 21.72
+},
+{
+"mot": "rien.",
+"debut": 21.8,
+"fin": 22.12
+},
+{
+"mot": "J'ai",
+"debut": 22.29,
+"fin": 22.37
+},
+{
+"mot": "regardé",
+"debut": 22.45,
+"fin": 22.77
+},
+{
+"mot": "par",
+"debut": 22.85,
+"fin": 22.93
+},
+{
+"mot": "la",
+"debut": 23.01,
+"fin": 23.09
+},
+{
+"mot": "fente.",
+"debut": 23.13,
+"fin": 23.49
+},
+{
+"mot": "La",
+"debut": 23.72,
+"fin": 23.8
+},
+{
+"mot": "charrette",
+"debut": 23.88,
+"fin": 24.12
+},
+{
+"mot": "était",
+"debut": 24.2,
+"fin": 24.36
+},
+{
+"mot": "là.",
+"debut": 24.44,
+"fin": 24.6
+},
+{
+"mot": "Mais",
+"debut": 24.82,
+"fin": 24.9
+},
+{
+"mot": "le",
+"debut": 24.94,
+"fin": 24.98
+},
+{
+"mot": "siège",
+"debut": 25.06,
+"fin": 25.38
+},
+{
+"mot": "était",
+"debut": 25.5,
+"fin": 25.62
+},
+{
+"mot": "vide.",
+"debut": 25.78,
+"fin": 26.02
+},
+{
+"mot": "Il",
+"debut": 26.25,
+"fin": 26.33
+},
+{
+"mot": "était",
+"debut": 26.45,
+"fin": 26.57
+},
+{
+"mot": "déjà",
+"debut": 26.65,
+"fin": 26.81
+},
+{
+"mot": "entré.",
+"debut": 26.93,
+"fin": 27.37
+}
+]

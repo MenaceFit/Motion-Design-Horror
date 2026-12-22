@@ -1,0 +1,637 @@
+[
+{
+"mot": "Dans",
+"debut": 0.0,
+"fin": 0.16
+},
+{
+"mot": "cette",
+"debut": 0.2,
+"fin": 0.32
+},
+{
+"mot": "ville,",
+"debut": 0.4,
+"fin": 0.88
+},
+{
+"mot": "nous",
+"debut": 0.907,
+"fin": 0.96
+},
+{
+"mot": "devons",
+"debut": 1.04,
+"fin": 1.36
+},
+{
+"mot": "toujours",
+"debut": 1.413,
+"fin": 1.76
+},
+{
+"mot": "être",
+"debut": 1.88,
+"fin": 2.0
+},
+{
+"mot": "exactement",
+"debut": 2.24,
+"fin": 2.72
+},
+{
+"mot": "cent.",
+"debut": 2.88,
+"fin": 3.27
+},
+{
+"mot": "Chaque",
+"debut": 3.31,
+"fin": 3.51
+},
+{
+"mot": "nuit,",
+"debut": 3.55,
+"fin": 3.99
+},
+{
+"mot": "à",
+"debut": 4.03,
+"fin": 4.07
+},
+{
+"mot": "minuit,",
+"debut": 4.15,
+"fin": 4.64
+},
+{
+"mot": "le",
+"debut": 4.72,
+"fin": 4.76
+},
+{
+"mot": "Compteur",
+"debut": 4.8,
+"fin": 5.12
+},
+{
+"mot": "vient",
+"debut": 5.16,
+"fin": 5.36
+},
+{
+"mot": "écouter",
+"debut": 5.44,
+"fin": 5.68
+},
+{
+"mot": "nos",
+"debut": 5.76,
+"fin": 5.84
+},
+{
+"mot": "cœurs.",
+"debut": 5.92,
+"fin": 6.38
+},
+{
+"mot": "S'il",
+"debut": 6.42,
+"fin": 6.54
+},
+{
+"mot": "y",
+"debut": 6.58,
+"fin": 6.62
+},
+{
+"mot": "en",
+"debut": 6.66,
+"fin": 6.7
+},
+{
+"mot": "a",
+"debut": 6.78,
+"fin": 6.86
+},
+{
+"mot": "un",
+"debut": 6.9,
+"fin": 6.94
+},
+{
+"mot": "de",
+"debut": 7.02,
+"fin": 7.1
+},
+{
+"mot": "trop,",
+"debut": 7.14,
+"fin": 7.66
+},
+{
+"mot": "il",
+"debut": 7.74,
+"fin": 7.82
+},
+{
+"mot": "l'emporte.",
+"debut": 7.9,
+"fin": 8.56
+},
+{
+"mot": "Cet",
+"debut": 8.66,
+"fin": 8.82
+},
+{
+"mot": "hiver,",
+"debut": 8.86,
+"fin": 9.46
+},
+{
+"mot": "je",
+"debut": 9.54,
+"fin": 9.62
+},
+{
+"mot": "suis",
+"debut": 9.66,
+"fin": 9.78
+},
+{
+"mot": "tombé",
+"debut": 9.82,
+"fin": 10.02
+},
+{
+"mot": "dans",
+"debut": 10.06,
+"fin": 10.18
+},
+{
+"mot": "le",
+"debut": 10.22,
+"fin": 10.26
+},
+{
+"mot": "lac",
+"debut": 10.34,
+"fin": 10.42
+},
+{
+"mot": "gelé.",
+"debut": 10.5,
+"fin": 11.08
+},
+{
+"mot": "Vingt",
+"debut": 11.12,
+"fin": 11.24
+},
+{
+"mot": "minutes",
+"debut": 11.32,
+"fin": 11.64
+},
+{
+"mot": "sous",
+"debut": 11.667,
+"fin": 11.72
+},
+{
+"mot": "la",
+"debut": 11.8,
+"fin": 11.84
+},
+{
+"mot": "glace.",
+"debut": 11.88,
+"fin": 12.28
+},
+{
+"mot": "Tout",
+"debut": 12.43,
+"fin": 12.51
+},
+{
+"mot": "le",
+"debut": 12.59,
+"fin": 12.63
+},
+{
+"mot": "monde",
+"debut": 12.67,
+"fin": 12.83
+},
+{
+"mot": "a",
+"debut": 12.87,
+"fin": 12.91
+},
+{
+"mot": "crié",
+"debut": 13.03,
+"fin": 13.177
+},
+{
+"mot": "au",
+"debut": 13.203,
+"fin": 13.23
+},
+{
+"mot": "miracle.",
+"debut": 13.31,
+"fin": 13.8
+},
+{
+"mot": "Et",
+"debut": 13.88,
+"fin": 13.96
+},
+{
+"mot": "puis",
+"debut": 14.04,
+"fin": 14.28
+},
+{
+"mot": "ma",
+"debut": 14.55,
+"fin": 14.63
+},
+{
+"mot": "petite",
+"debut": 14.71,
+"fin": 14.95
+},
+{
+"mot": "sœur",
+"debut": 14.99,
+"fin": 15.11
+},
+{
+"mot": "est",
+"debut": 15.19,
+"fin": 15.23
+},
+{
+"mot": "née.",
+"debut": 15.27,
+"fin": 15.59
+},
+{
+"mot": "Cent",
+"debut": 15.67,
+"fin": 15.83
+},
+{
+"mot": "un.",
+"debut": 15.99,
+"fin": 16.27
+},
+{
+"mot": "Papi",
+"debut": 16.35,
+"fin": 16.51
+},
+{
+"mot": "a",
+"debut": 16.59,
+"fin": 16.643
+},
+{
+"mot": "mis",
+"debut": 16.697,
+"fin": 16.75
+},
+{
+"mot": "son",
+"debut": 16.83,
+"fin": 16.91
+},
+{
+"mot": "manteau.",
+"debut": 16.99,
+"fin": 17.31
+},
+{
+"mot": "Je",
+"debut": 17.543,
+"fin": 17.57
+},
+{
+"mot": "suis",
+"debut": 17.65,
+"fin": 17.81
+},
+{
+"mot": "vieux,",
+"debut": 17.89,
+"fin": 18.21
+},
+{
+"mot": "Noé.",
+"debut": 18.29,
+"fin": 18.61
+},
+{
+"mot": "Mais",
+"debut": 18.773,
+"fin": 18.8
+},
+{
+"mot": "à",
+"debut": 18.84,
+"fin": 18.88
+},
+{
+"mot": "minuit,",
+"debut": 18.96,
+"fin": 19.52
+},
+{
+"mot": "le",
+"debut": 19.56,
+"fin": 19.6
+},
+{
+"mot": "Compteur",
+"debut": 19.68,
+"fin": 19.92
+},
+{
+"mot": "était",
+"debut": 20.0,
+"fin": 20.24
+},
+{
+"mot": "déjà",
+"debut": 20.32,
+"fin": 20.48
+},
+{
+"mot": "dans",
+"debut": 20.52,
+"fin": 20.6
+},
+{
+"mot": "le",
+"debut": 20.64,
+"fin": 20.68
+},
+{
+"mot": "couloir.",
+"debut": 20.72,
+"fin": 21.21
+},
+{
+"mot": "Il",
+"debut": 21.27,
+"fin": 21.35
+},
+{
+"mot": "a",
+"debut": 21.39,
+"fin": 21.43
+},
+{
+"mot": "écouté",
+"debut": 21.47,
+"fin": 21.75
+},
+{
+"mot": "papi.",
+"debut": 21.79,
+"fin": 22.23
+},
+{
+"mot": "Maman.",
+"debut": 22.36,
+"fin": 22.87
+},
+{
+"mot": "Le",
+"debut": 22.97,
+"fin": 23.05
+},
+{
+"mot": "bébé.",
+"debut": 23.13,
+"fin": 23.45
+},
+{
+"mot": "Puis",
+"debut": 23.63,
+"fin": 23.79
+},
+{
+"mot": "moi.",
+"debut": 23.83,
+"fin": 24.11
+},
+{
+"mot": "Et",
+"debut": 24.21,
+"fin": 24.25
+},
+{
+"mot": "il",
+"debut": 24.29,
+"fin": 24.37
+},
+{
+"mot": "est",
+"debut": 24.41,
+"fin": 24.45
+},
+{
+"mot": "reparti.",
+"debut": 24.49,
+"fin": 24.93
+},
+{
+"mot": "Sur",
+"debut": 25.08,
+"fin": 25.16
+},
+{
+"mot": "la",
+"debut": 25.24,
+"fin": 25.32
+},
+{
+"mot": "place,",
+"debut": 25.52,
+"fin": 25.88
+},
+{
+"mot": "le",
+"debut": 25.92,
+"fin": 25.96
+},
+{
+"mot": "panneau",
+"debut": 26.04,
+"fin": 26.28
+},
+{
+"mot": "affichait",
+"debut": 26.36,
+"fin": 26.76
+},
+{
+"mot": "cent.",
+"debut": 26.84,
+"fin": 27.17
+},
+{
+"mot": "Toute",
+"debut": 27.25,
+"fin": 27.41
+},
+{
+"mot": "la",
+"debut": 27.45,
+"fin": 27.49
+},
+{
+"mot": "ville",
+"debut": 27.57,
+"fin": 27.73
+},
+{
+"mot": "a",
+"debut": 27.77,
+"fin": 27.81
+},
+{
+"mot": "fait",
+"debut": 27.85,
+"fin": 27.89
+},
+{
+"mot": "la",
+"debut": 27.93,
+"fin": 27.97
+},
+{
+"mot": "fête.",
+"debut": 28.05,
+"fin": 28.44
+},
+{
+"mot": "Sauf",
+"debut": 28.54,
+"fin": 28.78
+},
+{
+"mot": "moi.",
+"debut": 28.82,
+"fin": 29.08
+},
+{
+"mot": "Parce",
+"debut": 29.15,
+"fin": 29.31
+},
+{
+"mot": "que",
+"debut": 29.35,
+"fin": 29.39
+},
+{
+"mot": "le",
+"debut": 29.43,
+"fin": 29.47
+},
+{
+"mot": "Compteur",
+"debut": 29.55,
+"fin": 29.87
+},
+{
+"mot": "ne",
+"debut": 29.91,
+"fin": 29.95
+},
+{
+"mot": "se",
+"debut": 30.03,
+"fin": 30.11
+},
+{
+"mot": "trompe",
+"debut": 30.15,
+"fin": 30.43
+},
+{
+"mot": "jamais.",
+"debut": 30.51,
+"fin": 30.9
+},
+{
+"mot": "Alors",
+"debut": 30.98,
+"fin": 31.3
+},
+{
+"mot": "j'ai",
+"debut": 31.54,
+"fin": 31.7
+},
+{
+"mot": "posé",
+"debut": 31.82,
+"fin": 31.94
+},
+{
+"mot": "la",
+"debut": 31.98,
+"fin": 32.02
+},
+{
+"mot": "main",
+"debut": 32.1,
+"fin": 32.18
+},
+{
+"mot": "sur",
+"debut": 32.26,
+"fin": 32.34
+},
+{
+"mot": "ma",
+"debut": 32.38,
+"fin": 32.42
+},
+{
+"mot": "poitrine.",
+"debut": 32.5,
+"fin": 33.05
+},
+{
+"mot": "Et",
+"debut": 33.1,
+"fin": 33.18
+},
+{
+"mot": "je",
+"debut": 33.22,
+"fin": 33.26
+},
+{
+"mot": "n'ai",
+"debut": 33.3,
+"fin": 33.42
+},
+{
+"mot": "rien",
+"debut": 33.54,
+"fin": 33.66
+},
+{
+"mot": "senti.",
+"debut": 33.7,
+"fin": 34.22
+}
+]

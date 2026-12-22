@@ -1,0 +1,16 @@
+z=plan('il etait deja entre');r=f(85)-.03
+nappe('mus_ankou',[(0,-24),(m(0),-15),(m(18),-12),(m(19),-12),(m(58),-13),(m(65),-20),(m(67),-60),(m(68)-.1,-60),(m(73),-20),(m(77),-13),(z-.35,-12),(z-.25,-60),(r,-60),(r+.05,-13),(D-.32,-10),(D-.31,-80),(D,-80)],sous=4,boucle=False)
+nappe('vent',[(0,-15),(m(0),-20),(m(14),-22),(m(14)+.1,-40),(m(37),-40),(m(45),-22),(m(53),-34),(m(67),-30),(m(68),-20),(z-.3,-18),(z,-34),(D-.32,-30),(D-.31,-80),(D,-80)],sous=2)
+nappe('horloge',[(0,-80),(m(37)-.1,-80),(m(37),-20),(m(45)-.05,-20),(m(45),-80),(m(53)-.05,-80),(m(53),-18),(m(58),-9),(m(61),-15),(m(67)+.1,-13),(m(67)+.15,-80),(D,-80)],sous=1)
+fx('essieu',0,-2,dur=2.4,fin=.5);fx('essieu',m(4)-.1,-8,dur=1.6,fin=.5,vit=1.05);fx('essieu',plan('devant chez toi'),-7,dur=1.5,fin=.4,vit=.92)
+fx('craquement_bois',m(12),-5);fx('impact_coupe',plan('quelqu un va mourir'),-6,vit=.7);fx('os',plan('quelqu un va mourir')+.9,-9)
+fx('ombre_glisse',plan('carte de Bretagne'),-13,dur=1.4,fin=.5);fx('impact_coupe',plan('carte de Bretagne')+.8,-4,vit=.9)
+k=plan('fiche');fx('impact_revelation',k,-5,dur=1.8,fin=.9)
+for i in range(8):fx('panneau',k+.44+i*.09,-15,dur=.09,vit=1.5+.05*i,fin=.03)
+fx('impact_coupe',k+1.3,1,vit=.75)
+fx('cloche',plan('vitrail 1'),-11,dur=3.5,fin=1.5);fx('essieu',plan('vitrail 2')+.4,-10,dur=2,fin=.6)
+fx('cloche',plan('personne n est mort')+.1,-9,vit=.85,dur=3,fin=1.4)
+fx('volets',plan('mamie ferme les volets')+.27,0);fx('impact_coupe',plan('23 h 58'),-6)
+fx('essieu',plan('on a entendu l essieu')+.5,-3,dur=2.6,fin=.1,pan=-.3)          # coupe net : le silence qui suit est la peur
+fx('craquement_bois',m(68)-.05,-12);fx('souffle_nuque',m(81)+.6,-20,pan=.4)
+fx('craquement_bois',z+.05,-9,pan=.5);fx('impact_revelation',r-.02,2);fx('souffle_monstre',r+.6,-3,dur=2.4,fin=.1);fx('os',r+.7,-7)
