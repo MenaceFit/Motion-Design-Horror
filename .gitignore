@@ -2,5 +2,5 @@ node_modules/
 __pycache__/
 *.wav
 voix_brute.json
-studio/sorties/_*
+studio/sorties/
 work/
