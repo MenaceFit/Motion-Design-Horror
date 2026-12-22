@@ -1,8 +1,9 @@
 from commun import *
+OUV=dict(SOIR,ciel=['#ff9440','#f4683f','#8a4fb0','#2f3a9c'],sol=((-.10,.92,.40),'#ffb45e',6.4,.8),halo=('#ff8f3a',.35,.7),brume=('#e88a55',24,.9,.5),brume_s='#ff9a4a',amb=.8,expo=.26,contre=((.3,-.8,.6),'#ffd2ae',1.4),lampes=1.4)
 def zebre(b,y,x0=-2.8,x1=2.8):
     for i in range(6):b.box(.5,2.2,.012,mat('#f3efe4',.75,'asphalte',.8,.2,.3),(x0+.25+i*(x1-x0-.5)/5,y,.006),b=.003)
 def rue():
-    b=Bati();b.box(6.4,130,.1,mat('#5b5d69',.86,'asphalte',.8,.7,.35),(0,40,-.05),v=0)
+    b=Bati();b.box(6.4,130,.1,mat('#474a59',.30,'asphalte',.8,.45,.35,coat=.55),(0,40,-.05),v=0)
     for i in range(34):b.box(.13,1.5,.012,mat('#f7cf5a',.7,'asphalte',.8,.2,.3),(0,-9+i*3.2,.006),b=.003) if abs(-9+i*3.2-9)>1.8 else 0
     zebre(b,9);zebre(b,40)
     for s in(-1,1):
@@ -47,12 +48,12 @@ def rue():
             for q in statiques:q.visible_shadow=False
         return f
     TR=dict(gars=(-.7,-1.2,1),bleu=(1.5,2.6,2.6),dame=(-2.4,4.6,1.4),vieux=(4.7,6.5,1.7),brune=(-4.6,7.6,.8));Z=lambda x:.13 if abs(x)>3.3 else 0
-    def gens(t,f,L):
-        for k,q in P.items():x,y,h=TR[k];q.pose((x,y-t*.75,Z(x)),0,t,t*6.2+x,br=((0,.04),(0,.04)),tete=(0,.15*math.sin(t+x),0));q.mine(next(iter(q.f)),f);O[k].suit(h,L['sol'][0])
-    def p1(u,s,t,f):gens(t,f,SOIR);cadre((mix(1.3,.5,u),mix(-10.5,-8.2,u),mix(10.5,5.2,outC(u))),(mix(.2,0,u),mix(5,7,u),mix(.6,1.6,u)),54,.02,f=8,t=t)
-    def p2(u,s,t,f):q=P['gars'];q.pose((-.1,1.6-s*.55,0),.12,t,t*6.6,tete=(-.28*ss(.35,.6,u),.3*ss(.35,.6,u),0),br=((0,.05),(0,.05)));q.mine('inquiet' if u>.38 else 'sourire',f);O['gars'].suit(mix(.8,3.0,back(ss(.05,.62,u))),SOIR['sol'][0],.4);cadre((mix(.9,.35,u),mix(-4.6,-5.4,u),mix(2.3,3.5,u)),(0,1.0,mix(.75,.3,u)),46,f=5,t=t);secoue(s,.62,.05)
+    def gens(t,f,L,g=1.):
+        for k,q in P.items():x,y,h=TR[k];q.pose((x,y-t*.75,Z(x)),0,t,t*6.2+x,br=((0,.04),(0,.04)),tete=(0,.15*math.sin(t+x),0));q.mine(next(iter(q.f)),f);O[k].suit(h*g,L['sol'][0])
+    def p1(u,s,t,f):gens(t,f,OUV);cadre((mix(1.5,.35,u),mix(-9.4,-7.6,u),mix(4.6,1.75,outC(u))),(mix(.1,0,u),mix(6,8,u),mix(1.0,2.5,u)),58,.02,f=8,t=t)
+    def p2(u,s,t,f):q=P['gars'];q.pose((-.1,1.6-s*.55,0),.12,t,t*6.6,tete=(-.28*ss(.35,.6,u),.3*ss(.35,.6,u),0),br=((0,.05),(0,.05)));q.mine('inquiet' if u>.38 else 'sourire',f);O['gars'].suit(mix(.8,3.0,back(ss(.05,.62,u))),OUV['sol'][0],.4);cadre((mix(.9,.35,u),mix(-4.6,-5.4,u),mix(2.3,3.5,u)),(0,1.0,mix(.75,.3,u)),46,f=5,t=t);secoue(s,.62,.05)
     def p3(u,s,t,f):k=back(ss(.4,.6,u));B.pose((-4.5,-2.3,.13),.42,t,br=((mix(1.55,-.5,k),mix(.12,.25,k)),(1.15,.05)),tete=(.03,mix(0,-.35,k),.05));B.mine('sourire' if u<.42 else 'coin',f);BO.suit(1,JOUR['sol'][0]);cadre((mix(-2.6,-2.85,u),mix(-6.3,-5.85,u),mix(1.6,1.54,u)),(-4.45,-2.3,1.2),32,.015,f=2.2,t=t)
     SP=((-.93,-.1,.42),)
     def p4(u,s,t,f):B.pose((-4.75,-1.6,.13),PI/2-.5,t,br=((.2,.1),(1.15,.05)),tete=(0,-.2,0));B.mine('coin',f);BO.suit(mix(.8,3.6,back(ss(0,.5,u))),SP[0],.42);cadre((mix(1.7,2.1,u),mix(-6.6,-7.3,u),mix(3.6,4.3,u)),(mix(-4.0,-3.2,u),-1.4,.7),50,-.02,f=6,t=t);secoue(s,.7,.05)
     J2=dict(JOUR,sol=(SP[0],'#ffe2b4',5,1.))
-    return ob,[('r1',0,m(8)+.07,SOIR,on([*P.values(),*O.values()]),p1),('r2',m(8)+.07,m(13)+.07,SOIR,on([P['gars'],O['gars']]),p2),('r3',m(13)+.07,m(18)+.07,dict(JOUR,sol=((.75,-.75,.62),'#ffe9c4',4.6,1.5)),on([B,BO]),p3),('r4',m(18)+.07,m(23)+.07,J2,nues([B,BO]),p4)]
+    return ob,[('r1',0,m(8)+.07,OUV,on([*P.values(),*O.values()]),p1),('r2',m(8)+.07,m(13)+.07,OUV,on([P['gars'],O['gars']]),p2),('r3',m(13)+.07,m(18)+.07,dict(JOUR,sol=((.75,-.75,.62),'#ffe9c4',4.6,1.5)),on([B,BO]),p3),('r4',m(18)+.07,m(23)+.07,J2,nues([B,BO]),p4)]
