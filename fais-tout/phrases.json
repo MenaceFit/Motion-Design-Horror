@@ -1,0 +1,12 @@
+[
+ {"id":"01-noel-absent","fond":"neige","texte":"Fais tout si quelqu'un va te *manquer* à Noël.","mot":"son prénom"},
+ {"id":"02-noel-maman","fond":"neige","texte":"Fais tout si ta *maman* mérite le plus beau Noël.","mot":"maman"},
+ {"id":"03-noel-famille","fond":"neige","texte":"Fais tout si ta *famille* est ton plus beau cadeau.","mot":"famille"},
+ {"id":"04-2027-ton-annee","fond":"rose","texte":"2027 sera *ton année*. Fais tout.","mot":"je prends"},
+ {"id":"05-2027-sante","fond":"feux","texte":"Fais tout si tu veux être en *bonne santé* en 2027.","mot":"santé"},
+ {"id":"06-2027-dieu","fond":"ciel","texte":"Si *Dieu* t'a gardé debout en 2026, fais tout.","mot":"amen"},
+ {"id":"07-2027-famille","fond":"feux","texte":"Fais tout si tu souhaites une belle année 2027 à *ta famille*.","mot":"famille"},
+ {"id":"08-2027-repare","fond":"rouge","texte":"2026 t'a fait mal. Fais tout pour que 2027 *répare tout*.","mot":"je prends"},
+ {"id":"09-2027-triple","fond":"feux","texte":"Santé. Argent. Amour. Fais tout si tu veux *les trois* en 2027.","mot":"les trois"},
+ {"id":"10-2027-benie","fond":"ciel","texte":"Fais tout si tu confies ton année 2027 à *Dieu*.","mot":"amen"}
+]
