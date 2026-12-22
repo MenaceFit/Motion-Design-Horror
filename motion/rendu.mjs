@@ -1,9 +1,9 @@
 // node rendu.mjs <film.mjs> <sortie.mp4> [ips=60] [sous=8] [procs=3] [t0 t1]   |   node rendu.mjs <film.mjs> planche.jpg t,t,t   |   node rendu.mjs <film.mjs> image.png t
-// Flou de mouvement : moyenne de `sous` dessins repartis sur 180 degres d'obturateur. Grain fixe par image, tres leger.
+// Flou de mouvement : moyenne de `sous` dessins repartis sur 180 degres d'obturateur, de t a t+1/2 image : ne chevauche jamais une coupe. Grain fixe par image, tres leger.
 import {spawn,execFileSync} from 'node:child_process';import fs from 'node:fs';import path from 'node:path';import {createCanvas,W,H,alea} from './moteur.mjs'
 const [,,film,out,...r]=process.argv;const F=await import(path.resolve(film));if(F.charge)await F.charge()
 const cv=createCanvas(W,H),x=cv.getContext('2d'),acc=new Uint16Array(W*H*4),R=alea(5),GN=1<<20,grain=new Float32Array(GN);for(let i=0;i<GN;i++)grain[i]=(R()+R()+R()-1.5)*(F.grain??5)
-export function image(t,sous,ips=60){acc.fill(0);for(let k=0;k<sous;k++){const q=Math.max(0,t+(k/sous-.5)*.5/ips*(F.obturateur??1));x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';x.save();F.dessine(x,F.sansFlou?.(t)?t:q,t);x.restore();const d=cv.data();for(let i=0;i<acc.length;i++)acc[i]+=d[i]}
+export function image(t,sous,ips=60){acc.fill(0);for(let k=0;k<sous;k++){const q=Math.max(0,t+k/sous*.5/ips*(F.obturateur??1));x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';x.save();F.dessine(x,F.sansFlou?.(t)?t:q,t);x.restore();const d=cv.data();for(let i=0;i<acc.length;i++)acc[i]+=d[i]}
   const o=Buffer.allocUnsafe(W*H*3),g0=Math.floor(alea(Math.round(t*ips))()*GN);for(let i=0,j=0,g=g0;i<acc.length;i+=4,j+=3){const n=grain[g++&GN-1]+.5;for(let c=0;c<3;c++){const v=acc[i+c]/sous+n;o[j+c]=v<0?0:v>255?255:v}}return o}
 const ff=(e,s)=>{const p=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',`${W}x${H}`,...e,'-i','-',...s]);p.stderr.pipe(process.stderr);return p}
 const ecris=(p,b)=>new Promise(k=>p.stdin.write(b)?k():p.stdin.once('drain',k)),fin=p=>new Promise((k,n)=>{p.on('close',c=>c?n(c):k());p.stdin.end()})

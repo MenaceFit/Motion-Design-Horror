@@ -46,7 +46,7 @@ function s4(x,s){fond(x,P.b);const g=ressort(s,2.4,.5);
   for(let i=0;i<12;i++){const m=metam(s),a=i/12*TAU+s*1.1,r=(430+22*Math.sin(s*8+i))*g;x.save();x.translate(CX+Math.cos(a)*r,CY+Math.sin(a)*r);forme(x,m.f,19*g,m.rot+a,60);x.fillStyle=i%3?P.c:P.o;x.fill();x.restore()}
   [[0,.35,515],[1.3,.5,560],[3.2,.4,515],[4.6,.3,560]].forEach(([a,l,r],i)=>anneau(x,CX,CY,r*g,5,i%2?P.j:P.v,a+s*(i%2?-2:1.6),a+l*PI+s*(i%2?-2:1.6)))
   const m=metam(s),c=312*g;x.save();x.translate(CX,CY);x.rotate(m.rot*.25);x.lineWidth=2;x.strokeStyle=voile(P.c,.6);x.strokeRect(-c,-c,2*c,2*c);for(const i of[-1,0,1])for(const j of[-1,0,1])if(i||j){x.fillStyle=P.b;x.fillRect(i*c-8,j*c-8,16,16);x.strokeRect(i*c-8,j*c-8,16,16)}x.restore()
-  ecrit(x,`rotation ${String(Math.round(m.rot*57.3)).padStart(3,'0')}°`,CX,CY+575,24,P.c,'center')}
+  ecrit(x,`rotation ${String(Math.round(m.rot*57.3)).padStart(3,'0')}°`,CX,CY-590,24,P.c,'center')}
 // ---------------------------------------------------------------- 5. motif : carreaux Bauhaus qui se retournent en Truchet
 const TC=135,NX=8,NY=15,PAL=[P.n,P.c,P.b,P.j,P.v]
 function carreau(x,i,j,z){const h=hache(i,j,z),g=Math.floor(hache(i,j,z+1)*8),r=Math.floor(hache(i,j,z+2)*4)*PI/2,a=PAL[Math.floor(h*5)],b=PAL[(Math.floor(h*5)+1+Math.floor(hache(i,j,z+3)*4))%5],q=TC/2;x.rotate(r);x.fillStyle=a;x.fillRect(-q-.6,-q-.6,TC+1.2,TC+1.2);x.fillStyle=b;x.beginPath()
@@ -89,7 +89,7 @@ function s8(x,s){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#6a4b
 // ---------------------------------------------------------------- 9. mesure : compteur a rouleaux, barres, courbe
 function rouleau(x,v,ch,a,y,k,c){const w=.62*k;x.save();x.beginPath();x.rect(a-20,y-k*.8,w*ch+60,k*.92);x.clip();for(let i=0;i<ch;i++){const p=10**(ch-1-i),q=v/p,b=Math.floor(q),r=i==ch-1?frac(q):borne((frac(q)-1+1/p)*p),d=((b%10)+10)%10;for(const[o,n]of[[0,d],[1,(d+1)%10]])mot(x,String(n),a+w*(i+.5),y-(r-o)*k*1.0,{k,wd:100,wg:850,c})}x.restore()}
 function s9(x,s){fond(x,P.b);const e=expo(seg(s,0,1.25)),y0=1290;ecrit(x,'IMAGES CALCULÉES',90,440,26,voile(P.c,.8));rouleau(x,2100*e,4,80,680,290,P.c)
-  ;[[60,'IMAGES / S'],[8,'POSES / IMAGE'],[0,'IMAGE CLÉ']].forEach(([v,n],i)=>{const u=expo(seg(s,.1+i*.08,.8+i*.08));mot(x,String(Math.round(v*u)),90+i*310,835+(1-u)*60,{k:96,wd:90,wg:800,al:'g',c:i==2?P.j:P.c,f:()=>({a:u})});ecrit(x,n,92+i*310,878,20,voile(P.c,.75*u))})
+  ;[[60,'IMAGES / S'],[12,'POSES / IMAGE'],[0,'IMAGE CLÉ']].forEach(([v,n],i)=>{const u=expo(seg(s,.1+i*.08,.8+i*.08));mot(x,String(Math.round(v*u)),90+i*310,835+(1-u)*60,{k:96,wd:90,wg:800,al:'g',c:i==2?P.j:P.c,f:()=>({a:u})});ecrit(x,n,92+i*310,878,20,voile(P.c,.75*u))})
   for(let i=0;i<5;i++)ligne(x,90,y0-i*85,90+(W-180)*expo(seg(s,i*.05,.7)),y0-i*85,2,voile(P.c,.2));const N=13,V=i=>(.18+.82*(i/12)**1.5)*(.86+.14*Math.sin(i*2.1))*340,pt=[]
   for(let i=0;i<N;i++){const u=ressort(s-.15-i*.035,2.4,.5),X=90+i*(W-180)/N,h=Math.max(2,V(i)*u*(1+.05*Math.sin(s*9+i)));boite(x,X+6,y0-h,(W-180)/N-12,h,14,i==12?P.o:P.c);pt.push([X+(W-180)/N/2,y0-V(i)-46-14*Math.sin(i*1.7)])}
   const u=expoIO(seg(s,.5,1.4))*(N-1),q=Math.floor(u);x.beginPath();x.moveTo(...pt[0]);for(let i=1;i<=q;i++)x.lineTo(...pt[i]);const p=q<N-1?[mix(pt[q][0],pt[q+1][0],u-q),mix(pt[q][1],pt[q+1][1],u-q)]:pt[N-1];x.lineTo(...p);x.lineWidth=7;x.lineJoin='round';x.strokeStyle=P.j;x.stroke();rond(x,...p,34,voile(P.o,.35));rond(x,...p,19,P.o)
