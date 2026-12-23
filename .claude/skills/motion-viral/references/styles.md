@@ -67,6 +67,31 @@ Vues lues sur les pages publiques ; 16 vidéos regardées en planche de contrôl
 - **Yeux et dents sans grain**, un peu émissifs : ils restent lisibles dans le noir.
 - **Horreur sans sang** : règle énoncée, règle violée, indice posé tôt (ici huit feuilles au mur dès la 4e seconde, alors qu'on en compte sept).
 
+## C ter. Crochets visuels d'horreur (relevé du 23/12/2026, vues lues sur les pages publiques)
+
+| Compte | Vidéo | Vues | Ce que montre la première seconde | À reprendre |
+|---|---|---|---|---|
+| limitswrldd | créatures des grands fonds | 188,5 M | descente verticale, profondeur affichée en mètres | compteur + lumière qui meurt |
+| vaporama_vision | seul dans l'eau noire (3D originale) | 48,4 M | bassin sans fin, eau noire, quelques lampes | lieu vide, une seule source de lumière |
+| kristi_krabz | défilement des profondeurs | 42,4 M | objet familier à l'échelle, puis plus bas | silhouette humaine comme mètre étalon |
+| simulator_universe | tomber d'un paquebot | 31,0 M | le corps bascule déjà à l'image 1 | commencer pendant l'action, pas avant |
+| mrfriend_horror | thalassophobie, vue subjective | 30,1 M, 19,4 M | tes pieds au-dessus du vide ; dernière image : un œil géant | corps du spectateur dans le cadre |
+| storiesbyandrew | mini-personnages en papier, image par image | 16,9 M | une main réelle ouvre un petit monde | maquette, mouvement saccadé |
+| 317amstoriess | routier, « RULE 1 » | 3,6 M | visage collé au pare-brise | une règle + une horloge permanente |
+| white_lais | six légendes japonaises | 5,7 M (160 k enregistrements) | tous les monstres alignés | chapitres numérotés = enregistrements |
+
+Quatre crochets sûrs :
+1. **Menace visible, personnage aveugle.** L'œil s'ouvre sous les palmes pendant que le texte parle d'autre chose.
+2. **Interdit + objet en train de désobéir.** « N'ouvre jamais la case 24 » alors que des doigts la poussent.
+3. **Texte déjà posé à l'image 1.** Un sous-titre qui s'anime laisse une vignette vide : le démarrer 0,8 s en avance.
+4. **Compteur qui ne doit pas atteindre un chiffre annoncé** (100 m, 24 décembre) : le spectateur attend.
+
+### Recettes associées
+- **Boucle parfaite par mise en abyme** (`blender/case24.py`) : rendre l'image 0, la coller sur l'objet miniature du dernier plan, finir caméra calée dessus, puis fondre l'image 0 sur ses quatre coins projetés (`trace`).
+- **Théâtre de papier** : 3 à 5 couches PNG à fond transparent dans une boîte, une lampe devant, une dans la profondeur ; le personnage change de pose 8 fois par seconde, la caméra reste à 24.
+- **Descente infinie** (`blender/corde.py`) : relief périodique (16 m) et décor qui défile ; caméra fixe, brume et lumière réglées par la profondeur.
+- **Révélation d'échelle** : gros plan 3D, puis coupe 2D avec zoom arrière exponentiel ; la silhouette jaune cerclée reste repérable jusqu'au bout.
+
 ### Zoom infini : ce qui le fait marcher
 
 - Le portail suivant est centré sur **le même point fixe** à tous les niveaux : sinon la caméra change de direction à chaque passage et la coupe se sent.

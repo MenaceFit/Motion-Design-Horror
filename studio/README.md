@@ -43,3 +43,21 @@ python dessins.py trace                                           # position des
 python dessins.py rendu                                           # 606 images, reprise automatique
 cd ../motion && LOU=/tmp/lou/im node rendu.mjs scenes/lou.mjs ../studio/sorties/les_dessins_de_lou.mp4 24 1 3
 ```
+
+## « La corde » (37,5 s) et « La case 24 » (33 s, boucle) : 24 i/s, sans son
+
+```bash
+cd motion
+node scenes/corde-textures.mjs /tmp/corde/tx
+node scenes/case-textures.mjs /tmp/case/tx
+cd ../blender
+export LARG=900 HAUT=1600 ECH=4
+STUDIO_TMP=/tmp/corde TEXT=/tmp/corde/tx python corde.py rendu                 # reprenable
+STUDIO_TMP=/tmp/case TEXT=/tmp/case/tx python case24.py rendu 0 0.05           # image 0 seule
+ffmpeg -i /tmp/case/im/0000.png -vf scale=1080:1920 /tmp/case/tx/boucle.png    # collée dans le dernier plan
+STUDIO_TMP=/tmp/case TEXT=/tmp/case/tx python case24.py trace
+BOUCLE=1 STUDIO_TMP=/tmp/case TEXT=/tmp/case/tx python case24.py rendu
+cd ../motion
+CORDE=/tmp/corde/im node rendu.mjs scenes/corde.mjs ../studio/sorties/la_corde.mp4 24 1 3
+CASE=/tmp/case/im node rendu.mjs scenes/case24.mjs ../studio/sorties/la_case_24.mp4 24 1 3
+```

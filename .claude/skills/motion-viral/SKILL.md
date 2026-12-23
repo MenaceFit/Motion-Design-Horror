@@ -14,6 +14,8 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 | Typo, formes, interface, données, dessin animé, particules, 3D stylisée | `motion/` (canvas Node, 60 i/s) | copier une scène de `motion/scenes/un-point.mjs` |
 | Zoom infini, boucle parfaite | `motion/` | copier `motion/scenes/plus-pres.mjs` (portails et niveaux) |
 | Horreur mêlant 3D et dessin | Blender pour le lieu, `crayon.mjs` pour les dessins, montage dans `motion/` | `blender/dessins.py` + `motion/scenes/lou.mjs` |
+| Maquette en papier, calendrier, boucle par mise en abyme | Blender + couches PNG | `blender/case24.py` + `motion/scenes/case24.mjs` |
+| Eau noire, descente, échelle géante | Blender + coupe 2D | `blender/corde.py` + `motion/scenes/corde.mjs` |
 | Personnages en blocs, décors, lumière réaliste | `blender/` (Cycles) | `blender/ombre.py` et ses décors |
 | Un objet réaliste dans un film 2D (chrome, verre) | Blender à fond transparent, incrusté | `blender/chrome.py` + `prepare()` dans `un-point.mjs` |
 
@@ -34,7 +36,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 - Flou de mouvement 180° partout : 8 à 12 sous-images. C'est ce qui sépare le plus un rendu amateur d'un rendu pro.
 - Trois couleurs + noir + crème par film. Une seule couleur vive par plan ; un aplat plein écran différent à chaque changement.
 - Deux polices : une grotesque variable énorme (largeur et graisse animées) et une serif italique fine. Une mono minuscule pour les repères.
-- L'image 1 promet déjà quelque chose. En horreur : la menace est visible dès la première seconde.
+- L'image 1 promet déjà quelque chose. En horreur : la menace est visible dès la première seconde (crochets mesurés : `references/styles.md`, C ter).
 - Zone utile TikTok : rien d'important sous y = 1600 ni dans les 120 px de droite.
 
 Valeurs détaillées, transitions, lumière 3D : `references/grammaire.md`.
@@ -60,6 +62,7 @@ python controle.py sorties/film.mp4 60 35                       # i/s et durée 
 | Métal noir | rien à refléter | dégradé d'environnement contrasté + bandes lumineuses |
 | Lettre remplacée par un vide | glyphe absent (… Œ) | l'ajouter à `CAR` dans `glyphes.py` |
 | Rendu 3D trop lent | trop d'échantillons | 4 échantillons + débruitage à 900×1600 : même aspect que 8, deux fois plus vite |
+| Surface en mouvement devenue aplat (vague, bloc) | silhouette sans détail ni repère | la remplacer par une forme lisible en 0,3 s (œil, main, visage) et vérifier en taille réelle avant le rendu long |
 | Rendu long perdu | processus coupé | un fichier par image ou par segment, reprise automatique |
 
 Ne pas dire « fini » sans avoir regardé la planche du **fichier final** et lancé `controle.py`.
