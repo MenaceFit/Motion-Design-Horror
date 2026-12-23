@@ -1,6 +1,6 @@
 ---
 name: motion-viral
-description: Use when creating, copying the style of, or improving a short motion-design or 3D story video made in code (showreel, kinetic typography, app launch film, data animation, 2D cartoon explainer, Roblox-like horror story, Blender film), for TikTok, Reels, Shorts or X. Also when the user shares a viral video and wants the same look, or says a render looks amateur.
+description: Use when creating, copying the style of, or improving a short motion-design or 3D story video made in code (showreel, kinetic typography, app launch film, data animation, 2D cartoon explainer, Roblox-like horror story, horror mixing 3D and hand-drawn images, Blender film), for TikTok, Reels, Shorts or X. Also when the user shares a viral video and wants the same look, or says a render looks amateur.
 ---
 
 # Motion design viral, entièrement en code
@@ -13,6 +13,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 |---|---|---|
 | Typo, formes, interface, données, dessin animé, particules, 3D stylisée | `motion/` (canvas Node, 60 i/s) | copier une scène de `motion/scenes/un-point.mjs` |
 | Zoom infini, boucle parfaite | `motion/` | copier `motion/scenes/plus-pres.mjs` (portails et niveaux) |
+| Horreur mêlant 3D et dessin | Blender pour le lieu, `crayon.mjs` pour les dessins, montage dans `motion/` | `blender/dessins.py` + `motion/scenes/lou.mjs` |
 | Personnages en blocs, décors, lumière réaliste | `blender/` (Cycles) | `blender/ombre.py` et ses décors |
 | Un objet réaliste dans un film 2D (chrome, verre) | Blender à fond transparent, incrusté | `blender/chrome.py` + `prepare()` dans `un-point.mjs` |
 
@@ -58,6 +59,7 @@ python controle.py sorties/film.mp4 60 35                       # i/s et durée 
 | 3D délavée | brume dense + ciel pâle | brume ≤ 1 %/m après 20 m, ciel saturé, sol à rugosité 0,3 |
 | Métal noir | rien à refléter | dégradé d'environnement contrasté + bandes lumineuses |
 | Lettre remplacée par un vide | glyphe absent (… Œ) | l'ajouter à `CAR` dans `glyphes.py` |
+| Rendu 3D trop lent | trop d'échantillons | 4 échantillons + débruitage à 900×1600 : même aspect que 8, deux fois plus vite |
 | Rendu long perdu | processus coupé | un fichier par image ou par segment, reprise automatique |
 
 Ne pas dire « fini » sans avoir regardé la planche du **fichier final** et lancé `controle.py`.

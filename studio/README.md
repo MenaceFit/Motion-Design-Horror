@@ -30,3 +30,16 @@ Prérequis : Node 22, ffmpeg, Playwright avec Chromium, Python avec numpy, accè
 6. Assembler et vérifier : `./assembler.sh <nom> sorties/_<nom>.mp4`, puis `python controle/qa.py sorties/<nom>.mp4 <nom>`.
 
 Temps de rendu mesuré sans carte graphique (4 cœurs) : environ 2 s par image en 3D, 0,2 s en 2D. Une carte graphique devrait réduire fortement ce temps (non testé ici).
+
+## « Les dessins de Lou » (horreur, 3D + crayon, 43 s, 24 i/s, sans son)
+
+```bash
+cd motion && npm install
+node scenes/lou-textures.mjs /tmp/lou/tx                          # feuilles, poses du monstre, papier peint, téléphone
+cd ../blender
+export TEXT=/tmp/lou/tx STUDIO_TMP=/tmp/lou LARG=900 HAUT=1600 ECH=4
+python dessins.py essai p3:.9 p7:.6                               # images d'essai
+python dessins.py trace                                           # position des feuilles à l'écran, pour les plongées
+python dessins.py rendu                                           # 606 images, reprise automatique
+cd ../motion && LOU=/tmp/lou/im node rendu.mjs scenes/lou.mjs ../studio/sorties/les_dessins_de_lou.mp4 24 1 3
+```

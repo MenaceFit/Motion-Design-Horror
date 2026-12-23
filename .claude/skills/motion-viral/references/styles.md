@@ -31,8 +31,8 @@ Vues relevées le 22/12/2026 (TikTok via recherche ; X via la page de classement
 | Style | Référence | Vues | Recette | État |
 |---|---|---|---|---|
 | « Dans cette ville… » en blocs | @storyenblocs (FR) ; @blockystoryen | 1,14 M ; 1,19 M | règle étrange, ville colorée, monstre géant, question finale ; `blender/ombre.py` | Fait |
-| Horreur en huis clos | @jimstoriez | 4,2 M | 36 s, une pièce, un message, chute au dernier plan, coupe avant la réponse | Décors à faire |
-| Récit à choix, partie 2 | @stickman.deadzone | 1,7 M | carton final : deux boutons, « les commentaires décident » | À faire |
+| Horreur en huis clos | @jimstoriez | 4,2 M | 36 s, une pièce, un message, chute au dernier plan, coupe avant la réponse ; couloir de `blender/dessins.py` | Fait |
+| Récit à choix, partie 2 | @stickman.deadzone | 1,7 M | carton final : deux boutons, « les commentaires décident » ; `choix()` dans `scenes/lou.mjs` | Fait |
 | Drame sombre | @negu.story | 1,05 M | pluie, contre-jour rouge, yeux lumineux | À faire |
 | Dessin animé en coupe | @kemal.hibatullah (reproduit un format annoncé à 16 M) | 1,4 M | contour brun épais, sol en coupe, étiquette « Jour N » ; `s11` | Fait |
 | Et si… en 3D | @whatif.sim ; You Built It (58,6 M cumulés selon Subclip) | 2,2 M | question, personnage + mascotte, chiffres affichés | À faire |
@@ -40,6 +40,32 @@ Vues relevées le 22/12/2026 (TikTok via recherche ; X via la page de classement
 | Même sujet, époques différentes | Phare (@aollivier82) | 637 k | un cadrage fixe, balayage qui change le rendu (fil de fer, pixel, faible polygone, réaliste) | À faire |
 | Clip illustré trame | @donaldjewkes | 3,4 M | 4 encres, trame, grain papier, paroles soulignées | À faire |
 | Collage d'archives | @brivael | 637 k | papier, portraits détourés, tampons rouges | À faire |
+
+## C bis. Horreur (relevé du 22/12/2026)
+
+Vues lues sur les pages publiques ; 16 vidéos regardées en planche de contrôle, sans le son.
+
+| Style | Référence | Vues | Ce qui accroche | Recette | État |
+|---|---|---|---|---|---|
+| Dessins d'enfant + maison en 3D | mélange maison (voir plus bas) | | le monstre dessiné sort de la feuille | `scenes/lou.mjs` + `blender/dessins.py` | Fait |
+| Conte détourné, découpé sur décor réel | @g0r3_6666 | 25,9 M | personnages plats et naïfs sur fond photo sombre | figures `crayon.mjs` + fond 3D | Fait (variante) |
+| Légende en décor texturé | @dreadarchives1 | 3,6 M | bleu nuit contre intérieur chaud, fiche de créature, yeux rouges | `studio/films/ankou.js` | Fait |
+| Vue subjective, choix final | @signalost0 ; @whatwouldyoudoooooooo ; @appalachia.horror | 3,1 M ; 4,5 M ; 2,0 M | le téléphone contredit ce qu'on voit ; deux réponses, jamais de solution | `p5` et `choix()` | Fait |
+| Règles de survie | @pocketapocalipsis (ES) ; @officialunseenfiles | 5,4 M ; 2,1 M | carton « règle N », bon et mauvais geste, puis la règle est violée | `regle1..3` | Fait |
+| Archive et protocole | @officialunseenfiles ; @secretzonev2 | 2,1 M ; 5 M | date, bande abîmée, schéma blanc sur noir, un seul personnage rouge | VHS, caméra N et B, pictogrammes | À faire |
+| Compte à rebours | @creepydillemas | 9,2 M | horloge et minuteur affichés en permanence, 1,3 s par plan | dessin plat + minuteur | À faire |
+| Dark fantasy peinte | @coupdefoudrecollectif (FR) | 2,8 M | un seul ciel cramoisi, silhouettes presque noires, traits dessinés sur la 3D | carte finale `neuf()` pour la palette | En partie |
+| Collage animé | @jordans.archives | 3,9 M | papier noir et blanc, silhouettes orange, écriture nerveuse | | À faire |
+
+### Mélanger 3D et dessin : ce qui marche
+
+- **Une raison dans l'histoire.** Les feuilles sont punaisées dans le décor : la 2D n'est pas un effet, c'est un objet du monde.
+- **La même feuille des deux côtés de la coupe.** La caméra 3D finit face au dessin ; `dessins.py trace` donne la position de la feuille en pixels ; le dessin 2D part exactement de là et remplit l'écran en 0,42 s.
+- **Puis l'inverse** : le personnage dessiné existe en 3D, plat, face caméra, avec ombre portée et contre-jour. Le contraste entre lumière réaliste et gribouillage fait le malaise.
+- **Trait qui bout** : 4 variantes du même dessin, changées 8 fois par seconde. La caméra, elle, reste à 24 i/s.
+- **Noir jamais uni** : cire violette sur le noir, sinon la créature devient un trou.
+- **Yeux et dents sans grain**, un peu émissifs : ils restent lisibles dans le noir.
+- **Horreur sans sang** : règle énoncée, règle violée, indice posé tôt (ici huit feuilles au mur dès la 4e seconde, alors qu'on en compte sept).
 
 ### Zoom infini : ce qui le fait marcher
 
