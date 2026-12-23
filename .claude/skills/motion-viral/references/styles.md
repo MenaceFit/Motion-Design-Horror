@@ -137,6 +137,11 @@ Deux références disséquées image par image, fournies par l'utilisateur : une
 - **Script de couleur écrit avant les plans** : cinq éclairages (`JOUR, SOIR, NUIT, NOIR, MATIN`) partagés par tous.
 - **Trois lumières par plan** : principale, contre-jour coloré, lampe tenue par le héros. Le décor seul ne suffit jamais à éclairer un visage.
 
+- **Étalonner plan par plan au montage** (`montage7.py`, table `ETAL`) : une nuit rendue en 3D sort terne et grise. Gamma 0,76, saturation 1,30, ombres bleues, lumières chaudes. Débruiter un peu avant d'éclaircir. Aucun recalcul 3D.
+- **Un mot fort en couleur par phrase** : rouge pour la menace, or pour la règle ou le gag. Jamais de texte sur une bouche.
+- **Repères de série** : plaque de laiton « RÈGLE N° 1 », puis compteur des sept vitrines à la fin, la 7 cochée, la 5 qui passe au rouge.
+- **Caméra ajoutée au montage** : zoom de 5 % amorti à la coupe, secousse sur le cri, tremblement pendant la course.
+
 ### Pourquoi « Gashadokuro » n'a pas plu
 
 Aucun visage auquel s'attacher, 7 plans en 34 s, décor vide, rouge et noir du début à la fin, une règle sans retournement. La qualité du monstre ne compense pas.

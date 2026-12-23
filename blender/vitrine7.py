@@ -100,7 +100,7 @@ SLA,LS=lisser([(0,28.6,2.02),(0,28.5,2.5),(0,28.0,2.8),(-.3,27.2,2.5)]+tour(CO[2
 @plan_('crochet',2.0,NUIT,[(.12,'Elle est derrière lui.')],[(0,'impact',.9),(0,'drone',1),(.75,'cou',.9)],'GT')
 def _(u,s,t):
     G.pose((-.27,3.2,0),0,t,tete=(.02,-.05+.12*u,.03));G.main(1,(1.55,-1.15,.75),rot_=(0,0,.1*math.sin(t*3)));G.main(0,(-1.3,-.5,-.1));G.tenir(1,'prise');lampe_on();G.mine(ouv=.95*cl(t,1.9),bouche='sourire',so=.25,rx=-.1)
-    e=ss(0,.75,u);p=(mix(.72,.29,e),mix(4.4,3.72,e),mix(1.98,1.66,e));tetep(p,-.10+.3*(1-e),-.05,mix(.55,.20,e),1.08);T_.mine(bo=mix(.1,.85,ss(.35,.95,u)),ouv=mix(.8,1.2,e),pup=mix(1,.65,e),rx=-.7*(1-ss(.5,.8,u))-.1)
+    e=ss(0,.75,u);p=(mix(.80,.46,e),mix(4.4,3.86,e),mix(1.98,1.64,e));tetep(p,-.10+.3*(1-e),-.05,mix(.55,.20,e),1.08);T_.mine(bo=mix(.1,.85,ss(.35,.95,u)),ouv=mix(.8,1.2,e),pup=mix(1,.65,e),rx=-.7*(1-ss(.5,.8,u))-.1)
     P,L=lisser(serpent(p));C_.met(P,L,L,onde=.04,t=t)
     eclaire(KEY,(-1.4,.6,2.6),(0,3.3,1.4),'#8fd0e8',45,1.2);eclaire(RIM,(1.9,5.6,3.2),(0,3.3,1.5),'#7fe0ff',90,.8);cadre((.04,mix(.42,.62,u),1.52),(.07,3.3,1.42),45,f=5,t=t,net=2.6)
 @plan_('sanstete',1.7,NUIT,[(.05,'Son corps, lui,'),(.8,'est resté dans la vitrine.')],[(0,'coup',.8),(.1,'cou',.6)],'RT')
@@ -124,7 +124,7 @@ def poste(t):
     K_.pose((-3,6,.69),PI/2,t);D_.pose((-3,12,.69),PI/2,t);D_.main(0,(-.62,-1.35,.30),(-1,.2,-.3));D_.main(1,(.62,-1.35,.30),(1,.2,-.3));violon(t)
 def violon(t,p=(3,6,.69),rz=-PI/2):
     a=math.sin(t*4.2);N_.pose(p,rz,t,cote=.05*math.sin(t*2.1),tors=.06*a,tete=(-.04,.16,.20));N_.tenir(0,'prise');N_.tenir(1,'prise');VI.location=(.22,-.66,1.80);VI.rotation_euler=(.10,-.85,.98);N_.main(1,(1.92,-1.55,1.42),(1,.3,-.6));d=Vector((1.25,-.10,.62)).normalized();h=Vector((-.62,-1.42,1.12))+d*.42*a;N_.main(0,h,(-1,.3,-.2),rot_=d.to_track_quat('-Y','Z').to_euler())
-@plan_('kappa1',1.5,JOUR,[(.05,'Règle une : le kappa.')],[(0,'tam',.8),(.3,'grenouille',.6)],'K')
+@plan_('kappa1',1.5,JOUR,[(.05,'Règle une : le kappa.')],[(.2,'ting',.55),(0,'tam',.8),(.3,'grenouille',.6)],'K')
 def _(u,s,t):K_.pose((-3,6,.69),PI/2,t,tete=(.1,.35*math.sin(t*3),.22*math.sin(t*2.2)),sq=1+.02*math.sin(t*7));K_.mine(rx=.6*math.sin(t*3),ouv=1.1*cl(t,2.1));M['porte'][1].rotation_euler=(0,0,-1.7);eclaire(KEY,(-.9,4.7,2.8),(-3,6,1.5),'#fff0d0',75,1.2);eclaire(RIM,(-3.4,6.7,3.3),(-3,6,1.6),'#9fe8ff',30,.5);cadre((mix(-.35,-.75,u),5.55,1.55),(-3,6.02,1.62),43,f=3.5,t=t,net=2.2)
 def deux(u,s,t,b1,b2):
     voir(M['porte'][1],False);K_.pose((-1.92,6,0),PI/2,t,pen=1.02*b2,tete=(-.35*b2,0,0));G.pose((-.34,6,0),-PI/2,t,pen=.80*b1,tete=(-.25*b1,0,0),haut=-.05*b1);[G.main(i,(q*1.15,-.05+.1*b1,-.2)) for i,q in enumerate((-1,1))];G.mine(ouv=0 if b1>.4 else 1,bouche='sourire');K_.mine(ouv=.05 if .3<b2 else 1.05)
@@ -135,11 +135,11 @@ def _(u,s,t):
     b=1-.75*ss(.42,.62,u);voir(M['porte'][1],False);K_.pose((-2.0,6,0),PI/2,t,pen=1.02*b,tete=(-.35*b+.25*(1-b),0,.10*math.sin(s*30)*ss(.6,.7,u)*(1-u)));v=ss(.5,.62,u);K_.eau.scale=(max(.02,1-ss(.05,.4,u)),)*3;K_.mine(ouv=mix(.05,1.35,v),pup=mix(1,.4,v),so=.6*v,sa=-.8*v,ry=-.8*v);FLQ.hide_render=False;FLQ.location=(-1.18,6,.015);FLQ.scale=(1.1*outC(ss(.2,.9,u))+.01,)*2+(1,)
     for i,o in enumerate(GOU):q=s-.03-i*.045;o.hide_render=not(0<q<.62);o.location=(-1.28+.5*q+.04*math.sin(i*3),6+.14*math.sin(i*2.4)*(1+q),max(.03,.98-.3*q-4.2*q*q))
     eclaire(KEY,(-.2,4.0,2.6),(-1.8,6,.9),'#fff0d0',80,1.4);eclaire(RIM,(-2.4,7.6,3.0),(-2.6,6,1.4),'#9fe8ff',45,.6);cadre((-.25,4.15,.95),(-1.72,6,.88),45,f=4,t=t,net=2.35)
-@plan_('nokken1',1.9,JOUR,[(.05,'Règle deux : le nøkken.'),(.95,'N’écoute pas son violon.')],[(0,'tam',.8),(.1,'violon',1)],'N')
+@plan_('nokken1',1.9,JOUR,[(.05,'Règle deux : le nøkken.'),(.95,'N’écoute pas son violon.')],[(.2,'ting',.55),(0,'tam',.8),(.1,'violon',1)],'N')
 def _(u,s,t):violon(t);N_.mine(ouv=.0 if u<.45 else .6,rx=-.35,bouche='sourire');voir(M['porte'][2],False);eclaire(KEY,(.8,4.6,2.9),(3,6,1.7),'#e0fff0',80,1.3);eclaire(RIM,(3.5,6.7,3.3),(3,6,1.9),'#5fe8c0',60,.5);cadre((mix(-.25,.15,u),mix(5.2,5.6,u),1.75),(2.8,6.05,1.78),46,f=3.5,t=t,net=2.6)
 @plan_('nokken2',1.5,JOUR,[(.05,'J’ai trouvé une méthode.')],[(0,'lala',1)],'GN')
 def _(u,s,t):violon(t,(2.9,6.4,.69),-PI/2-.5);voir(M['porte'][2],False);w=math.sin(s*9);G.pose((.9,4.6,0),.1,t,cote=.10*w,haut=.05*abs(w),tete=(.12,.1*w,.16*w));[(G.tenir(i,'index'),G.main(i,(q*1.02,-.12,2.78),(q,.1,-.3))) for i,q in enumerate((-1,1))];G.mine(ouv=0,bouche='ouvert',bo=.5+.5*math.sin(s*18),so=.5,joue=.55);eclaire(KEY,(-.9,2.2,2.9),(.9,4.6,1.4),'#fff0d8',80,1.4);eclaire(RIM,(-.6,6.2,3.2),(.9,4.6,1.5),'#ffd49a',80,.7);cadre((.78,1.75,1.42),(1.06,4.6,1.46),42,f=4,t=t,net=2.6)
-@plan_('draugr1',1.8,JOUR,[(.05,'Règle trois : le draugr.'),(.95,'Ne touche pas à son or.')],[(0,'tam',.8),(.5,'pieces',.7)],'D')
+@plan_('draugr1',1.8,JOUR,[(.05,'Règle trois : le draugr.'),(.95,'Ne touche pas à son or.')],[(.2,'ting',.55),(0,'tam',.8),(.5,'pieces',.7)],'D')
 def _(u,s,t):D_.pose((-3,12,.69),PI/2,t,pen=.08,cote=.05*math.sin(t*2.6),tete=(-.12,.35*math.sin(t*1.9),0));D_.main(0,(-.62,-1.5,.25),(-1,.2,-.3));D_.main(1,(.62,-1.5,.25),(1,.2,-.3));D_.mine(rx=.8*math.sin(t*1.9),ouv=.6);voir(M['porte'][3],False);eclaire(KEY,(-.7,10.6,2.9),(-3,12,1.6),'#fff0d0',90,1.3);eclaire(RIM,(-3.5,12.7,3.4),(-3,12,1.9),'#7fd8ff',70,.5);cadre((mix(.25,-.1,u),mix(11.3,11.6,u),1.5),(-2.8,12,1.66),47,f=4,t=t,net=2.6)
 @plan_('draugr2',1.7,JOUR,[(.05,'J’en ai pris une.'),(.95,'Je l’ai remise.')],[(.1,'ting',.8),(.75,'grogne',.9)],'GD')
 def _(u,s,t):
