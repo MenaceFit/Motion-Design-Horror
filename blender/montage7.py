@@ -3,7 +3,7 @@ import sys,json,os,subprocess,numpy as np,cv2,skia
 from concurrent.futures import ThreadPoolExecutor
 cv2.setNumThreads(1)
 D,J,OUT=sys.argv[1:4];P=json.load(open(J));FPS=P['fps'];N=P['images'];W,H=1080,1920;ICI=os.path.dirname(os.path.abspath(__file__));F=skia.Font(skia.Typeface.MakeFromFile(ICI+'/../studio/polices/poppins-600.ttf'),66);F.setEdging(skia.Font.Edging.kAntiAlias);F2=skia.Font(skia.Typeface.MakeFromFile(ICI+'/../studio/polices/poppins-700.ttf'),34)
-BAS=dict(moi=1590,oeil=1600,regarde=1590)      # gros plans : jamais de texte sur la bouche
+BAS=dict(moi=1590,oeil=1500,regarde=1590)      # gros plans : jamais de texte sur la bouche
 SUB=[]
 for p in P['plans']:
     s=p['sub'];fin=p['f1']/FPS
