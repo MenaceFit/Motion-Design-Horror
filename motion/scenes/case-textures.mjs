@@ -23,7 +23,7 @@ function visiteur(x,a,b,H,v=0,o={}){const k=H/1000;x.save();x.translate(a,b);x.s
  if(!o.dos){x.fillStyle='#4a0a12';x.beginPath();x.ellipse(2*k,-752*k,74*k,92*k,0,0,TAU);x.fill();x.fillStyle='#f4ecd9';x.beginPath();x.ellipse(4*k,-744*k,58*k,76*k,0,0,TAU);x.fill();x.fillStyle='#120608';const r=o.oeil||10;for(const s of[-1,1]){x.beginPath();x.ellipse((4+s*23+(o.vu||0)*4)*k,-756*k,r*k,r*1.25*k,0,0,TAU);x.fill()}}
  x.restore()}
 const personne=(x,a,b,k,o={})=>{// de dos, pyjama bleu
- rect(x,a-92*k,b-330*k,184*k,330*k,'#38598f',70*k);rect(x,a-92*k,b-250*k,184*k,14*k,'#e9e0c8');rect(x,a-92*k,b-160*k,184*k,14*k,'#e9e0c8');rect(x,a-24*k,b-365*k,48*k,60*k,'#e3b48c');rond(x,a,b-430*k,84*k,'#4a2c1c');for(let i=0;i<9;i++)poly(x,[[a+(i-4)*19*k-14*k,b-(500-Math.abs(i-4)*11)*k+30*k],[a+(i-4)*24*k,b-(540-Math.abs(i-4)*13+20*hache(i,4))*k],[a+(i-4)*19*k+16*k,b-(500-Math.abs(i-4)*11)*k+30*k]],'#4a2c1c');rond(x,a-84*k,b-424*k,17*k,'#e3b48c');rond(x,a+84*k,b-424*k,17*k,'#e3b48c')}
+ rect(x,a-92*k,b-330*k,184*k,330*k,'#38598f',70*k);rect(x,a-92*k,b-250*k,184*k,14*k,'#e9e0c8');rect(x,a-92*k,b-160*k,184*k,14*k,'#e9e0c8');rect(x,a-24*k,b-365*k,48*k,60*k,'#e3b48c');rond(x,a,b-430*k,84*k,'#4a2c1c');x.fillStyle='#4a2c1c';x.beginPath();for(let i=0;i<=22;i++){const u=-PI*1.08+i/22*PI*1.16,r=(i%2?112+10*hache(i,4):84)*k;x[i?'lineTo':'moveTo'](a+Math.cos(u)*r,b-430*k+Math.sin(u)*r)}x.closePath();x.fill();rond(x,a-84*k,b-424*k,17*k,'#e3b48c');rond(x,a+84*k,b-424*k,17*k,'#e3b48c')}
 // ================= face du calendrier : 3.0 x 5.46 ; 4 colonnes, 7 rangees ; grande case 24 = colonnes 1-2, rangees 3-4
 export const K=640,CL=3.0,CH=5.46,CW=.75,RH=.78
 const W=CL*K,H=CH*K|0
