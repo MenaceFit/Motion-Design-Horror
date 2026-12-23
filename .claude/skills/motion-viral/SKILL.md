@@ -16,6 +16,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 | Horreur mêlant 3D et dessin | Blender pour le lieu, `crayon.mjs` pour les dessins, montage dans `motion/` | `blender/dessins.py` + `motion/scenes/lou.mjs` |
 | Maquette en papier, calendrier, boucle par mise en abyme | Blender + couches PNG | `blender/case24.py` + `motion/scenes/case24.mjs` |
 | Eau noire, descente, échelle géante | Blender + coupe 2D | `blender/corde.py` + `motion/scenes/corde.mjs` |
+| Monstre, os, créature en 3D ; estampe japonaise animée ; bande-son synthétisée | Blender + 2D + numpy | `blender/gashadokuro.py`, `blender/estampe.py`, `motion/scenes/gashadokuro.mjs`, `studio/audio/gashadokuro.py` |
 | Personnages en blocs, décors, lumière réaliste | `blender/` (Cycles) | `blender/ombre.py` et ses décors |
 | Un objet réaliste dans un film 2D (chrome, verre) | Blender à fond transparent, incrusté | `blender/chrome.py` + `prepare()` dans `un-point.mjs` |
 
@@ -63,6 +64,7 @@ python controle.py sorties/film.mp4 60 35                       # i/s et durée 
 | Lettre remplacée par un vide | glyphe absent (… Œ) | l'ajouter à `CAR` dans `glyphes.py` |
 | Rendu 3D trop lent | trop d'échantillons | 4 échantillons + débruitage à 900×1600 : même aspect que 8, deux fois plus vite |
 | Surface en mouvement devenue aplat (vague, bloc) | silhouette sans détail ni repère | la remplacer par une forme lisible en 0,3 s (œil, main, visage) et vérifier en taille réelle avant le rendu long |
+| Monstre caché par un élément du décor | cadrage jugé sur la maquette, pas sur l'image 1 | regarder l'image 1 en taille réelle : visage du monstre dégagé, yeux allumés |
 | Rendu long perdu | processus coupé | un fichier par image ou par segment, reprise automatique |
 
 Ne pas dire « fini » sans avoir regardé la planche du **fichier final** et lancé `controle.py`.

@@ -139,7 +139,7 @@ def _brume():
             if isinstance(q,(int,float)):m.inputs[k].default_value=q
             else:l(q,m.inputs[k])
         return m
-    d=ma('SUBTRACT',cd.outputs['View Distance'],10);d.name='debut';e=ma('MULTIPLY',ma('MAXIMUM',d.outputs[0],0).outputs[0],-.01);e.name='dens';f=ma('SUBTRACT',1,ma('EXPONENT',e.outputs[0]).outputs[0]);f2=ma('MULTIPLY',f.outputs[0],.9);f2.name='max';f3=ma('MULTIPLY',f2.outputs[0],lp.outputs['Is Camera Ray'])
+    d=ma('SUBTRACT',cd.outputs['View Distance'],10);d.name='debut';xz=n.new('ShaderNodeSeparateXYZ');l(g.outputs['Position'],xz.inputs[0]);hz=ma('MULTIPLY',ma('MAXIMUM',xz.outputs[2],0).outputs[0],-.1);hz.name='alt';lo=ma('SUBTRACT',1,ma('MULTIPLY',ma('SUBTRACT',1,ma('EXPONENT',hz.outputs[0]).outputs[0]).outputs[0],0).outputs[0]);lo.inputs[1].links[0].from_node.name='altk';e=ma('MULTIPLY',ma('MULTIPLY',ma('MAXIMUM',d.outputs[0],0).outputs[0],lo.outputs[0]).outputs[0],-.01);e.name='dens';f=ma('SUBTRACT',1,ma('EXPONENT',e.outputs[0]).outputs[0]);f2=ma('MULTIPLY',f.outputs[0],.9);f2.name='max';f3=ma('MULTIPLY',f2.outputs[0],lp.outputs['Is Camera Ray'])
     v=n.new('ShaderNodeVectorMath');v.operation='DOT_PRODUCT';l(g.outputs['Incoming'],v.inputs[0]);v.name='soleil';p=ma('POWER',ma('MAXIMUM',ma('MULTIPLY',v.outputs['Value'],-1).outputs[0],0).outputs[0],6);m=n.new('ShaderNodeMix');m.data_type='RGBA';m.name='coul';l(p.outputs[0],m.inputs[0]);em=n.new('ShaderNodeEmission');l(m.outputs[2],em.inputs[0]);x=n.new('ShaderNodeMixShader');l(f3.outputs[0],x.inputs[0]);l(i.outputs[0],x.inputs[1]);l(em.outputs[0],x.inputs[2]);l(x.outputs[0],o.inputs[0])
 _brume();_mc={}
 def mat(c,r=.6,t=None,e=1.,b=.25,var=.18,met=0,emit=0,sheen=0,sss=0,coat=0,trans=0,alpha=None,spec=.5,nom=None):
@@ -192,12 +192,12 @@ _ciel()
 _sl=D.lights.new('sol','SUN');SOL=D.objects.new('sol',_sl);COL.objects.link(SOL);_cl=D.lights.new('ctr','SUN');CTR=D.objects.new('ctr',_cl);COL.objects.link(CTR);_cl.use_shadow=True
 def vers(o,d):o.rotation_euler=Vector(d).to_track_quat('Z','Y').to_euler()
 def lumiere(L):
-    """ciel: 4 couleurs horizon->zenith ; sol: (direction,couleur,force,angle) ; halo ; brume:(couleur,debut,densite,max) ; expo"""
+    """ciel: 4 couleurs horizon->zenith ; sol: (direction,couleur,force,angle) ; halo ; brume:(couleur,debut,densite,max) ; nappe:(part de brume perdue en altitude,hauteur) ; expo"""
     n=W.node_tree.nodes;e=n['deg'].color_ramp.elements
     for k,(p,c) in enumerate(zip((0.,.1,.32,.8),L['ciel'])):e[k].position=p;e[k].color=(*lin(c),1)
     next(q for q in n if q.type=='BACKGROUND').inputs[1].default_value=L.get('amb',1);d,c,f,a=L['sol'];d=Vector(d).normalized();vers(SOL,d);_sl.color=lin(c);_sl.energy=f;_sl.angle=math.radians(a);g=Vector(L.get('astre',d)).normalized();n['sol'].inputs[1].default_value=g;hc,h1,h2=L['halo']
     for k,h in(('large',h1),('serre',h2)):n[k].inputs[7].default_value=(*lin(hc),1);n[k+'_f'].inputs[1].default_value=h
-    n['etoiles'].inputs[1].default_value=L.get('etoiles',0);b=BR.nodes;bc,b0,bd,bm=L['brume'];b['debut'].inputs[1].default_value=b0;b['dens'].inputs[1].default_value=-bd/100;b['max'].inputs[1].default_value=bm;b['coul'].inputs[6].default_value=(*lin(bc),1);b['coul'].inputs[7].default_value=(*lin(L.get('brume_s',hc)),1);b['soleil'].inputs[1].default_value=g
+    n['etoiles'].inputs[1].default_value=L.get('etoiles',0);b=BR.nodes;bc,b0,bd,bm=L['brume'];b['debut'].inputs[1].default_value=b0;b['dens'].inputs[1].default_value=-bd/100;b['max'].inputs[1].default_value=bm;nz=L.get('nappe',(0,1));b['altk'].inputs[1].default_value=nz[0];b['alt'].inputs[1].default_value=-1/nz[1];b['coul'].inputs[6].default_value=(*lin(bc),1);b['coul'].inputs[7].default_value=(*lin(L.get('brume_s',hc)),1);b['soleil'].inputs[1].default_value=g
     k=L.get('contre');_cl.energy=k[2] if k else 0
     if k:vers(CTR,k[0]);_cl.color=lin(k[1]);_cl.angle=.3
     for e,f in LUMS:e.inputs[1].default_value=f*L.get('lampes',1)

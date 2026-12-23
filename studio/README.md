@@ -44,6 +44,22 @@ python dessins.py rendu                                           # 606 images, 
 cd ../motion && LOU=/tmp/lou/im node rendu.mjs scenes/lou.mjs ../studio/sorties/les_dessins_de_lou.mp4 24 1 3
 ```
 
+## « Gashadokuro » (34 s, légende japonaise, avec son)
+
+```bash
+cd blender                                                        # STUDIO_TMP : dossier de travail
+STUDIO_TMP=/tmp/gasha python gashadokuro.py essai p1:.1 p6:.9     # essais basse définition (hd = taille réelle)
+STUDIO_TMP=/tmp/gasha python gashadokuro.py rendu                 # 539 images 1080x1920, reprenable
+STUDIO_TMP=/tmp/gasha python estampe.py rendu                     # 97 images encrées, 12 i/s
+cd ../motion
+GASHA=/tmp/gasha/im ESTAMPE=/tmp/gasha/est node rendu.mjs scenes/gashadokuro.mjs /tmp/gasha/maitre.mp4 24 1 3
+python ../studio/audio/gashadokuro.py /tmp/gasha/son.wav
+./livrer.sh /tmp/gasha/maitre.mp4 ../studio/sorties/gashadokuro.mp4 /tmp/gasha/son.wav
+```
+
+En plus des paquets habituels : `scikit-image`, et la police système `fonts-ipafont-gothic` pour les kanas.
+Le son est calculé (numpy) : ni voix, ni échantillon, ni ElevenLabs. Tous les claquements sont dans `motion/scenes/gasha-temps.json`.
+
 ## « La corde » (37 s) et « La case 24 » (33 s, boucle) : 24 i/s, sans son
 
 ```bash

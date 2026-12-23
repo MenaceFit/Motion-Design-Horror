@@ -92,6 +92,28 @@ Quatre crochets sûrs :
 - **Descente infinie** (`blender/corde.py`) : relief périodique (16 m) et décor qui défile ; caméra fixe, brume et lumière réglées par la profondeur.
 - **Révélation d'échelle** : gros plan 3D, puis coupe 2D avec zoom arrière exponentiel ; la silhouette jaune cerclée reste repérable jusqu'au bout.
 
+## C quater. Folklore et crochets sonores (relevé du 23/12/2026, vues lues via l'API de recherche TikTok)
+
+| Compte | Vidéo | Vues | Crochet |
+|---|---|---|---|
+| dreadarchives1 | El Silbón | 20,7 M (355 k enregistrements) | règle sonore **paradoxale** : « si son sifflet est loin, il est derrière toi » |
+| sana.animations | El Silbón | 11,8 M | roulette de monstres, puis la même règle |
+| nullnuclearbr | El Silbón | 7,7 M | monstres en cages, « l'un s'est échappé », « listen closely » |
+| belike_ren | femme à la bouche fendue | 5,1 M (163 k partages en 37 s) | « dis non, elle te tue ; dis oui… » : aucune bonne réponse |
+| dreadarchives1 | Gashadokuro | 0,76 M | huit secondes de champ vide avant le monstre : crochet trop lent |
+
+Le Gashadokuro de `blender/gashadokuro.py` reprend le mécanisme (une règle qu'on entend), pas les images :
+1. **Une règle que l'oreille vérifie** : « tant que tu l'entends, tu es en sécurité ». Le bruit commence avant 0,2 s.
+2. **Puis on retire le son.** Coupe franche : le silence devient l'événement. La dernière phrase (« tu l'entends encore ? ») se joue dans le silence et la boucle répond.
+3. **Le son se voit** : onomatopées sur chaque choc, onde en haut de l'image qui devient plate. Le film reste lisible sans le son.
+4. **Un seul fichier de temps** (`gasha-temps.json`) pour la mâchoire 3D, les lettres et la bande-son : synchronisation à l'image près.
+
+### Recettes associées
+- **Corps organique sans modèle** (`blender/squelette.py`) : champs de distance, `marching_cubes`, relief le long des normales, creux assombris par le champ lui-même ; texture `os` (Voronoï déformé) pour les fissures. Sans texture de fissures, l'os ressemble à de la pâte à modeler dès le gros plan.
+- **Géant en décor** : le squelette est agrandi 6 fois et placé à 100 m, une lune derrière la tête pour découper la silhouette, brume qui s'éclaircit en altitude (`nappe`).
+- **Estampe animée** (`blender/estampe.py`) : passe lumière + normales en une image, contours par gradient des normales, tailles d'ombre par sinus déformé, 12 i/s ; ciel dégradé, soleil plat, bandes de brume et grain de bois en 2D.
+- **Pose par matrice monde** (`Geant.tete_a`) : on place la tête là où le cadre l'exige, le corps suit.
+
 ### Zoom infini : ce qui le fait marcher
 
 - Le portail suivant est centré sur **le même point fixe** à tous les niveaux : sinon la caméra change de direction à chaque passage et la coupe se sent.
