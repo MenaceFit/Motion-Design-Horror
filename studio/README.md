@@ -44,7 +44,7 @@ python dessins.py rendu                                           # 606 images, 
 cd ../motion && LOU=/tmp/lou/im node rendu.mjs scenes/lou.mjs ../studio/sorties/les_dessins_de_lou.mp4 24 1 3
 ```
 
-## « La corde » (37,5 s) et « La case 24 » (33 s, boucle) : 24 i/s, sans son
+## « La corde » (37 s) et « La case 24 » (33 s, boucle) : 24 i/s, sans son
 
 ```bash
 cd motion
