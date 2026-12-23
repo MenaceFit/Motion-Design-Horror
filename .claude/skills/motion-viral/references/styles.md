@@ -100,7 +100,7 @@ Quatre crochets sûrs :
 | sana.animations | El Silbón | 11,8 M | roulette de monstres, puis la même règle |
 | nullnuclearbr | El Silbón | 7,7 M | monstres en cages, « l'un s'est échappé », « listen closely » |
 | belike_ren | femme à la bouche fendue | 5,1 M (163 k partages en 37 s) | « dis non, elle te tue ; dis oui… » : aucune bonne réponse |
-| dreadarchives1 | Gashadokuro | 0,76 M | huit secondes de champ vide avant le monstre : crochet trop lent |
+| dreadarchives1 | Gashadokuro | 0,76 M | environ cinq secondes de champ vide avant le monstre : crochet trop lent |
 
 Le Gashadokuro de `blender/gashadokuro.py` reprend le mécanisme (une règle qu'on entend), pas les images :
 1. **Une règle que l'oreille vérifie** : « tant que tu l'entends, tu es en sécurité ». Le bruit commence avant 0,2 s.
