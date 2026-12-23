@@ -47,7 +47,7 @@ def zone(nom,c,e,p,cible,t=1.):
     l=D.lights.new(nom,'AREA');l.size=t;l.energy=e;l.color=lin(c);o=D.objects.new(nom,l);COL.objects.link(o);o.visible_camera=False;return o
 def eclaire(o,p,cible,c,e,t=1.):o.location=p;o.rotation_euler=(Vector(cible)-Vector(p)).to_track_quat('-Z','Y').to_euler();o.data.color=lin(c);o.data.energy=e;o.data.size=t;o.hide_render=e<=0
 def monde():
-    global M,G,K_,N_,D_,R_,T_,C_,KEY,RIM,FEU,LMP,FLA,TOR,TOL,HUILE,VI,AR,COF,PIE,GOU,FLQ,PAN,HS,PLUS,PL,PLL
+    global M,G,K_,N_,D_,R_,T_,C_,KEY,RIM,FEU,LMP,FLA,TOR,TOL,HUILE,VI,AR,COF,PIE,GOU,FLQ,TRA,PAN,HS,PLUS,PL,PLL
     M=musee();mains=('repos','ouvert','index','prise')
     G=Heros('G','gardien',vis=dict(taches=1,sourc='#b97a2c'),mains=mains);K_=Heros('K','kappa',taille=.74,vis=dict(bouche='rien',joue=0,ouv=1.1,sourc='#1d2a1c'),mains=('repos','ouvert'));N_=Heros('N','nokken',vis=dict(iris='#8fe8b8',blanc='#eefae8',ouv=.6,sa=-.2,sourc='#1f3d24',joue=0,poch=.5,bouche='sourire'),mains=('repos','prise'));D_=Heros('D','draugr',taille=1.12,vis=dict(iris='#4fd6ff',sourc='#d9e2e6',joue=0,ouv=.75,sa=.8,bouche='rien',poch=.7),mains=('repos','ouvert'))
     R_=Heros('R','directrice','#f6d9c4',vis=R7,mains=('repos',),jupe=True);T_=Heros.seule('T','#f6d9c4',MO);C_=Cou(chair('#f6d9c4'));HS=dict(G=G,K=K_,N=N_,D=D_,R=R_,T=T_)
@@ -73,6 +73,13 @@ def monde():
     for i in range(16):b=Bati();b.met(sph(.05+.02*(i%3),10,(1,1,1.4)),Ea,v=0);GOU.append(b.fin('goutte%d'%i))
     b=Bati();b.met(lathe([(0,.0),(.5,.0),(.5,.02),(.44,.035),(0,.035)],36),Ea,v=0);FLQ=b.fin('flaque')
     # panneau de consigne sur pied
+    # traces humides devant la vitrine 5 : pieds a trois doigts
+    TRA=vide('traces5',D.objects['vit5']);b=Bati();Hu=mat('#1c3a2c',.06,coat=1,spec=.9)
+    for i in range(6):
+        q=1 if i%2 else -1
+        with b.pousse((q*.21-.05*i,-1.35-.52*i,.028),(0,0,q*.12)):
+            b.met(sph(.13,14,(1,1.35,.06)),Hu,v=0);[b.met(sph(.062,10,(.8,1.9,.10)),Hu,(k*.115,-.22+.03*abs(k),0),(0,0,k*.35),v=0) for k in(-1,0,1)]
+    TRA=b.fin('traces5_m',TRA)
     PAN=vide('panneau',None,(1.15,26.6,.22));b=Bati();b.met(cyl(.22,.26,.06,24,.02),Or_,(0,0,.03),v=0);b.met(cyl(.03,.03,1.1,12),Or_,(0,0,.58),v=0);b.met(boite(.98,.07,.72,.03,3),Or_,(0,0,1.40),v=0);b.met(boite(.90,.075,.64,.02,2),mat('#fffaf0',.6),(0,-.005,1.40),v=0)
     for t_,h,z,c in(('CONSIGNE N° 7',.070,1.64,'#b3202e'),('SURVEILLE',.098,1.50,'#1d1a22'),('SA TÊTE',.150,1.35,'#b3202e'),('PAS SON CORPS',.082,1.17,'#1d1a22')):b.met(texte(t_,h,.012,'fira-sans-700'),mat(c,.6),(0,-.05,z),v=0)
     b.fin('panneau_m',PAN);PLUS=[KEY,RIM,CAM,LMP,FLA,TOR,AR,VI,COF,PIE,FLQ,*GOU,*[p for p in M['porte'].values() if p],D.objects['voile5']]
@@ -83,7 +90,7 @@ def neutre(hs):
     for o in(LMP,TOR,PIE,COF,VI,AR):voir(o,False)
     if 'D' in hs:voir(COF,True)
     if 'N' in hs:voir(VI,True);voir(AR,True)
-    for o in[*GOU,FLQ]:o.hide_render=True
+    for o in[*GOU,FLQ,TRA]:o.hide_render=True
     voir(M['v'][5],True)
     for p in M['porte'].values():
         if p:p.rotation_euler=(0,0,0);voir(p,True)
@@ -218,9 +225,16 @@ def _(u,s,t):
     G.pose((-1.9,-6.72,-.16),PI,t,pen=-.10,tete=(-.05,0,.10));[G.pied(i,(q*.55,-1.55,.45)) for i,q in enumerate((-1,1))];[G.main(i,(q*1.35,-1.0,.72),(q,.6,-.2)) for i,q in enumerate((-1,1))];G.cas.rotation_euler=(-.05,.28,.35);G.cas.location=(.12,.02,1.42);v=1 if u<.62 else .5;G.mine(ouv=1.18 if v==1 else .42,ouvd=1.05 if v==1 else .5,pup=.5,bouche='vague' if v==1 else 'plat',poch=1,sa=-.35,so=.3,joue=0,ride=.6);eclaire(KEY,(-.6,-4.0,2.8),(-1.9,-6.7,1.3),'#ffe2b8',85,1.3);eclaire(RIM,(-3.7,-5.6,3),(-1.9,-6.8,1.5),'#ffc98a',60,.7);cadre((-1.78,mix(-3.35,-3.55,u),1.42),(-1.9,-6.7,1.34),40,f=3.5,t=t,net=3.0)
 @plan_('plusque',1.7,MATIN,[(.05,'Une de réglée.'),(.85,'Plus que six.')],[(.1,'ting',.7)],'G')
 def _(u,s,t):v=back(ss(.05,.3,u));G.pose((-.45,14.6,0),.06,t,tete=(.08*v,.05,.05));G.cas.rotation_euler=(0,.10,0);G.tenir(0,'index');G.main(0,(-1.15,-1.1,mix(.6,2.6,v)),(-1,.2,-.5),rot_=(PI,0,0));G.mine(ouv=.8*cl(t,.3),bouche='coin',poch=.8,so=.15,joue=.2);eclaire(KEY,(.9,11.9,2.9),(-.4,14.6,1.5),'#ffe2b8',90,1.4);eclaire(RIM,(1.4,16.8,3.4),(-.4,14.6,1.5),'#ffc98a',90,.8);cadre((.05,11.0,1.35),(-.62,14.6,1.5),44,f=7,t=t,net=3.4)
-@plan_('cinq',2.6,MATIN,[(1.0,'La cinq…'),(1.75,'est vide.')],[(.25,'drap',1),(1.0,'silence',1),(1.7,'impact',1)],'G')
+@plan_('cinq',1.75,MATIN,[(1.0,'La cinq…')],[(.25,'drap',1),(1.0,'silence',1)],'G')
 def _(u,s,t):
-    v=ss(.36,.46,u);G.pose((-.45,14.6,0),.06,t,tete=(.02,-.55*v,0),resp=.5);G.cas.rotation_euler=(0,.10,0);G.mine(ouv=mix(.8,1.32,v),pup=mix(1,.4,v),rx=-.75*v,bouche='coin' if v<.4 else 'plat',poch=.8,so=.6*v,sa=-.6*v,sueur=.2+.3*u if u>.6 else 0);V5=D.objects['voile5'];d=ss(.06,.30,u)**1.6;V5.scale=(1+.16*d,1+.16*d,mix(1,.09,d));V5.location=(.0,-.12*d,.04);eclaire(KEY,(.9,11.9,2.9),(-.6,14.6,1.5),'#ffe2b8',90,1.4);eclaire(RIM,(-1.2,15.6,3.6),(-3,18,1.9),'#ffd9a8',130,.9);cadre((.05,mix(11.0,11.35,ss(.4,1,u)),1.35),(mix(-.62,-.80,ss(.3,.6,u)),14.6,1.6),44,f=9,t=t,net=4.2)
+    u=s/2.6;v=ss(.36,.46,u);G.pose((-.45,14.6,0),.06,t,tete=(.02,-.55*v,0),resp=.5);G.cas.rotation_euler=(0,.10,0);G.mine(ouv=mix(.8,1.32,v),pup=mix(1,.4,v),rx=-.75*v,bouche='coin' if v<.4 else 'plat',poch=.8,so=.6*v,sa=-.6*v,sueur=.2+.3*u if u>.6 else 0);V5=D.objects['voile5'];d=ss(.06,.30,u)**1.6;V5.scale=(1+.16*d,1+.16*d,mix(1,.09,d));V5.location=(.0,-.12*d,.04);eclaire(KEY,(.9,11.9,2.9),(-.6,14.6,1.5),'#ffe2b8',90,1.4);eclaire(RIM,(-1.2,15.6,3.6),(-3,18,1.9),'#ffd9a8',130,.9);cadre((.05,mix(11.0,11.35,ss(.4,1,u)),1.35),(mix(-.62,-.80,ss(.3,.6,u)),14.6,1.6),44,f=9,t=t,net=4.2)
+@plan_('vide5',1.65,MATIN,[(.05,'est vide.')],[(0,'impact',1),(.45,'coeur',.8)],'G')
+def _(u,s,t):
+    """contrechamp : la vitrine ouverte, le drap au sol, des traces humides qui viennent vers nous"""
+    o=D.objects['vit5'];m=o.matrix_world;L=lambda x,y,z:tuple(m@Vector((x,y,z)))
+    V5=D.objects['voile5'];V5.scale=(1.16,1.16,.09);V5.location=(0,-.12,.04);TRA.hide_render=False
+    a=math.atan2(*(np.array(L(1,0,0))-np.array(L(0,0,0)))[[1,0]]);G.pose(L(1.22,-1.55,0),a+2.5,t,tete=(.02,.35,.04*math.sin(s*30)),resp=.6);G.mine(ouv=1.35,pup=.4,rx=-.5,bouche='vague',poch=.8,so=.7,sa=-.7,sueur=(.2+s*.5)%1)
+    eclaire(KEY,L(.2,-.3,3.45),L(0,0,.6),'#cfeaff',70,.7);eclaire(RIM,L(-2.6,-3.6,3.0),L(.6,-.6,1.2),'#ffd9a8',90,1.2);z=mix(0,.55,ss(0,1,u));cadre(L(-1.5+.3*z,-5.2+z,1.75),L(.22,-.4,1.42),70,f=9,t=t,net=4.9)
 def temps():
     t=0
     for p in PLANS:p['f0']=round(t*FPS);t+=p['dur'];p['f1']=round(t*FPS)

@@ -11,14 +11,14 @@ F,F2,F3,F4=police(600,68),police(700,34),police(700,58),police(700,40)
 BLANC,ROUGE,OR=skia.ColorWHITE,skia.Color(255,74,66),skia.Color(255,206,84)
 
 # --- sous-titres : un mot fort en couleur (rouge = menace, or = regle ou gag)
-BAS=dict(crochet=1420,derriere=1440,moi=1590,oeil=1500,regarde=1590)      # gros plans : jamais de texte sur la bouche
+BAS=dict(crochet=1420,derriere=1440,moi=1590,oeil=1500,regarde=1590,vide5=1080)      # gros plans : jamais de texte sur la bouche
 MOTS={'derrière':ROUGE,'corps,':ROUGE,'sept.':OR,'sept':OR,'tête':ROUGE,'cou':ROUGE,'vide.':ROUGE,'coincée.':OR,'monstres.':ROUGE,'kappa.':OR,'nøkken.':OR,'draugr.':OR,'l’huile.':OR,'non.':ROUGE,'six.':ROUGE,'huile':OR,'violon.':OR,'or.':OR,'seul':OR}
 SUB=[]
 for p in PL:
     s=p['sub']
     for i,(a,t) in enumerate(s):
         SUB.append((p['f0']/FPS+a,(p['f0']/FPS+s[i+1][0]) if i+1<len(s) else p['f1']/FPS,t,BAS.get(p['nom'],1352)))
-PLAQUES={'kappa1':('RÈGLE N° 1','JAPON'),'nokken1':('RÈGLE N° 2','NORVÈGE'),'draugr1':('RÈGLE N° 3','PAYS NORDIQUES')}
+PLAQUES={'kappa1':('RÈGLE N° 1','JAPON'),'nokken1':('RÈGLE N° 2','NORVÈGE'),'draugr1':('RÈGLE N° 3','ISLANDE')}
 
 # --- etalonnage : gamma, saturation, contraste, teinte des ombres (BVR), teinte des lumieres
 JOUR=(1.0,1.10,.20,(4,0,2),(-6,1,5));NUIT=(.76,1.30,.34,(17,2,-5),(-10,2,9));LAMPE=(.84,1.16,.26,(12,0,0),(-6,2,6))
@@ -26,9 +26,9 @@ ETAL={n:NUIT for n in('crochet','torche','ras','oeil','derriere','cri','fuite','
 ETAL.update({n:LAMPE for n in('sanstete','mamie','verifie','monte','suit1','suit2','suit3','sourit','boit','bosse')});ETAL['eteinte']=(.80,1.1,.2,(14,2,-4),(0,0,0))
 # --- chocs : flash blanc, secousse (pixels), decalage des couleurs
 FLASH={'entree':.75,'derriere':.35,'cri':.5,'matin':.6}
-SECOUSSE={'crochet':16,'derriere':26,'cri':44,'coince':26,'cinq':0}
+SECOUSSE={'crochet':16,'derriere':26,'cri':44,'coince':26,'vide5':22}
 TREMBLE={'fuite':9,'zigzag':9,'cri':14,'sourit':3,'derriere':2.5,'oeil':2}
-COUP=('moi','kappa1','nokken1','draugr1','consigne','oeil','sourit','cri','coince','moinon','badge','dort','regarde')
+COUP=('moi','kappa1','nokken1','draugr1','consigne','oeil','sourit','cri','coince','moinon','badge','dort','regarde','vide5')
 
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 R2=(((xx-W/2)/(W*.72))**2+((yy-H*.47)/(H*.62))**2)
@@ -63,14 +63,15 @@ def plaque(cv,s,haut,bas):
     for sx in(-1,1):cv.drawCircle(sx*(w/2-31),0,8,peint(skia.Color(110,66,18,al)));cv.drawLine(sx*(w/2-31)-5,-4,sx*(w/2-31)+5,4,peint(skia.Color(60,34,8,al),StrokeWidth=3))
     for t,f,y in((haut,F3,8),(bas,F2,46)):cv.drawTextBlob(skia.TextBlob.MakeFromString(t,f),-f.measureText(t)/2,y,peint(skia.Color(66,28,8,al)))
     cv.restore()
-def compteur(cv,s,fin):
+def compteur(cv,s,n):
     """les sept vitrines : la 7 est reglee, la 5 s'ouvre"""
+    fin=n!='plusque'
     for i in range(7):
         k=rebond((s-.1-i*.04)/.2) if s>.1+i*.04 else 0
         if not fin or k<0:k=max(0,k)
         if fin:k=1
-        x=W/2+(i-3)*106;vide=fin and i==4 and s>1.75;regle=i==6 and(fin or s>.45);cv.save();cv.translate(x,1512)
-        if vide:k=1+.25*max(0,1-(s-1.75)/.3)+.04*np.sin(s*14)
+        x=W/2+(i-3)*106;vide=n=='vide5' and i==4;regle=i==6 and(fin or s>.45);cv.save();cv.translate(x,1512)
+        if vide:k=1+.25*max(0,1-s/.3)+.04*np.sin(s*14)
         cv.scale(k,k);r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-42,-50,84,100),14,14);cv.drawRRect(r.makeOffset(0,7),peint(skia.Color(0,0,0,120),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9)))
         cv.drawRRect(r,peint(skia.Color(206,28,40) if vide else skia.Color(232,178,72) if regle else skia.Color(30,24,40,225)));cv.drawRRect(r,peint(skia.Color(255,226,150),Style=skia.Paint.kStroke_Style,StrokeWidth=4))
         if regle:q=skia.Path();q.moveTo(-19,1);q.lineTo(-5,17);q.lineTo(21,-17);cv.drawPath(q,peint(skia.Color(60,26,8),Style=skia.Paint.kStroke_Style,StrokeWidth=10,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join))
@@ -105,7 +106,7 @@ def image(f):
     if g and i<5:a=a+(255-a)*g*(1-i/5)**1.6
     a=np.clip(a,0,255).astype(np.uint8);A=np.dstack([a,np.full((H,W,1),255,np.uint8)]).copy();sf=skia.Surface(A,colorType=skia.kBGRA_8888_ColorType);cv=sf.getCanvas()
     if n in PLAQUES:plaque(cv,s,*PLAQUES[n])
-    if n in('plusque','cinq'):compteur(cv,s,n=='cinq')
+    if n in('plusque','cinq'):compteur(cv,s,n)
     for t0,t1,x,y0 in SUB:
         if t0-1e-6<=t<t1-1e-6:
             u=(t-t0+1/FPS)/.13;k=.80+.20*rebond(u);T=lignes(x);y=y0-(len(T)-1)*40;cv.save();cv.translate(W/2,y);cv.scale(k,k)

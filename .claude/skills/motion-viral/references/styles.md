@@ -139,7 +139,8 @@ Deux références disséquées image par image, fournies par l'utilisateur : une
 
 - **Étalonner plan par plan au montage** (`montage7.py`, table `ETAL`) : une nuit rendue en 3D sort terne et grise. Gamma 0,76, saturation 1,30, ombres bleues, lumières chaudes. Débruiter un peu avant d'éclaircir. Aucun recalcul 3D.
 - **Un mot fort en couleur par phrase** : rouge pour la menace, or pour la règle ou le gag. Jamais de texte sur une bouche.
-- **Repères de série** : plaque de laiton « RÈGLE N° 1 », puis compteur des sept vitrines à la fin, la 7 cochée, la 5 qui passe au rouge.
+- **Repères de série** : plaque de laiton « RÈGLE N° 1 », puis compteur des sept vitrines à la fin, la 7 cochée.
+- **La chute se montre, elle ne se dit pas** : « La cinq est vide » a son propre plan, vitrine ouverte, drap au sol, traces humides qui viennent vers la caméra.
 - **Caméra ajoutée au montage** : zoom de 5 % amorti à la coupe, secousse sur le cri, tremblement pendant la course.
 
 ### Pourquoi « Gashadokuro » n'a pas plu
