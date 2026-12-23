@@ -147,7 +147,7 @@ def p4(u,t,T,f):
     g=G;g['rien']();s=t/.36-.4;i=int(min(6,max(0,math.floor(s))));j=min(6,i+1);e=ss(.55,1,s-math.floor(s)) if s>0 else 0;c=feu(i).lerp(feu(j),e);d=1-ss(2.75,3.3,t)*.0
     cadre((.42,mix(YM,c.y,.55),mix(1.62,c.z,.62)),(-L_/2,mix(YM,c.y,.72),mix(1.62,c.z,.80)),52,0,f=5,t=t,tremble=.5);maj();g['torche'](c,22,27);g['allume'](0,.05)
 def p5(u,t,T,f):
-    g=G;g['rien']();cadre((0,.1,1.45),(0,6,1.40),46,0,f=2.8,net=.40,t=t,tremble=.3);te=g['te'];voir(te,1);te.location=(.0+.004*math.sin(t*2),.52,1.422+.006*math.sin(t*2.6)-.12*(1-outC(t/.35)));te.rotation_euler=(-.10,.03,.04);e=0 if t<.35 else 1 if t<.8 else 2 if t<1.55 and f%10<5 else 3 if t<1.55 else 4;g['mt'].node_tree.nodes['im'].image=image(f'ecran{e}');g['TE'].data.energy=.10;g['TE'].location=(0,.42,1.46);g['allume'](1,.35);g['long']('debout',f,-.42 if t<2.2 else -.33,6.6 if t<2.2 else 3.6)
+    g=G;g['rien']();cadre((0,.1,1.45),(0,6,1.40),46,0,f=2.8,net=.30,t=t,tremble=.3);te=g['te'];voir(te,1);te.location=(.027+.004*math.sin(t*2),.405,1.428+.006*math.sin(t*2.6)-.12*(1-outC(t/.35)));te.rotation_euler=(-.10,.03,.04);e=0 if t<.35 else 1 if t<.8 else 2 if t<1.55 and f%10<5 else 3 if t<1.55 else 4;g['mt'].node_tree.nodes['im'].image=image(f'ecran{e}');g['TE'].data.energy=.05;g['TE'].location=(-.10,.40,1.30);g['allume'](1,.35);g['long']('debout',f,-.62 if t<2.2 else -.62,6.6 if t<2.2 else 3.6)
 def p6(u,t,T,f):
     g=G;g['rien']();c=feu(7);a=ss(0,.42,u);e=ss(.55,1,u)**1.4;cadre((mix(.62,-.50,e),mix(YM,c.y,mix(a*.5,1,e)),mix(1.66,c.z,mix(a*.5,1,e))),(-L_/2,mix(YM,c.y,a),mix(1.66,c.z,a)),56,mix(0,-.10,e),f=5,t=t,tremble=mix(.6,.05,e));maj();g['torche'](feu(4).lerp(c,a),mix(26,12,e),mix(32,60,e))
 def p7(u,t,T,f):
