@@ -3,10 +3,11 @@ import sys,json,os,subprocess,numpy as np,cv2,skia
 from concurrent.futures import ThreadPoolExecutor
 cv2.setNumThreads(1)
 D,J,OUT=sys.argv[1:4];P=json.load(open(J));FPS=P['fps'];N=P['images'];W,H=1080,1920;ICI=os.path.dirname(os.path.abspath(__file__));F=skia.Font(skia.Typeface.MakeFromFile(ICI+'/../studio/polices/poppins-600.ttf'),66);F.setEdging(skia.Font.Edging.kAntiAlias);F2=skia.Font(skia.Typeface.MakeFromFile(ICI+'/../studio/polices/poppins-700.ttf'),34)
+BAS=dict(moi=1590,oeil=1600,regarde=1590)      # gros plans : jamais de texte sur la bouche
 SUB=[]
 for p in P['plans']:
     s=p['sub'];fin=p['f1']/FPS
-    for i,(a,t) in enumerate(s):t0=p['f0']/FPS+a;SUB.append((t0,(p['f0']/FPS+s[i+1][0]) if i+1<len(s) else fin,t))
+    for i,(a,t) in enumerate(s):t0=p['f0']/FPS+a;SUB.append((t0,(p['f0']/FPS+s[i+1][0]) if i+1<len(s) else fin,t,BAS.get(p['nom'],1352)))
 CHOC={p['f0']:g for p in P['plans'] for k,g in(('sanstete',.0),('entree',.75),('derriere',.35),('cri',.5)) if p['nom']==k}
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);VI=(1-.20*np.clip((((xx-W/2)/(W*.72))**2+((yy-H*.47)/(H*.62))**2)-.35,0,1.2)**1.2)[...,None];G=[np.random.default_rng(i).normal(0,1.5,(H//2,W//2)).astype(np.float32) for i in range(5)];G=[cv2.resize(g,(W,H))[...,None] for g in G]
 def lignes(t):
@@ -23,9 +24,9 @@ def image(f):
     for f0,g in CHOC.items():
         if 0<=f-f0<5:a=a+(255-a)*g*(1-(f-f0)/5)**1.6
     a=np.clip(a,0,255).astype(np.uint8);t=f/FPS;A=np.dstack([a,np.full((H,W,1),255,np.uint8)]).copy();sf=skia.Surface(A,colorType=skia.kBGRA_8888_ColorType);cv=sf.getCanvas()
-    for t0,t1,x in SUB:
+    for t0,t1,x,y0 in SUB:
         if t0-1e-6<=t<t1-1e-6:
-            u=min(1,(t-t0+1/FPS)/.13);k=.86+.14*(1+2.2*(u-1)**3+1.2*(u-1)**2);L=lignes(x);y=1352-(len(L)-1)*40;cv.save();cv.translate(W/2,y);cv.scale(k,k)
+            u=min(1,(t-t0+1/FPS)/.13);k=.86+.14*(1+2.2*(u-1)**3+1.2*(u-1)**2);L=lignes(x);y=y0-(len(L)-1)*40;cv.save();cv.translate(W/2,y);cv.scale(k,k)
             for i,l in enumerate(L):ecrit(cv,l,0,i*82,F)
             cv.restore()
     if t<P['plans'][1]['f1']/FPS:
