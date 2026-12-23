@@ -1,6 +1,7 @@
 """Montage : agrandissement, etalonnage par plan, camera, poussiere, sous-titres, plaques.
 python montage5.py <dossier images> <temps.json> sortie.mp4 | planche.jpg [f,f,...]   (DEB et FIN : un segment du film)"""
 import sys,json,os,subprocess,bisect,numpy as np,cv2,skia
+from lissage import lisse
 from concurrent.futures import ThreadPoolExecutor
 cv2.setNumThreads(1)
 D,J,OUT=sys.argv[1:4];P=json.load(open(J));FPS=P['fps'];N=P['images'];W,H=1080,1920
@@ -90,7 +91,7 @@ def compteur(cv,s,n):
         cv.restore()
 
 def image(f):
-    a=cv2.imread(f'{D}/{f:04d}.jpg')
+    a=lisse(cv2.imread(f'{D}/{f:04d}.jpg'))
     if a is None:return None
     p=PL[bisect.bisect_right(DEBUTS,f)-1];n=p['nom'];i=f-p['f0'];s=i/FPS;t=f/FPS;nuit=p['lieu']=='P' or n in('cinqvide','trempe','perce','quatre')
     # camera : coup de zoom a la coupe, secousse amortie, tremblement
