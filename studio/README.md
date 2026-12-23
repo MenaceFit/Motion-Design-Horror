@@ -44,6 +44,21 @@ python dessins.py rendu                                           # 606 images, 
 cd ../motion && LOU=/tmp/lou/im node rendu.mjs scenes/lou.mjs ../studio/sorties/les_dessins_de_lou.mp4 24 1 3
 ```
 
+## « La vitrine n° 7 » (71 s, 41 plans, avec son)
+
+Un gardien débutant, sept monstres, une consigne : surveiller la tête, pas le corps.
+
+```bash
+cd blender && pip install bpy numpy scipy opencv-python skia-python fonttools
+export STUDIO_TMP=/tmp/v7
+python vitrine7.py temps                              # durées, sous-titres et sons -> v7.json
+python vitrine7.py essai crochet:0,.5,.95 kappa2:.4   # essais (LARG, HAUT, ECH pour la taille et la finesse)
+ECH=3 python vitrine7.py rendu                        # 1709 images 720x1280, reprenable
+python montage7.py $STUDIO_TMP/v7 $STUDIO_TMP/v7.json $STUDIO_TMP/maitre.mp4
+python ../studio/audio/vitrine7.py $STUDIO_TMP/v7.json $STUDIO_TMP/son.wav
+../motion/livrer.sh $STUDIO_TMP/maitre.mp4 ../studio/sorties/vitrine7.mp4 $STUDIO_TMP/son.wav
+```
+
 ## « Gashadokuro » (34 s, légende japonaise, avec son)
 
 ```bash

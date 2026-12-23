@@ -114,6 +114,33 @@ Le Gashadokuro de `blender/gashadokuro.py` reprend le mécanisme (une règle qu'
 - **Estampe animée** (`blender/estampe.py`) : passe lumière + normales en une image, contours par gradient des normales, tailles d'ombre par sinus déformé, 12 i/s ; ciel dégradé, soleil plat, bandes de brume et grain de bois en 2D.
 - **Pose par matrice monde** (`Geant.tete_a`) : on place la tête là où le cadre l'exige, le corps suit.
 
+## C quinquies. Personnage attachant et un gag par plan (relevé du 23/12/2026)
+
+Deux références disséquées image par image, fournies par l'utilisateur : une histoire de cityofmoussa (184 s) et « El Silbón » de nullnuclearbr (61 s). On reprend la grammaire, jamais les personnages, noms ou décors.
+
+| Point mesuré | cityofmoussa | nullnuclearbr |
+|---|---|---|
+| Rythme | environ 105 coupes en 170 s : un plan de 1,7 s, une idée | plus lent, texte par blocs courts en capitales |
+| Accroche | une porte lumineuse s'ouvre sur la ville en 0,8 s | rangée de tubes à monstres, curseur, « lequel s'est échappé ? », puis nom + ordre de 2 à 3 mots |
+| Attachement | un héros perdant, visage dessiné très expressif | « toi », deuxième personne |
+| Structure | règle du monde, 3 exemples, héros raté, 3 échecs, interdit, transgression, retournement, « il en reste six » | lieu et heure, règle donnée par un ancien, signes, apparition, fuite, preuve au matin |
+| Couleur | chaud, gris-vert à la menace, bleu nuit, lumière du pouvoir, retour au chaud | noir, néon rouge |
+| Sous-titres | demi-gras blanc arrondi, contour noir doux, 2 à 5 mots, vers 62 % de la hauteur | capitales, halo blanc, un mot rouge |
+
+### Ce que j'en ai tiré (film `vitrine7.py`)
+
+- **Le visage fait la moitié du film.** `blender/visage.py` le redessine à chaque image : ouverture de chaque œil, direction du regard, pupille, sourcils, 12 bouches, sueur, cernes. Un gros plan demi-paupières après une phrase plate vaut un gag.
+- **La règle énoncée porte le piège.** « Surveille sa tête, pas son corps » : le spectateur comprend avant le héros, et c'est lui qui a peur.
+- **Trois exemples drôles avant la peur.** Ils installent le monde, puis le quatrième tourne mal.
+- **Le défaut du héros le sauve** (la vieille lampe à huile de mamie), et le folklore réel donne la chute : la rokurokubi boit l'huile des lampes.
+- **Finir sur un manque** : « Plus que six », puis une vitrine vide.
+- **Script de couleur écrit avant les plans** : cinq éclairages (`JOUR, SOIR, NUIT, NOIR, MATIN`) partagés par tous.
+- **Trois lumières par plan** : principale, contre-jour coloré, lampe tenue par le héros. Le décor seul ne suffit jamais à éclairer un visage.
+
+### Pourquoi « Gashadokuro » n'a pas plu
+
+Aucun visage auquel s'attacher, 7 plans en 34 s, décor vide, rouge et noir du début à la fin, une règle sans retournement. La qualité du monstre ne compense pas.
+
 ### Zoom infini : ce qui le fait marcher
 
 - Le portail suivant est centré sur **le même point fixe** à tous les niveaux : sinon la caméra change de direction à chaque passage et la coupe se sent.

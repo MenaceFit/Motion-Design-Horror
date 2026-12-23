@@ -16,6 +16,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 | Horreur mêlant 3D et dessin | Blender pour le lieu, `crayon.mjs` pour les dessins, montage dans `motion/` | `blender/dessins.py` + `motion/scenes/lou.mjs` |
 | Maquette en papier, calendrier, boucle par mise en abyme | Blender + couches PNG | `blender/case24.py` + `motion/scenes/case24.mjs` |
 | Eau noire, descente, échelle géante | Blender + coupe 2D | `blender/corde.py` + `motion/scenes/corde.mjs` |
+| **Histoire à personnages, un gag par plan (style cityofmoussa) : à choisir par défaut pour un récit** | Blender, visages dessinés image par image | `blender/heros.py` (personnages), `blender/visage.py` (expressions), `blender/musee.py` (décor), `blender/vitrine7.py` (tableau de plans), `blender/montage7.py`, `studio/audio/vitrine7.py` |
 | Monstre, os, créature en 3D ; estampe japonaise animée ; bande-son synthétisée | Blender + 2D + numpy | `blender/gashadokuro.py`, `blender/estampe.py`, `motion/scenes/gashadokuro.mjs`, `studio/audio/gashadokuro.py` |
 | Personnages en blocs, décors, lumière réaliste | `blender/` (Cycles) | `blender/ombre.py` et ses décors |
 | Un objet réaliste dans un film 2D (chrome, verre) | Blender à fond transparent, incrusté | `blender/chrome.py` + `prepare()` dans `un-point.mjs` |
@@ -26,7 +27,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 2. **Une idée en une phrase, un fil conducteur.** Un élément survit à chaque coupe (un point, une couleur, un objet). Sans lui, un showreel n'est qu'une suite d'effets.
 3. **Grille de temps d'abord.** Sans voix : 120 BPM, un temps = 0,5 s, toutes les coupes sur un temps. Avec voix : la voix en premier, chaque coupe sur un mot.
 4. **Écrire chaque scène comme une fonction pure `s(t)`**, sans état : n'importe quelle image se recalcule seule, donc en parallèle et avec un vrai flou de mouvement.
-5. **Planche, regarder, corriger, recommencer**, avant tout rendu long.
+5. **Planche, regarder, corriger, recommencer**, avant tout rendu long. Pour un film à plans : début, milieu et fin de **chaque** plan en miniature (216×384), et le premier plan en taille réelle.
 6. **Rendre** en segments reprenables (la machine peut redémarrer), puis `controle.py`.
 
 ## Règles qui font la différence
@@ -66,5 +67,10 @@ python controle.py sorties/film.mp4 60 35                       # i/s et durée 
 | Surface en mouvement devenue aplat (vague, bloc) | silhouette sans détail ni repère | la remplacer par une forme lisible en 0,3 s (œil, main, visage) et vérifier en taille réelle avant le rendu long |
 | Monstre caché par un élément du décor | cadrage jugé sur la maquette, pas sur l'image 1 | regarder l'image 1 en taille réelle : visage du monstre dégagé, yeux allumés |
 | Rendu long perdu | processus coupé | un fichier par image ou par segment, reprise automatique |
+| Un récit laisse froid malgré un beau rendu | pas de visage, plans de 5 s, décor vide, une seule ambiance | héros expressif, 1,5 à 2 s par plan, une idée par plan, script de couleur (`references/styles.md`, C quinquies) |
+| Visage figé sur l'expression du plan précédent, ou visage d'un autre personnage | Cycles garde en mémoire une image modifiée | un fichier image par expression, jamais de pixels réécrits (`Heros.peint`) |
+| Courbe noire (cou, câble) | matériau lisant une couleur de sommet absente des courbes | matériau simple dédié (`chair()` dans `vitrine7.py`) |
+| Miroir inattendu devant le sujet | vitre vue en incidence rasante | masquer la porte vitrée pour ce plan |
+| Membre long qui ressemble à un moignon | il s'éloigne dans l'axe de la caméra | lui faire traverser le champ, en S |
 
 Ne pas dire « fini » sans avoir regardé la planche du **fichier final** et lancé `controle.py`.

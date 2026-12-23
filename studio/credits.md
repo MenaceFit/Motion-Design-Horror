@@ -9,6 +9,8 @@
 | three.js | Licence MIT |
 | Légende de l'Ankou | Folklore de Basse-Bretagne, popularisé par Anatole Le Braz (1893). Points repris : le dernier mort de l'année devient l'Ankou ; sa charrette grince. Recoupé dans des extraits de sources secondaires, texte original non consulté. L'histoire racontée est une fiction |
 | Gashadokuro | Consulté : yokai.com (Matthew Meyer) et Wikipédia anglophone. Repris : ossements de morts de faim ou au combat sans sépulture, rancune, claquement « gachi gachi », approche silencieuse. Wikipédia situe son apparition imprimée en 1966 et le rattache à une estampe de Kuniyoshi : ne pas le présenter comme une légende antique. La règle « tant que tu l'entends, tu es en sécurité » est notre déduction, pas un texte traditionnel |
+| La vitrine n° 7 | Consulté : yokai.com (rokurokubi, kappa), Wikipédia anglophone (draugr, nixie). Repris : cou qui s'allonge la nuit pendant que le corps dort, huile des lampes, elle peut l'ignorer elle-même ; kappa obligé de rendre un salut, eau de son crâne ; musique du nøkken ; draugr gardien de trésor. Inventé : le musée, les règles affichées, le gardien, l'intrigue |
+| Poppins | SIL Open Font License (`polices/OFL-poppins.txt`) |
 | Police des kanas | IPA Gothic, IPA Font License |
 
 Images et voix étant synthétiques, activer le libellé « contenu généré par IA » à la publication.
