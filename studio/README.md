@@ -44,6 +44,23 @@ python dessins.py rendu                                           # 606 images, 
 cd ../motion && LOU=/tmp/lou/im node rendu.mjs scenes/lou.mjs ../studio/sorties/les_dessins_de_lou.mp4 24 1 3
 ```
 
+## « La vitrine n° 5 » (68 s, 35 plans, avec son)
+
+Épisode 2 : l'umibōzu. Le premier film du musée avec des extérieurs : port en pente, mer animée, géant, aube.
+
+```bash
+export STUDIO_TMP=/chemin/de/travail; cd blender
+python port.py dossier large rue aube                # vues d'essai du décor
+python vitrine5.py temps                             # durées, sous-titres et sons -> v5.json
+python vitrine5.py essai surgit:0,.5 dessous:.8      # essais
+python vitrine5.py rendu [plans]                     # 1638 images 720x1280, reprenable ; deux moitiés en parallèle avec FILS=2
+python montage5.py $STUDIO_TMP/v5 $STUDIO_TMP/v5.json $STUDIO_TMP/maitre5.mp4
+python ../studio/audio/vitrine5.py $STUDIO_TMP/v5.json $STUDIO_TMP/son.wav
+../motion/livrer.sh $STUDIO_TMP/maitre5.mp4 ../studio/sorties/vitrine5.mp4 $STUDIO_TMP/son.wav
+```
+
+Bruitages communs aux deux épisodes : `studio/audio/bruitages.py`.
+
 ## « La vitrine n° 7 » (72 s, 42 plans, avec son)
 
 Un gardien débutant, sept monstres, une consigne : surveiller la tête, pas le corps.

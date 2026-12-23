@@ -156,6 +156,54 @@ Aucun visage auquel s'attacher, 7 plans en 34 s, décor vide, rouge et noir du d
 - Boucle : le dernier niveau est le premier. Tout mouvement ambiant (neige, regard) a une période qui divise la durée du film.
 - Au second passage, changer un détail (ici l'enfant lève les yeux et sourit) : c'est la chute, et la raison de revoir.
 
+## C sexies. Échelle épique et question mortelle (relevé du 23/12/2026)
+
+Deux références, disséquées par planches d'images : un récit de cityofmoussa (336 s, fourni par l'utilisateur) et les 9 vidéos publiques de @horrorchoice5 (61 600 abonnés). On reprend la grammaire, jamais les personnages, noms, textes ou décors.
+
+### Ce qui fait le niveau de l'image (cityofmoussa, 336 s)
+
+| Point | Relevé |
+|---|---|
+| Montage | ~150 coupes, une toutes les 2,2 s ; −14,4 LUFS, LRA 6,9 |
+| Échelle | personnage minuscule contre un décor géant (porte, falaise, pont, mer de nuages) ; un plan sur trois est un extérieur |
+| Ciel | toujours présent, avec des cumulus en relief éclairés et un astre bas |
+| Caméra | toujours en vol ; ouverture en montée verticale très rapide avec fort flou |
+| Couleur | étalonnage crème : noirs relevés, peu de contraste, peu de saturation, halo sur les lumières ; une palette par lieu (nuit bleue, or, rose, vert d'eau) |
+| Matière | bois usé, peinture écaillée, laiton |
+| Sous-titres | Poppins 600 blanc, ombre douce, 2 à 5 mots, deux lignes au plus |
+
+### Ce qui fait les vues (@horrorchoice5)
+
+Vues lues sur la page publique : Teké Teké 1,9 M (62 s, 27 coupes), El Silbón 1,0 M (77 s), Kuchisake-onna 861 900 (72 s, 52 coupes), Dame blanche 312 600, Aka Manto 244 300, Bloody Mary 104 600, Slenderman 88 300, Krampus 83 800, animatroniques 45 100.
+
+1. Le monstre et sa **question sans bonne réponse** dans la première seconde.
+2. La règle de survie, dite en une phrase par issue (« oui : tu meurs ; non : tu meurs »).
+3. Un héros **blasé, occupé à une tâche banale**, qui traite le monstre comme un contretemps.
+4. Le monstre « bugue » : une réponse absurde mais logique casse sa règle.
+5. Un détail planté tôt devient la solution ; le monstre finit changé ou employé, puis un dernier gag.
+6. Visage du monstre vraiment inquiétant (orbites, pupilles minuscules, rangées de dents) face à un héros mignon.
+
+C'est une corrélation sur 9 vidéos d'un seul compte, pas une preuve de cause : les titres où le héros domine le monstre sont en tête.
+
+### Ce que j'en ai tiré (film `vitrine5.py`)
+
+- **Dilemme tiré du vrai folklore** : l'umibōzu réclame un tonneau et s'en sert pour couler le bateau ; un tonneau sans fond le fait puiser en vain (yokai.com). La solution (le seau percé) est plantée comme un gag administratif à 10 s, payée à 45 s.
+- **Gag qui grandit** : des traces de pas à essuyer, « pointure 38 », « 112 », « maison », avec une caméra qui recule de plus en plus.
+- **Décor extérieur complet** en code (`port.py`) : ciel, lune, nuages fusionnés puis ridés, mer en anneaux concentriques, rue en pente, jetée, ville.
+- **Deux voix à l'écran** : gardien en blanc sobre ; monstre en énormes lettres rouges qui tremblent.
+- **Plan signature** : deux yeux pâles s'ouvrent sous la barque vue du ciel pendant « Rien à signaler ».
+
+### Recettes 3D
+
+| Effet | Recette |
+|---|---|
+| Mer crédible et rapide | grille polaire centrée sur le sujet (pas proportionnel à la distance), 6 sinus + harmonique, bosselage 4D qui s'éteint avec la distance, écume portée par un attribut ; rugosité .09 |
+| Nuage en relief | 34 sphères fusionnées (remesh voxel), déplacement `1 − 2,6·abs(bruit)`, diffus + 22 % translucide, seulement 38 % de brume |
+| Lune, soleil | disque image émissif de force 1,2 à 3,4 : au-delà AgX le blanchit |
+| Géant lisible en noir | peau rugosité .13 + vernis, contre-jour de lune, yeux clairs à bord sombre, dents claires ; jamais l'émission des yeux au-dessus de .6 (disque plat) |
+| Eau qui coule | tube balistique ridé + gouttes étirées selon leur vitesse, rayon très inégal, transparence selon l'angle ; des gouttes égales font « gravier » |
+| Rendu doux | gamma < 1, noirs relevés de 12 à 17, ombres bleu-vert, lumières crème, halo dès 150/255, netteté locale réduite |
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.

@@ -17,6 +17,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 | Maquette en papier, calendrier, boucle par mise en abyme | Blender + couches PNG | `blender/case24.py` + `motion/scenes/case24.mjs` |
 | Eau noire, descente, échelle géante | Blender + coupe 2D | `blender/corde.py` + `motion/scenes/corde.mjs` |
 | **Histoire à personnages, un gag par plan (style cityofmoussa) : à choisir par défaut pour un récit** | Blender, visages dessinés image par image | `blender/heros.py` (personnages), `blender/visage.py` (expressions), `blender/musee.py` (décor), `blender/vitrine7.py` (tableau de plans), `blender/montage7.py`, `studio/audio/vitrine7.py` |
+| **Même récit, avec extérieurs épiques, mer, ciel et monstre géant : niveau visuel de référence** | Blender | `blender/port.py` (mer, nuages, ville, géant) + `blender/vitrine5.py` (plans) + `blender/montage5.py` ; `references/styles.md`, C sexies |
 | Monstre, os, créature en 3D ; estampe japonaise animée ; bande-son synthétisée | Blender + 2D + numpy | `blender/gashadokuro.py`, `blender/estampe.py`, `motion/scenes/gashadokuro.mjs`, `studio/audio/gashadokuro.py` |
 | Personnages en blocs, décors, lumière réaliste | `blender/` (Cycles) | `blender/ombre.py` et ses décors |
 | Un objet réaliste dans un film 2D (chrome, verre) | Blender à fond transparent, incrusté | `blender/chrome.py` + `prepare()` dans `un-point.mjs` |
@@ -66,6 +67,10 @@ python controle.py sorties/film.mp4 60 35                       # i/s et durée 
 | Rendu 3D trop lent | trop d'échantillons | 4 échantillons + débruitage à 900×1600 : même aspect que 8, deux fois plus vite |
 | Surface en mouvement devenue aplat (vague, bloc) | silhouette sans détail ni repère | la remplacer par une forme lisible en 0,3 s (œil, main, visage) et vérifier en taille réelle avant le rendu long |
 | Monstre caché par un élément du décor | cadrage jugé sur la maquette, pas sur l'image 1 | regarder l'image 1 en taille réelle : visage du monstre dégagé, yeux allumés |
+| Dents, gouttes ou maillage noirs | maillage créé hors `Bati` : il manque l'attribut de sommet `v` que lit `mat()` | ajouter l'attribut `v` rempli de 1 |
+| Empreintes qui se dressent sur une pente | rotation X appliquée avant Z : à 180° le signe de la pente s'inverse | inverser le signe quand l'objet est tourné de 180° |
+| Extérieur triste, tout gris | halo large du ciel trop fort | halo large ≤ .08, ciel plus saturé, étoiles ×3 |
+| Cri du monstre illisible parmi les sous-titres | même style pour tous | lettres énormes, rouges, tremblantes, pour lui seul |
 | Rendu long perdu | processus coupé | un fichier par image ou par segment, reprise automatique |
 | Un récit laisse froid malgré un beau rendu | pas de visage, plans de 5 s, décor vide, une seule ambiance | héros expressif, 1,5 à 2 s par plan, une idée par plan, script de couleur (`references/styles.md`, C quinquies) |
 | Visage figé sur l'expression du plan précédent, ou visage d'un autre personnage | Cycles garde en mémoire une image modifiée | un fichier image par expression, jamais de pixels réécrits (`Heros.peint`) |

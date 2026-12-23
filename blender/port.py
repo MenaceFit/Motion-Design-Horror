@@ -239,7 +239,7 @@ def port():
     M['nu']=[]
     for i,(x,y,z,k) in enumerate([(-120,330,34,42),(-52,390,20,40),(18,400,14,36),(95,360,24,46),(175,300,40,52),(-210,250,44,56),(-80,300,74,30),(120,290,92,34),(40,350,60,22),(250,160,60,60),(-270,90,60,60),(-150,-190,70,60),(60,-240,85,70),(190,-150,75,60),(-30,310,112,26)]):
         o=G_[i] if i<4 else instance(G_[i%4],(0,0,0));o.location=(x,y,z);o.scale=(k,k*.8,k*.72);o.rotation_euler=(0,0,-math.atan2(x,y)+(i%3-1)*.25);o.visible_shadow=False;M['nu'].append(o)
-    M['lune']=disque('lune',44,(62,430,128),_lune,1.25);M['soleil']=disque('soleil',26,(40,300,58),_soleil,1.7)
+    M['lune']=disque('lune',44,(62,430,128),_lune,1.25);M['soleil']=disque('soleil',26,(40,300,58),_soleil,3.4)
     M['tout']=[o for o in D.objects if o not in n0]+[MER.o];M['mer']=MER;M['go']=GO;M['fi']=Filet();M['tout'].append(M['fi'].o);return M
 NUITP=dict(ciel=['#86b6bf','#4f8798','#1f4a6e','#0b1f3d'],sol=((-.62,-.62,.55),'#a9d3e6',2.6,3),halo=('#cfe9f0',.07,.20),astre=(.14,1,.22),brume=('#4c7f8d',26,.55,.80),brume_s='#a8cfd0',amb=.75,expo=.45,lampes=1,etoiles=3.,contre=((.16,1,.34),'#cfeef5',4.2))
 AUBE=dict(ciel=['#ffc98c','#f59c8e','#a88cc8','#5b7fc4'],sol=((.30,.85,.30),'#ffc68a',5.5,2),halo=('#ffe6b8',.35,.5),astre=(.09,1,.08),brume=('#eba898',30,.42,.62),brume_s='#ffd9a0',amb=.85,expo=.05,lampes=.5,etoiles=0,contre=((-.7,-.5,.6),'#cfd6ff',1.6))
