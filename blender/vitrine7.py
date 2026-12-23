@@ -24,6 +24,9 @@ def tour(c,a0,a1,z0,z1,r=.50,n=7):return [(c[0]+r*math.cos(a),c[1]+r*math.sin(a)
 def nuque(p,k=1.):
     """le cou arrive par dessous, jamais a travers les cheveux"""
     x,y,z=p;return[(x+.10,y+1.0*k,z+.12),(x+.05,y+.50*k,z-.20),(x+.01,y+.16,z-.26),(x,y+.02,z-.13),(x,y,z+.02)]
+def serpent(p):
+    """le cou se voit de la galerie jusqu'a la nuque : il descend du plafond, traverse le champ et remonte"""
+    x,y,z=p;return[(-.3,19,4.9),(-.1,15,4.3),(1.0,11.5,3.3),(1.55,9.0,2.0),(1.05,7.0,1.05),(.62,5.6,.92),(x+.10,y+.75,z-.50),(x+.02,y+.25,z-.46),(x,y+.03,z-.20),(x,y,z+.02)]
 class Cou:
     N=200
     def __init__(s,m):
@@ -98,8 +101,8 @@ SLA,LS=lisser([(0,28.6,2.02),(0,28.5,2.5),(0,28.0,2.8),(-.3,27.2,2.5)]+tour(CO[2
 def _(u,s,t):
     G.pose((-.27,3.2,0),0,t,tete=(.02,-.05+.12*u,.03));G.main(1,(1.55,-1.15,.75),rot_=(0,0,.1*math.sin(t*3)));G.main(0,(-1.3,-.5,-.1));G.tenir(1,'prise');lampe_on();G.mine(ouv=.95*cl(t,1.9),bouche='sourire',so=.25,rx=-.1)
     e=ss(0,.75,u);p=(mix(.72,.29,e),mix(4.4,3.72,e),mix(1.98,1.66,e));tetep(p,-.10+.3*(1-e),-.05,mix(.55,.20,e),1.08);T_.mine(bo=mix(.1,.85,ss(.35,.95,u)),ouv=mix(.8,1.2,e),pup=mix(1,.65,e),rx=-.7*(1-ss(.5,.8,u))-.1)
-    P,L=lisser([(1.7,12,3.6),(1.7,9,4.0),(1.35,6.6,3.3),*nuque(p)]);C_.met(P,L,L,onde=.04,t=t)
-    eclaire(KEY,(-1.4,.6,2.6),(0,3.3,1.4),'#8fd0e8',45,1.2);eclaire(RIM,(1.9,5.6,3.2),(0,3.3,1.5),'#7fe0ff',90,.8);cadre((0,mix(.50,.70,u),1.50),(.03,3.3,1.46),43,f=5,t=t,net=2.6)
+    P,L=lisser(serpent(p));C_.met(P,L,L,onde=.04,t=t)
+    eclaire(KEY,(-1.4,.6,2.6),(0,3.3,1.4),'#8fd0e8',45,1.2);eclaire(RIM,(1.9,5.6,3.2),(0,3.3,1.5),'#7fe0ff',90,.8);cadre((.04,mix(.42,.62,u),1.52),(.07,3.3,1.42),45,f=5,t=t,net=2.6)
 @plan_('sanstete',1.7,NUIT,[(.05,'Son corps, lui,'),(.8,'est resté dans la vitrine.')],[(0,'coup',.8),(.1,'cou',.6)],'RT')
 def _(u,s,t):
     corps7(t);tetep((0,10,-9));C_.met(LONG,LL,12,onde=.0);M['porte'][7].rotation_euler=(0,0,-1.25);eclaire(KEY,(-1.6,25.6,2.6),(0,28.6,1.6),'#a5dcec',120,1.4);eclaire(RIM,(1.8,27.0,3.6),(0,28.5,2),'#ffb066',70,.6);cadre((mix(.55,.35,u),mix(24.0,24.7,u),1.35),(0,28.4,mix(1.95,2.35,ss(.2,1,u))),44,f=6,t=t)
@@ -179,7 +182,7 @@ def _(u,s,t):
 @plan_('derriere',2.2,NUIT,[(.15,'derrière moi.')],[(0,'coupe',1),(.3,'souffle',1),(1.3,'cou',.6)],'GT')
 def _(u,s,t):
     v=ss(.45,.62,u);G.pose((-.20,3.2,0),0,t,tete=(0,.42*v,.012*math.sin(s*42)),haut=.012*math.sin(s*47),resp=.3);G.tenir(1,'prise');G.main(1,(1.45,-1.2,.70),rot_=(.04*math.sin(s*40),0,0));lampe_on();G.mine(ouv=1.3,pup=.42,rx=mix(0,1,ss(.18,.3,u)),bouche='dents' if u>.3 else 'plat',sa=-.8,so=.6,bo=.3,sueur=(.1+s*.4)%1)
-    p=(.45,mix(3.95,3.62,ss(0,.5,u)),1.64);tetep(p,-.18-.1*v,-.03,.16+.10*math.sin(s*1.6),1.05);T_.mine(bo=.12+.35*ss(.5,1,u),ouv=.85*(1 if not .30<u<.34 else .05),rx=-.75);P,L=lisser([(1.2,12,3.8),(1.5,8.5,4.2),(1.25,6,3.4),*nuque(p)]);C_.met(P,L,L,onde=.04,t=t);eclaire(KEY,(-1.5,.7,2.6),(0,3.3,1.5),'#8fd0e8',42,1.2);eclaire(RIM,(1.9,5.5,3.2),(.2,3.4,1.5),'#7fe0ff',90,.8);cadre((.08,mix(.8,1.0,u),1.52),(.09,3.3,1.56),41,f=5,t=t,net=2.35)
+    p=(.45,mix(3.95,3.62,ss(0,.5,u)),1.64);tetep(p,-.18-.1*v,-.03,.16+.10*math.sin(s*1.6),1.05);T_.mine(bo=.12+.35*ss(.5,1,u),ouv=.85*(1 if not .30<u<.34 else .05),rx=-.75);P,L=lisser(serpent(p));C_.met(P,L,L,onde=.04,t=t);eclaire(KEY,(-1.5,.7,2.6),(0,3.3,1.5),'#8fd0e8',42,1.2);eclaire(RIM,(1.9,5.5,3.2),(.2,3.4,1.5),'#7fe0ff',90,.8);cadre((.08,mix(.8,1.0,u),1.52),(.09,3.3,1.56),41,f=5,t=t,net=2.35)
 @plan_('sourit',1.0,NUIT,[],[(0,'silence',1),(.35,'dents',1)],'T')
 def _(u,s,t):v=back(ss(.28,.55,u));p=(.05,3.6,1.5);tetep(p,0,-.02,.10+.10*v,1.05);T_.mine(bo=mix(.12,1.,v),ouv=mix(.7,1.36,v),pup=mix(.9,.38,v),so=.6*v,sa=.5,ride=.4+.5*v);P,L=lisser([(1.2,12,3.8),(1.5,8.5,4.2),(1.1,6,3.0),*nuque(p)]);C_.met(P,L,L,onde=.03,t=t);eclaire(KEY,(.3,2.1,.75),(.05,3.5,1.75),'#ffb060',16,.5);eclaire(RIM,(1.2,5,3),(0,3.6,1.8),'#7fe0ff',60,.6);cadre((.05,mix(2.12,2.30,v),1.74),(mix(.05,.09,v),3.4,1.76),38,roll=.06*v,f=4,t=t,net=1.0)
 @plan_('cri',.9,NUIT,[],[(0,'cri',1),(0,'impact',1)])
