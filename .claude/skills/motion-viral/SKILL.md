@@ -15,6 +15,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 | Zoom infini, boucle parfaite | `motion/` | copier `motion/scenes/plus-pres.mjs` (portails et niveaux) |
 | Horreur mêlant 3D et dessin | Blender pour le lieu, `crayon.mjs` pour les dessins, montage dans `motion/` | `blender/dessins.py` + `motion/scenes/lou.mjs` |
 | Maquette en papier, calendrier, boucle par mise en abyme | Blender + couches PNG | `blender/case24.py` + `motion/scenes/case24.mjs` |
+| Conte tendre et noir, marionnettes de laine image par image | Blender, poses reconstruites à chaque image | `blender/poupees.py`, `immeuble.py`, `troisieme.py` + `montage_immeuble.py` |
 | Eau noire, descente, échelle géante | Blender + coupe 2D | `blender/corde.py` + `motion/scenes/corde.mjs` |
 | **Histoire à personnages, un gag par plan (style cityofmoussa) : à choisir par défaut pour un récit** | Blender, visages dessinés image par image | `blender/heros.py` (personnages), `blender/visage.py` (expressions), `blender/musee.py` (décor), `blender/vitrine7.py` (tableau de plans), `blender/montage7.py`, `studio/audio/vitrine7.py` |
 | **Même récit, avec extérieurs épiques, mer, ciel et monstre géant : niveau visuel de référence** | Blender | `blender/port.py` (mer, nuages, ville, géant) + `blender/vitrine5.py` (plans) + `blender/montage5.py` ; `references/styles.md`, C sexies |
@@ -25,11 +26,12 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 ## Méthode
 
 1. **Disséquer la référence.** Planche de 30 images sur toute la durée, puis une seconde planche serrée (1 s) sur chaque transition. Noter : durée des plans, palette, police, ce qui reste d'un plan à l'autre, ce que montre l'image 1. Voir `references/styles.md`.
-2. **Une idée en une phrase, un fil conducteur.** Un élément survit à chaque coupe (un point, une couleur, un objet). Sans lui, un showreel n'est qu'une suite d'effets.
-3. **Grille de temps d'abord.** Sans voix : 120 BPM, un temps = 0,5 s, toutes les coupes sur un temps. Avec voix : la voix en premier, chaque coupe sur un mot.
-4. **Écrire chaque scène comme une fonction pure `s(t)`**, sans état : n'importe quelle image se recalcule seule, donc en parallèle et avec un vrai flou de mouvement.
-5. **Planche, regarder, corriger, recommencer**, avant tout rendu long. Pour un film à plans : début, milieu et fin de **chaque** plan en miniature (216×384), et le premier plan en taille réelle.
-6. **Rendre** en segments reprenables (la machine peut redémarrer), puis `controle.py`.
+2. **Pour une histoire : la règle et l'objet d'abord.** Une règle impossible en une phrase, et un objet montré tôt qui change de sens à la fin (`references/styles.md`, C sexies).
+3. **Une idée en une phrase, un fil conducteur.** Un élément survit à chaque coupe (un point, une couleur, un objet). Sans lui, un showreel n'est qu'une suite d'effets.
+4. **Grille de temps d'abord.** Sans voix : 120 BPM, un temps = 0,5 s, toutes les coupes sur un temps. Avec voix : la voix en premier, chaque coupe sur un mot.
+5. **Écrire chaque scène comme une fonction pure `s(t)`**, sans état : n'importe quelle image se recalcule seule, donc en parallèle et avec un vrai flou de mouvement.
+6. **Planche, regarder, corriger, recommencer**, avant tout rendu long. Pour un film à plans : début, milieu et fin de **chaque** plan en miniature (216×384), et le premier plan en taille réelle.
+7. **Rendre** en segments reprenables (la machine peut redémarrer), puis `controle.py`.
 
 ## Règles qui font la différence
 

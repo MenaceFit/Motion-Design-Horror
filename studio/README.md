@@ -109,3 +109,19 @@ cd ../motion
 CORDE=/tmp/corde/im node rendu.mjs scenes/corde.mjs ../studio/sorties/la_corde.mp4 24 1 3
 CASE=/tmp/case/im node rendu.mjs scenes/case24.mjs ../studio/sorties/la_case_24.mp4 24 1 3
 ```
+
+## « Dans mon immeuble », épisode 1 : La dame du troisième (130 s, 38 plans, avec son)
+
+Marionnettes de laine image par image, un étage par monstre. Texte à enregistrer et épisodes suivants : `histoires/troisieme/`.
+
+```bash
+export STUDIO_TMP=/chemin/de/travail; cd blender
+python poupees.py mina.png M ; python immeuble.py c cuisine.png     # personnages et lieux seuls
+python troisieme.py temps                            # durées, sous-titres et sons -> i1.json
+python troisieme.py essai crie:.2,.6 savait          # essais
+FILS=2 python troisieme.py rendu &                   # 1557 poses en 612x1088, reprenable
+FILS=2 INV=1 python troisieme.py rendu               # le second processus part de la fin
+python montage_immeuble.py $STUDIO_TMP/i1 $STUDIO_TMP/i1.json $STUDIO_TMP/maitre.mp4
+python ../studio/audio/troisieme.py $STUDIO_TMP/i1.json $STUDIO_TMP/son.wav
+../motion/livrer.sh $STUDIO_TMP/maitre.mp4 ../studio/sorties/troisieme.mp4 $STUDIO_TMP/son.wav
+```

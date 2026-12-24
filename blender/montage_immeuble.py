@@ -7,21 +7,21 @@ D,J,OUT=sys.argv[1:4];P=json.load(open(J));FPS=P['fps'];N=P['images'];W,H=1080,1
 ICI=os.path.dirname(os.path.abspath(__file__));PL=P['plans'];DEBUTS=[p['f0'] for p in PL]
 def police(g,t):
     f=skia.Font(skia.Typeface.MakeFromFile(f'{ICI}/../studio/polices/poppins-{g}.ttf'),t);f.setEdging(skia.Font.Edging.kAntiAlias);f.setSubpixel(True);return f
-F,F2,FG=police(700,76),police(700,34),police(700,150)
+F,F2,FG=police(700,88),police(700,34),police(700,150)
 C=lambda r,g,b,a=255:skia.Color(r,g,b,a)
 CREME,CORAIL,LILAS,GLACE,OR=C(255,248,232),C(255,138,110),C(222,190,255),C(176,236,246),C(255,206,96)
 # une couleur par voix : creme = Mina raconte ; corail = Mina parle ; lilas = Mamie ; glace = la dame
 VOIX={'viens':LILAS,'pasmaint':CORAIL,'crie':CORAIL,'frappe':CORAIL}
 MOTS={'meurt':CORAIL,'toujours':OR,'lendemain.':CORAIL,'94':OR,'ans.':OR,'poisson':OR,'rouge.':OR,'même':OR,'paillasson.':OR,'langue.':OR,'trois':LILAS,'tasses.':LILAS,'vivante.':OR,'gagné.':OR,'vide.':GLACE,'prévient.':GLACE,'fils.':OR,'nuit.':OR,'chaise.':CORAIL,'savait.':LILAS,'dame.':GLACE,'« Pardon. »':GLACE,'Pardon.':GLACE,'ouvert.':OR,'deux.':OR,'soir.':OR,'elle.':LILAS,'moi.':CORAIL}
 SANS={'croise','pleure','apres','seule','avant','viens','crie','pasmaint'}      # plans ou la couleur d'un mot serait un contresens
-Y=dict(pleure=1500,tourne=1610,toujours=1500,poisson=1010,tapis=470,escalier=400,dessous=640,crie=400,frappe=300,fin=1640,chaise=1600)
+Y=dict(pleure=1500,tourne=1610,toujours=1500,poisson=1010,tapis=470,escalier=400,dessous=640,crie=330,frappe=310,tasses=250,savait=1640,viens=1480,fin=1640,chaise=1600)
 Y0=1600
 SUB=[]
 for p in PL:
     s=p['sub']
     for i,(a,t) in enumerate(s):SUB.append((p['f0']/FPS+a,(p['f0']/FPS+s[i+1][0]) if i+1<len(s) else p['f1']/FPS,t,Y.get(p['nom'],Y0),p['nom']))
 # etalonnage : gamma, saturation, contraste, ombres (BVR), lumieres (BVR)
-NUIT=(.88,1.06,.20,(16,7,2),(-10,0,6));CUIS=(.93,.95,.18,(16,5,2),(-6,-1,2));AUBE=(.93,1.0,.12,(10,4,6),(-10,0,6));SOIR=(.80,1.0,.16,(20,8,4),(-4,0,4));EXT=(.80,1.12,.12,(24,10,4),(-10,0,8))
+NUIT=(.88,1.06,.20,(16,7,2),(-10,0,6));CUIS=(1.02,.95,.16,(16,6,2),(-8,-3,-4));AUBE=(.93,1.0,.12,(10,4,6),(-10,0,6));SOIR=(.80,1.0,.16,(20,8,4),(-4,0,4));EXT=(.80,1.12,.12,(24,10,4),(-10,0,8))
 ETAL={p['nom']:EXT if 'f' in p['lieux'] else CUIS if 'c' in p['lieux'] else NUIT for p in PL}
 ETAL.update({k:SOIR for k in('fauteuil','seule','enleve','ouvre','avant','calin')});ETAL.update({k:AUBE for k in('matin','gagne')})
 FLASH={'manque':.55,'matin':.5};SECOUSSE={'crie':[(26,.05),(20,1.15),(34,2.0)],'chaise':[(12,1.2)],'pasmaint':[(12,.02)],'tapis':[(12,1.2)],'tourne':[(10,1.05)],'pons':[(8,1.62)],'frappe':[(6,.02),(6,.19),(6,.36)]};COUP=('langue','poisson','roux','deux_y','deux_m','pasmaint','crie','gagne','mina')
@@ -33,7 +33,7 @@ def courbe(e):
 LUT={e:courbe(e) for e in set(ETAL.values())};PO=np.random.default_rng(7).random((60,5))
 def bruit(t,k):return np.sin(t*37.1+k*1.7)*.5+np.sin(t*61.7+k*4.1)*.3+np.sin(t*23.3+k*2.9)*.4
 def peint(c,**k):return skia.Paint(AntiAlias=True,Color=c,**k)
-def lignes(t,f=F,L=900):
+def lignes(t,f=F,L=940):
     if f.measureText(t)<L:return[t]
     m=t.split(' ');k=min(range(1,len(m)),key=lambda k:abs(f.measureText(' '.join(m[:k]))-f.measureText(' '.join(m[k:]))));return[' '.join(m[:k]),' '.join(m[k:])]
 def ecrit(cv,t,y,f,base,nom,q,ep=15,tremble=0):
@@ -53,7 +53,7 @@ def fond(f):
     M=cv2.getRotationMatrix2D((a.shape[1]/2,a.shape[0]/2),ro,z*W/a.shape[1]);M[0,2]+=W/2-a.shape[1]/2+dx;M[1,2]+=H/2-a.shape[0]/2+dy
     a=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT).astype(np.float32);a+=.55*(a-cv2.GaussianBlur(a,(0,0),1.7))
     e=ETAL[n];L=LUT[e];q=(np.clip(a,0,255)*(1023/255)).astype(np.int32);a=np.dstack([L[q[...,k],k] for k in range(3)]);m=(a@np.float32([.10,.60,.30]))[...,None];a=m+(a-m)*e[1]
-    s6=cv2.resize(np.clip(a,0,255),(W//6,H//6),interpolation=cv2.INTER_AREA);h=np.clip(s6-168,0,None)*1.3;h=cv2.GaussianBlur(h,(0,0),7)+.8*cv2.GaussianBlur(h,(0,0),26);a+=.5*cv2.resize(h,(W,H))*(1-np.clip(a,0,255)/300)
+    s6=cv2.resize(np.clip(a,0,255),(W//6,H//6),interpolation=cv2.INTER_AREA);h=np.clip(s6-190,0,None)*1.3;h=cv2.GaussianBlur(h,(0,0),7)+.8*cv2.GaussianBlur(h,(0,0),26);a+=.5*cv2.resize(h,(W,H))*(1-np.clip(a,0,255)/300)
     d=np.zeros((H//3,W//3),np.float32)
     for q0,q1,q2,q3,q4 in PO:cv2.circle(d,(int(((q0+t*(.010+.02*q2)*(1 if q3>.5 else -1))%1)*W/3*8),int(((q1-t*(.008+.014*q4)+.012*np.sin(t*1.3+q3*9))%1)*H/3*8)),int((.5+1.3*q2**3)*8),float(.3+.6*np.sin(t*2+q4*20)**2)*(1-.55*q2),-1,cv2.LINE_AA,3)
     if 'f' not in p['lieux']:a+=cv2.resize(cv2.GaussianBlur(d,(0,0),.8),(W,H))[...,None]*(8+cv2.resize(cv2.GaussianBlur(s6,(0,0),14),(W,H))*.42)*np.float32([.85,.95,1.])
@@ -65,7 +65,7 @@ def habille(b,f,k):
     a,p=b;n=p['nom'];q=2*f+k;t=q/(2*FPS);a=np.clip(a+G[(q*5)%6],0,255).astype(np.uint8);A=np.dstack([a,np.full((H,W,1),255,np.uint8)]).copy();sf=skia.Surface(A,colorType=skia.kBGRA_8888_ColorType);cv=sf.getCanvas();fin=PL[-1]['f1']/FPS
     for t0,t1,x,y0,nom in SUB:
         if t0-1e-6<=t<t1-1e-6:
-            u=(t-t0+.5/FPS)/.15;cri=nom=='crie';al=min(1,(fin-t)/.5);f_=FG if cri else F;base=VOIX.get(nom,CREME);x=x.strip('«» ') if cri else x;T=lignes(x,f_,960 if cri else 900);h=150 if cri else 92
+            u=(t-t0+.5/FPS)/.15;cri=nom=='crie';al=min(1,(fin-t)/.5);f_=FG if cri else F;base=VOIX.get(nom,CREME);x=x.strip('«» ') if cri else x;T=lignes(x,f_,960 if cri else 940);h=150 if cri else 104
             if cri and f_.measureText(T[0])>980:f_=police(700,150*980/max(f_.measureText(l) for l in T))
             z=(1+.45*max(0,1-u)**2) if cri else .82+.18*rebond(u);cv.save();cv.translate(W/2,y0);cv.scale(z,z)
             if al<1:cv.saveLayerAlpha(None,int(255*max(0,al)))

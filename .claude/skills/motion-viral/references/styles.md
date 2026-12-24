@@ -204,6 +204,46 @@ C'est une corrélation sur 9 vidéos d'un seul compte, pas une preuve de cause :
 | Eau qui coule | tube balistique ridé + gouttes étirées selon leur vitesse, rayon très inégal, transparence selon l'angle ; des gouttes égales font « gravier » |
 | Rendu doux | gamma < 1, noirs relevés de 12 à 17, ombres bleu-vert, lumières crème, halo dès 150/255, netteté locale réduite |
 
+## C sexies. Le conte à règle impossible (@novembreville) et les marionnettes
+
+### Ce qui a été mesuré
+
+15 vidéos publiques lues le 24/12/2026 : de 52 k vues (la dernière, à peine en ligne) à 3,2 M. En tête : « le bleu va à celui qui fait du mal » 3,2 M (220 s), « les morts ne savent pas qu'ils sont morts » 2,3 M (148 s), « un chien n'a droit qu'à une seule phrase » 2,0 M (176 s). Dessin animé 2D à contour noir épais, grands yeux, palette d'automne, 64 à 132 coupes, soit un plan toutes les 1,6 à 2,2 s, sous-titres de deux ou trois mots, voix off d'enfant du début à la fin.
+
+### La mécanique d'écriture (bien plus importante que le dessin)
+
+1. **Une règle impossible en une phrase**, dite comme une évidence : « Dans [lieu], quand X, alors Y. »
+2. **Deux ou trois voisins** qui vivent avec la règle : un exemple tendre, un absurde, un pratique.
+3. **« Moi, c'est… »** : un enfant qui se trompe sur quelqu'un.
+4. **Sa phrase cruelle**, dite à la mauvaise personne.
+5. **Une fausse victoire**, puis le prix.
+6. **Le vrai sens de la règle** : le spectateur revoit les plans du début autrement. Tout doit avoir été montré avant.
+7. **Une dernière phrase qui sort de l'écran** et donne envie d'envoyer la vidéo à quelqu'un.
+
+Corrélation sur un seul compte, pas une preuve de cause.
+
+### Ce que j'en ai tiré : la série « Dans mon immeuble » (`troisieme.py`)
+
+- **Un étage = un monstre de folklore = une vérité humaine.** L'immeuble est vertical comme l'écran, chaque épisode a sa porte, et le public peut réclamer un étage.
+- **La réplique qui retourne tout est un objet** : trois tasses posées à 43 s, comprises à 92 s. Écrire l'objet d'abord, l'intrigue ensuite.
+- **Le plan clé rejoue une scène vue**, d'un angle qui montre ce que l'enfant ne regardait pas (Mamie, seule à table, derrière elle).
+- **Une couleur de texte par voix** : crème pour le récit, corail pour Mina, lilas pour Mamie, bleu glacé pour la dame. Un seul mot coloré par carton, aucun sur les phrases de deuil.
+- **L'air du monstre est l'air du film** : plainte à la scie musicale au début, même mélodie à la boîte à musique à la fin.
+- La phrase d'ouverture est une cousine assumée de « Dans ma ville » ; personnages, lieu, folklore et technique sont à nous. Ne pas aller plus près.
+
+### Recettes de marionnettes (`poupees.py`, `immeuble.py`)
+
+| Effet | Recette |
+|---|---|
+| Image par image crédible | 12 poses par seconde tenues deux images, **aucun flou**, tremblement de pose de 1 mm et de tête de 0,6° tiré au hasard à chaque image ; grain, lui, à 24 images par seconde |
+| Laine tricotée | texture de mailles projetée en boîte, relief fort, léger duvet (`sheen`) ; col, poignets et ourlets en boudins plus épais |
+| Regard | globe énorme, iris en relief, pupille qui se dilate, deux reflets clairs ; paupières en coques qui descendent ; sourcils en feutrine. Tout passe par `mine()` |
+| Cheveux de la dame | mèches en tubes effilés de la tête au sol, fendues sur un œil ; un rideau séparé qu'on masque dès qu'elle devient humaine |
+| Poupée sans squelette | reconstruire bras, jambes et bouche à chaque image à partir des points visés : 0,06 s, aucune clé d'animation à gérer |
+| Monstre qui devient tendre | même modèle : cadrage de dos et contre-plongée au début, hauteur d'enfant et lumière chaude à la fin |
+| Temps de rendu | les rayons coûtent tout : 612×1088, 4 échantillons, 2 rebonds, débruitage rapide = 7 à 9 s par image pour 2 cœurs. Mesurer avant de lancer (une première version à 720×1280 et 6 échantillons coûtait 15 s) |
+| Deux processus | l'un part du début, l'autre de la fin (`INV=1`), chacun saute ce qui existe : pas de partage à calculer |
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.
