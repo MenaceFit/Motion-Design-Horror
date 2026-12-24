@@ -36,7 +36,7 @@ def ev(k,t,g,p):
     elif k=='tampon':pose(boum(66,.8),t,.9*g,0,.25);pose(filt(bru(.16),500,5000)*np.exp(-T(.16)/.022),t,.6*g,0,.3)
     elif k=='basse':
         for i,c in enumerate(np.arange(0,d-.05,.25)):
-            pose(basse((55,55,65.4,49)[i//2%4],.24),t+c,.8*g);pose(filt(bru(.06),5000,12000)*np.exp(-T(.06)/.012),t+c+.125,.16*g,.3);
+            pose(basse((55,55,65.4,49)[i//2%4],.24),t+c,.5*g);pose(filt(bru(.06),5000,12000)*np.exp(-T(.06)/.012),t+c+.125,.16*g,.3);
             if i%2:pose(filt(bru(.12),900,6000)*np.exp(-T(.12)/.03),t+c,.30*g,-.1)
     elif k=='bouilloire':n=min(d,1.8);pose(doux(filt(bru(n),1800,7000)*(.7+.3*np.sin(2*np.pi*11*T(n))),.4,.6),t,.09*g,.3,.2)
     elif k=='pas':
@@ -56,7 +56,7 @@ def ev(k,t,g,p):
     elif k=='coeur_lent':
         for c in np.arange(0,d-.2,.95):
             for e,h in((0,1),(.2,.6)):q=T(.3);pose(np.sin(2*np.pi*(46*q+1.2*(1-np.exp(-q/.02))))*np.exp(-q/.07),t+c+e,.60*g*h)
-    elif k=='boite':[pose(boite(f),t+i*.21,.13*g,.2-.1*i,.6) for i,f in enumerate((1318,1568,1480,1318))]
+    elif k=='boite':[pose(boite(f),t+i*.21,.20*g,.2-.1*i,.6) for i,f in enumerate((1318,1568,1480,1318))]
     elif k not in('silence','nappe'):ev0(k,t,g,p)
 for p in PL:
     for a,k,g in p['son']:ev(k,p['f0']/FPS+a,g,p)
@@ -85,11 +85,11 @@ t0,t1=DEB['previent'],FIN['fin'];CH=((82.4,247,330,392),(65.4,262,330,392),(98,2
 for m in range(nb):
     c=t0+m*M;ou=m/nb;A=CH[m%4]
     if m>=nb-2:A=(82.4,247,330,415)              # fin en mi majeur : la lumiere revient
-    for i,f in enumerate(A):n=min(M+.9,t1-c+.6);n>.8 and pose(doux(violon(f,n,4.2+.3*i),.9,.9),c,(.10+.11*ou)*(1.2 if i==0 else .8),(-1)**i*.45,.7,mus)
-    for i in range(8):f=A[1+(0,1,2,1)[i%4]]*(2 if i>=4 else 1);x=c+i*M/8;x<t1-.6 and pose(boite(f,1.6),x,.050+.03*ou,.3*(-1)**i,.6,mus)
+    for i,f in enumerate(A):n=min(M+.9,t1-c+.6);n>.8 and pose(doux(violon(f,n,4.2+.3*i),.9,.9),c,(.15+.15*ou)*(1.2 if i==0 else .8),(-1)**i*.45,.7,mus)
+    for i in range(8):f=A[1+(0,1,2,1)[i%4]]*(2 if i>=4 else 1);x=c+i*M/8;x<t1-.6 and pose(boite(f,1.6),x,.075+.045*ou,.3*(-1)**i,.6,mus)
     if m%2==0 or ou>.55:
         for a,d,f in AIRD:
-            f=831 if m>=nb-2 and f in(784,) else f;x=c+a;x<t1-.7 and pose(boite(f*(2 if ou>.5 else 1),2.),x,.12+.05*ou,.05,.7,mus)
+            f=831 if m>=nb-2 and f in(784,) else f;x=c+a;x<t1-.7 and pose(boite(f*(2 if ou>.5 else 1),2.),x,.17+.07*ou,.05,.7,mus)
 # --- fond : silence de cage d'escalier
 sec[:N]+=filt(R.normal(size=(N,2)),80,380,1)*.035
 mixe()
