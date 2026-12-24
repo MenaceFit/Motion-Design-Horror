@@ -14,7 +14,7 @@ BLANC,ROUGE,OR=skia.Color(255,250,240),skia.Color(255,92,74),skia.Color(255,210,
 # --- sous-titres : un mot fort en couleur (rouge = menace, or = regle ou gag)
 BAS=dict(donne=1190,refuse=1190,question=1650,retour=470,cinqvide=1400,trempe=1500,perce=1700,sort=1500,taille1=1500,taille2=1500,taille3=1500,regard=1560,jetee=430,contrat=1560,rame=470,dessous=1420,derriere=1590,formulaire=1560,mieux=1610,tenez=400,puise=400,ploc=1540,nuit=400,comprend=1600,aube=400,seche=400,mouille=380,range=1590,quatre=1590)      # jamais de texte sur un visage
 CRI=dict(surgit=360,exige=1600,rugit=330,petit=420,monseau=430)      # repliques du monstre : tres grandes, tremblantes
-MOTS={'noie':ROUGE,'bonne':OR,'vide.':ROUGE,'TREMPÉ.':ROUGE,'REFUSÉ.':ROUGE,'percé.':OR,'112.':OR,'38.':OR,'MAISON.':ROUGE,'mer.':ROUGE,'mieux.':OR,'mieux. »':OR,'comprend.':OR,'soleil':OR,'rétrécit.':OR,'trempé.':OR,'réglées.':OR,'cinq.':ROUGE,'frappé.':ROUGE,'formulaire':OR}
+MOTS={'noie':ROUGE,'bonne':OR,'vide.':ROUGE,'TREMPÉ.':ROUGE,'REFUSÉ.':ROUGE,'percé.':OR,'112.':OR,'38.':OR,'MAISON.':ROUGE,'mer.':ROUGE,'mieux.':OR,'goutte.':OR,'mieux. »':OR,'comprend.':OR,'soleil':OR,'rétrécit.':OR,'trempé.':OR,'réglées.':OR,'cinq.':ROUGE,'frappé.':ROUGE,'formulaire':OR}
 SUB=[]
 for p in PL:
     s=p['sub']
@@ -26,7 +26,7 @@ PLAQUES={'geant':('UMIBOZU','JAPON  ·  VITRINE 5')}
 # rendu doux : noirs releves, ombres bleu-vert, lumieres creme
 JOUR=(.92,1.0,.12,(10,5,2),(-14,-1,5));NUIT=(.90,1.06,.24,(12,6,1),(-15,0,7));VISAGE=(1.12,1.05,.22,(12,5,1),(-16,-2,2));PIECE=(.86,1.0,.20,(13,5,0),(-14,0,6));AUBE=(.92,1.16,.16,(14,2,6),(-22,-1,6))
 ETAL={p['nom']:NUIT if p['lieu']=='P' else PIECE for p in PL}
-ETAL.update({n:VISAGE for n in('regard','contrat','ploc','formulaire','mieux')});ETAL.update({n:AUBE for n in('aube','seche','petit','mouille','comprend')});ETAL.update({n:JOUR for n in('range','monseau')})
+ETAL.update({n:VISAGE for n in('regard','contrat')});ETAL.update({n:(1.22,1.02,.22,(12,5,1),(-10,-1,3)) for n in('ploc','formulaire','mieux')});ETAL['trempe']=(.66,.98,.12,(16,7,0),(-14,0,6));ETAL.update({n:AUBE for n in('aube','seche','petit','mouille','comprend')});ETAL.update({n:JOUR for n in('range','monseau')})
 FLASH={'cinqvide':0,'aube':.35,'range':.3}
 SECOUSSE={'surgit':(14,0),'donne':(20,.52),'refuse':(46,.62),'perce':(16,1.92),'taille3':(18,.5),'geant':(22,.35),'rugit':(40,.08),'quatre':(26,1.55),'exige':(12,.1),'monseau':(14,.98)}
 TREMBLE={'surgit':2.5,'rugit':12,'exige':4,'question':2.5,'geant':2}
