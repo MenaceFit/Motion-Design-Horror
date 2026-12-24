@@ -125,3 +125,13 @@ python montage_immeuble.py $STUDIO_TMP/i1 $STUDIO_TMP/i1.json $STUDIO_TMP/maitre
 python ../studio/audio/troisieme.py $STUDIO_TMP/i1.json $STUDIO_TMP/son.wav
 ../motion/livrer.sh $STUDIO_TMP/maitre.mp4 ../studio/sorties/troisieme.mp4 $STUDIO_TMP/son.wav
 ```
+
+## « La dame du troisième », version dessinée (45 s)
+
+```bash
+cd studio/dessin
+python nuit.py planche.jpg 1.6,5,20,40        # images de contrôle
+python nuit.py temps.json && (cd ../audio && python nuit.py ../dessin/temps.json son.wav)
+python nuit.py partie.mp4 0,40                # images 0 à 39 ; lancer quatre morceaux en parallèle puis concaténer
+```
+Python : skia-python, numpy, opencv, scipy. Son entièrement synthétisé.

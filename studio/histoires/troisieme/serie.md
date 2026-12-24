@@ -1,5 +1,7 @@
 # « Dans mon immeuble » : bible de la série
 
+> **Décision du 24/12/2026.** Direction graphique : dessin peint (`studio/dessin/`), plus de marionnettes. Durée : 45 s au plus par épisode. `voix.md` et `sous_titres.srt` correspondent à l'ancienne version longue, abandonnée.
+
 **Principe.** Un étage, un monstre de folklore, une vérité humaine. Mina, 8 ans, croit savoir ce que veut le monstre. Elle se trompe toujours sur la même chose : elle croit qu'il est là pour faire peur.
 
 **Moule de chaque épisode.** La règle (3 s) → trois voisins → l'erreur de Mina → sa phrase cruelle → la fausse victoire → l'objet change de sens → la dernière phrase parle au spectateur.

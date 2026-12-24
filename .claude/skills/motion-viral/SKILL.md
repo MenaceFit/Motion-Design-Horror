@@ -21,6 +21,7 @@ Refaire la **technique** d'une vidéo (rythme, courbes, lumière, transitions), 
 | **Même récit, avec extérieurs épiques, mer, ciel et monstre géant : niveau visuel de référence** | Blender | `blender/port.py` (mer, nuages, ville, géant) + `blender/vitrine5.py` (plans) + `blender/montage5.py` ; `references/styles.md`, C sexies |
 | Monstre, os, créature en 3D ; estampe japonaise animée ; bande-son synthétisée | Blender + 2D + numpy | `blender/gashadokuro.py`, `blender/estampe.py`, `motion/scenes/gashadokuro.mjs`, `studio/audio/gashadokuro.py` |
 | Personnages en blocs, décors, lumière réaliste | `blender/` (Cycles) | `blender/ombre.py` et ses décors |
+| Conte dessiné, personnages peints, émotion, horreur douce | Python + Skia, `studio/dessin/` | `encre.py` (outils), `gens.py` (personnages), `nuit.py` (film) |
 | Un objet réaliste dans un film 2D (chrome, verre) | Blender à fond transparent, incrusté | `blender/chrome.py` + `prepare()` dans `un-point.mjs` |
 
 ## Méthode

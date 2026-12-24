@@ -244,6 +244,17 @@ Corrélation sur un seul compte, pas une preuve de cause.
 | Temps de rendu | les rayons coûtent tout : 612×1088, 4 échantillons, 2 rebonds, débruitage rapide = 7 à 9 s par image pour 2 cœurs. Mesurer avant de lancer (une première version à 720×1280 et 6 échantillons coûtait 15 s) |
 | Deux processus | l'un part du début, l'autre de la fin (`INV=1`), chacun saute ce qui existe : pas de partage à calculer |
 
+## C septies. Conte dessiné à l'encre et à la lumière (`studio/dessin/`, 24/12/2026)
+
+L'utilisateur a refusé les marionnettes de laine et la durée de 2 min 10 : « j'aime pas la DA, les histoires n'ont pas besoin d'être aussi longues ». Pour cette série : dessin 2D, 45 s au plus. Montrer trois ou quatre images avant tout rendu long.
+
+- **Aucun contour noir** : chaque pièce a une ombre douce d'un côté et un liseré clair de l'autre (`pi_`). C'est ce qui éloigne du dessin animé à trait épais.
+- **Carte de lumière multipliée** (`lumiere`) : peindre en couleurs franches, puis poser une ambiance nuit et des taches de lumière. Deux lumières seulement : glace (la dame), ambre (Mamie).
+- **Bords vivants** : déplacement de 1 à 2 px changé 12 fois par seconde. Au-delà, les contours paraissent déchirés.
+- **Regard** : la courbe de la paupière fait l'humeur. Un cil ou un trait qui descend vers le nez = fâché ; sourcil relevé vers le centre = triste.
+- **Couper une histoire** : garder la règle, l'erreur de l'enfant, le prix, le sens réel, la phrase au spectateur. Les voisins et gags sautent en premier (38 plans → 16, 130 s → 45 s).
+- **Coût** : 45 s de film rendues en 4 min 30 sur 4 cœurs, contre 2 h en 3D.
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.
