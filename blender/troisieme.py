@@ -184,9 +184,10 @@ def pose_(p,f):
 def main():
     N=temps();mode=sys.argv[1];json.dump(dict(fps=FPS,images=N,plans=[{k:v for k,v in p.items() if k!='f'} for p in PLANS]),open(f'{TMP}/i1.json','w'),ensure_ascii=False);print(len(PLANS),'plans',N,'images',N/FPS,'s',flush=True)
     if mode=='temps':return
-    es=mode=='essai';E_=os.environ.get;W_={a.split(':')[0]:a for a in sys.argv[2:]};PS=[p for p in PLANS if not W_ or p['nom'] in W_];dos=f'{TMP}/i1e' if es else f'{TMP}/i1';os.makedirs(dos,exist_ok=True);monde({l for p in PS for l in p['lieux']});moteur(int(E_('LARG',360 if es else 720)),int(E_('HAUT',640 if es else 1280)),int(E_('ECH','4' if es else '6')),False);S.cycles.denoising_prefilter='FAST';S.cycles.max_bounces=3;S.render.threads_mode='FIXED' if 'FILS' in os.environ else 'AUTO';S.render.threads=int(E_('FILS','4'));S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=97
+    es=mode=='essai';E_=os.environ.get;W_={a.split(':')[0]:a for a in sys.argv[2:]};PS=[p for p in PLANS if not W_ or p['nom'] in W_];dos=f'{TMP}/i1e' if es else f'{TMP}/i1';os.makedirs(dos,exist_ok=True);monde({l for p in PS for l in p['lieux']});moteur(int(E_('LARG',360 if es else 612)),int(E_('HAUT',640 if es else 1088)),int(E_('ECH','4')),False);S.cycles.denoising_prefilter='FAST';S.cycles.denoising_quality='FAST';S.cycles.max_bounces=2;S.render.threads_mode='FIXED' if 'FILS' in os.environ else 'AUTO';S.render.threads=int(E_('FILS','4'));S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=97
+    if E_('INV'):PS.reverse()          # un second processus part de la fin : ils se rejoignent
     for p in PS:
-        f0,f1=p['f0'],p['f1'];a=W_.get(p['nom'],'');fs=[round(f0+float(x)*(f1-1-f0)) for x in(a.split(':')[1].split(',') if ':' in a else ['.7'])] if es else range(f0,f1)
+        f0,f1=p['f0'],p['f1'];a=W_.get(p['nom'],'');fs=[round(f0+float(x)*(f1-1-f0)) for x in(a.split(':')[1].split(',') if ':' in a else ['.7'])] if es else range(f0,f1)[::-1 if E_('INV') else 1]
         for f in fs:
             q=f'{dos}/{p["nom"]}_{f-f0:03d}.jpg' if es else f'{dos}/{f:04d}.jpg'
             if not es and os.path.exists(q):continue
