@@ -135,3 +135,5 @@ python nuit.py temps.json && (cd ../audio && python nuit.py ../dessin/temps.json
 python nuit.py partie.mp4 0,40                # images 0 à 39 ; lancer quatre morceaux en parallèle puis concaténer
 ```
 Python : skia-python, numpy, opencv, scipy. Son entièrement synthétisé.
+
+« L'ombre de maman » : mêmes commandes avec `ombres.py` (dessin et audio). Texte à enregistrer : `histoires/ombre_de_maman/voix.md`.

@@ -374,7 +374,7 @@ def image(f):
     a=finition(s_.toarray(colorType=skia.kBGRA_8888_ColorType)[...,:3].copy(),f,FL.get(n,0)*math.exp(-s*9),fo)
     b=np.dstack([a,np.full((H,W),255,np.uint8)]).copy(order='C');q=skia.Surface(b,colorType=skia.kBGRA_8888_ColorType) if 0 else skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W,H,skia.kBGRA_8888_ColorType,skia.kPremul_AlphaType),b,W*4)
     texte(q.getCanvas(),n,s,sub);q.flushAndSubmit() if hasattr(q,'flushAndSubmit') else None;return b[...,:3]
-if __name__=='__main__':
+def main_():
     cv2.setNumThreads(1);o=sys.argv[1]
     if o.endswith('.json'):json.dump(dict(fps=FPS,images=round(T*FPS),plans=[dict(nom=n,dur=d,f0=round(a*FPS),f1=round((a+d)*FPS),son=SON[n]) for (n,d,_),a in zip(PL,T0)]),open(o,'w'),indent=1)
     elif o.endswith('.mp4'):
@@ -387,3 +387,4 @@ if __name__=='__main__':
         if len(I)>1:
             w=int(sys.argv[3]) if len(sys.argv)>3 else 360;I=[cv2.resize(i,(w,w*16//9),interpolation=cv2.INTER_AREA) for i in I];c=min(6,len(I));I+=[I[0]*0]*(-len(I)%c);I=[np.vstack([np.hstack(I[k:k+c]) for k in range(0,len(I),c)])]
         cv2.imwrite(o,I[0])
+if __name__=='__main__':main_()

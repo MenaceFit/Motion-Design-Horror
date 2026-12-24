@@ -255,6 +255,27 @@ L'utilisateur a refusé les marionnettes de laine et la durée de 2 min 10 : « 
 - **Couper une histoire** : garder la règle, l'erreur de l'enfant, le prix, le sens réel, la phrase au spectateur. Les voisins et gags sautent en premier (38 plans → 16, 130 s → 45 s).
 - **Coût** : 45 s de film rendues en 4 min 30 sur 4 cœurs, contre 2 h en 3D.
 
+## C octies. Le conte qui fait pleurer (@albertraconte0) (relevé du 24/12/2026)
+
+30 vidéos publiques listées, 11 récits lus en entier, 3 vues en planches. En tête : « la grosse surprise » 2,4 M (142 s), « la photo de classe » 1,6 M (145 s), « dans mon village tout le monde est aveugle sauf moi » 1,0 M, « la cloche » 985 k, « la dernière journée » 964 k (109 s, 57 coupes), « les traces dorées » 880 k. Ses premières vidéos d'angoisse (« ne donne pas ton billet ») : 26 k à 48 k. Le passage au conte à règle correspond au décollage ; corrélation, pas preuve.
+
+### La mécanique de l'émotion
+
+1. **Une règle qui a un coût d'amour** (mentir, donner, partir, se souvenir), jamais une simple bizarrerie.
+2. **L'enfant accuse la personne qui l'aime le plus.** Elle semble froide, menteuse, ou dangereuse.
+3. **Un détail matériel posé tôt et sans insister** : des traces de pas, une montre, un cheveu sur un col.
+4. **Relire les mots exacts de la règle** : elle disait vrai, on l'avait mal comprise.
+5. **Le geste réparateur est minuscule** : remettre une perruque, poser deux doigts, éteindre une lampe.
+6. **Dernière phrase courte, concrète, sans morale.** Le personnage ne dit pas qu'il est triste.
+
+### Ce que j'en ai tiré (`studio/dessin/ombres.py`, « L'ombre de maman », 64 s)
+
+- **Le monstre et la mère sont le même dessin**, un seul réglage `m` de 1 à 0 : les cornes étaient les épingles du chignon, montré à 17 s sur la photo.
+- **L'objet** : la couverture. Preuve donnée par quelqu'un qui n'y comprend rien (« Quelle couverture ? »).
+- **Le coup n'est pas l'identité, c'est le prix** : « Cent nuits que je la chassais. » Le public devine l'identité avant l'enfant ; il ne devine pas le prix.
+- **Une seule mélodie** : deux octaves plus bas et deux fois plus lente pour le monstre, à sa vraie hauteur pour maman.
+- **Vérifier l'originalité avant de dessiner** : une première idée (une mère qui donne ses années) a été jetée car trop proche de « mille mots ».
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.
