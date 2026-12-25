@@ -17,7 +17,7 @@ Mots-clés : `#histoire #conte #animation #lune #emotion`. Image de couverture :
 
 1. **Image 1 lisible sans le son** : un vieil homme porte la lune.
 2. **La fin sort de l'écran** : tout le monde peut vérifier le soir même. C'est la raison d'envoyer la vidéo à quelqu'un.
-3. **Un détail caché** : la petite main apparaît dès « Regarde-la ce soir » et ne brille qu'à la dernière phrase. Raison de revoir.
+3. **Un détail caché** : la petite main apparaît sur « La toute petite, en bas… » et ne brille qu'à la dernière phrase. Raison de revoir.
 
 ## Vers 10 000 abonnés
 
