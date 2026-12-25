@@ -137,3 +137,5 @@ python nuit.py partie.mp4 0,40                # images 0 à 39 ; lancer quatre m
 Python : skia-python, numpy, opencv, scipy. Son entièrement synthétisé.
 
 « L'ombre de maman » : mêmes commandes avec `ombres.py` (dessin et audio). Texte à enregistrer : `histoires/ombre_de_maman/voix.md`.
+
+« Le porteur de lune » : mêmes commandes avec `lune.py`. Publication, voix et suite de la série : `histoires/porteur_de_lune/publication.md`.

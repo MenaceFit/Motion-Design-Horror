@@ -276,6 +276,20 @@ L'utilisateur a refusé les marionnettes de laine et la durée de 2 min 10 : « 
 - **Une seule mélodie** : deux octaves plus bas et deux fois plus lente pour le monstre, à sa vraie hauteur pour maman.
 - **Vérifier l'originalité avant de dessiner** : une première idée (une mère qui donne ses années) a été jetée car trop proche de « mille mots ».
 
+## C nonies. Le conte spectaculaire (« Le porteur de lune », `studio/dessin/lune.py`, 57 s)
+
+- **Une image impossible dès l'image 1**, comprise sans texte ni son.
+- **La fin sort de l'écran** : une chose que le public peut vérifier le soir même. Publier à la bonne date (pleine lune).
+- **Un objet, toutes les échelles** : la lune fait 40 px puis 3 300 px de rayon ; l'échelle fait le spectacle, pas le nombre d'effets.
+- **Alterner immense et intime** : vague, visage, foule, main.
+- **L'indice est partout** : les taches sont des mains dès le premier plan ; un détail caché de plus à la fin.
+- **La musique compte les gens** : boîte à musique quand elle est seule, cordes, cor puis chœur quand la ville arrive.
+
+Pièges rencontrés :
+- **Astre surexposé** : un halo additif posé sur le disque efface tout. Le dessiner en couronne (presque nul à l'intérieur), avant les personnages, avec un disque pas plus clair que `#f3ecd4`.
+- **Maisons toutes blanches** : dans Skia, un rectangle parfait perd son remplissage inverse et le liseré couvre toute la pièce. Arrondir de 2,5 px.
+- **Bras emmêlés** : une foule qui touche un objet lève les bras depuis le bas ; ne jamais les croiser depuis les côtés.
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.
