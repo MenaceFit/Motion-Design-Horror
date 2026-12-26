@@ -290,6 +290,30 @@ Pièges rencontrés :
 - **Maisons toutes blanches** : dans Skia, un rectangle parfait perd son remplissage inverse et le liseré couvre toute la pièce. Arrondir de 2,5 px.
 - **Bras emmêlés** : une foule qui touche un objet lève les bras depuis le bas ; ne jamais les croiser depuis les côtés.
 
+## C decies. 3D cartoon à contours (@horrorchoice5), moteur `studio/moteur/toon.js` (relevé du 26/12/2026)
+
+11 vidéos listées ; Teké Teké 2,0 M (62 s, 27 coupes, −14,1 LUFS), El Silbón 1,2 M (76 s), Kuchisake-onna 954 k (72 s, 52 coupes). **Ce n'est pas du rendu réaliste** : chercher le photoréalisme éloigne de la référence.
+
+| Ce qu'on voit | Comment le refaire (three.js, sans carte graphique : environ 1 s par image) |
+|---|---|
+| Ombre propre en deux tons, bord net | `MeshToonMaterial` + rampe de 256 points : sombre, marche étroite, puis léger dégradé dans la lumière |
+| Facettes visibles | peu de segments (10 à 16) et `flatShading` |
+| Contour noir d'épaisseur constante | coque inversée : faces arrière poussées le long de normales **lissées par position**, en pixels écran, plus fines au loin |
+| Liseré clair côté fond | terme de bord dans le shader, seulement du côté de la contre-lumière |
+| Yeux « dessinés » sur une tête 3D | visage peint sur une toile 2D à chaque image, projetée à plat sur la sphère |
+| Mèches de cheveux | rubans en losange effilés, facettés ; pour un fantôme, recalculés selon la gravité |
+| Monstre inquiétant | orbites et bouche creusées par fonction, dents en 3D posées sur la courbe des lèvres, pupilles minuscules |
+| Profondeur | décor rendu seul et flouté, personnages nets par-dessus, en gros plan seulement |
+| Une couleur par lieu | froid (bleu-vert + lanterne rouge), danger (rouge), apaisé (doré) |
+| Sous-titres | Montserrat 800, gros contour noir, mot clé rouge ; italique = narrateur, droit = dialogue |
+| Rythme | un plan toutes les 1,4 à 2,3 s ; personnages posés à 15 images/s, caméra continue |
+
+Structure : le monstre et sa règle en image 1, héros blasé occupé à une tâche banale, réponse absurde mais logique, monstre qui « bugue », monstre employé, dernier gag.
+
+Pièges rencontrés : crâne ou col qui traverse le visage et cache les pupilles (bouche ouverte = menton plus bas : avancer la tête) ; plafond qui met tout dans l'ombre (`castShadow` coupé) ; en 9:16 à 37°, deux personnages côte à côte demandent 3,7 à 4,3 m de recul ; robinet et accessoires devant l'action.
+
+À ne pas reprendre : son héros, ses noms, ses phrases, sa barre de vie de jeu de combat.
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.

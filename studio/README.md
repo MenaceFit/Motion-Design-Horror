@@ -139,3 +139,12 @@ Python : skia-python, numpy, opencv, scipy. Son entièrement synthétisé.
 « L'ombre de maman » : mêmes commandes avec `ombres.py` (dessin et audio). Texte à enregistrer : `histoires/ombre_de_maman/voix.md`.
 
 « Le porteur de lune » : mêmes commandes avec `lune.py`. Publication, voix et suite de la série : `histoires/porteur_de_lune/publication.md`.
+
+## 3D cartoon (« La mauvaise plonge »)
+
+```bash
+node moteur/rendu.mjs okiku planche 1.8,4,6.5 planche.jpg 3 620   # planche de contrôle
+node moteur/rendu.mjs okiku video 30 segment.mp4 0 3               # un segment, de 0 à 3 s
+```
+
+Moteur : `moteur/toon.js`. Personnages et cuisine : `moteur/toon_persos.js`. Plans : `films/okiku.js`. Son : `audio/okiku.py`. Texte : `histoires/okiku/voix.md`. Police Montserrat (licence OFL).
