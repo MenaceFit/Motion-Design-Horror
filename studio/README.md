@@ -148,3 +148,5 @@ node moteur/rendu.mjs okiku video 30 segment.mp4 0 3               # un segment,
 ```
 
 Moteur : `moteur/toon.js`. Personnages et cuisine : `moteur/toon_persos.js`. Plans : `films/okiku.js`. Son : `audio/okiku.py`. Texte : `histoires/okiku/voix.md`. Police Montserrat (licence OFL).
+
+Épisode 2 : `films/deux_minutes.js`, décors et monstre dans `moteur/toon_nuit.js`, son `audio/deux_minutes.py`, texte `histoires/deux_minutes/voix.md`.

@@ -314,6 +314,23 @@ Pièges rencontrés : crâne ou col qui traverse le visage et cache les pupilles
 
 À ne pas reprendre : son héros, ses noms, ses phrases, sa barre de vie de jeu de combat.
 
+### Héroïne insolente et jeu des visages (épisode 2, « Deux minutes »)
+
+L'insolence tient au contraste : le monstre fait trop, l'héroïne fait le minimum.
+
+| Levier | Réglage |
+|---|---|
+| Elle ne regarde pas | yeux sur le téléphone, un doigt levé vers le monstre ; quand elle le regarde enfin, elle le toise de haut en bas (0,35 s) |
+| Asymétrie | une paupière plus basse, un sourcil haut, un coin de bouche (`l2`, `s2`, `coin`) ; un visage symétrique paraît sage |
+| Gestes d'une main | attendre, éventer l'odeur, lancer un bonbon, menton sur le poing : jamais les deux mains, jamais debout |
+| Réplique | cinq mots au plus, et un temps mort de 0,8 à 1,6 s avant la chute |
+| Un témoin | le chat, aussi blasé qu'elle, réagit à sa place |
+| Le monstre a des sentiments | pupille qui passe de 0,013 à 0,036, sourcils qui montent, bouche fermée qui tremble : c'est sa vexation qui fait rire |
+| L'humiliation est utile | son pouvoir devient un objet ménager (étendoir, perche à selfie) |
+| Fil entre épisodes | l'ancien monstre au fond de la photo, avec son obsession (« neuf… chaussettes ») |
+
+Image : liseré chaud au passage ombre/lumière, bande de reflet sur les cheveux (`reflet`), retard de 0,12 s du bandana sur la tête (`lag`), rayon de lune et poussière, deux mondes de couleur par plan (bleu nuit et papier orangé). Attention à la surexposition : lumière principale sous 2,0 avec ces ambiances.
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.
