@@ -150,3 +150,18 @@ node moteur/rendu.mjs okiku video 30 segment.mp4 0 3               # un segment,
 Moteur : `moteur/toon.js`. Personnages et cuisine : `moteur/toon_persos.js`. Plans : `films/okiku.js`. Son : `audio/okiku.py`. Texte : `histoires/okiku/voix.md`. Police Montserrat (licence OFL).
 
 Épisode 2 : `films/deux_minutes.js`, décors et monstre dans `moteur/toon_nuit.js`, son `audio/deux_minutes.py`, texte `histoires/deux_minutes/voix.md`.
+
+## « Chut » (29,2 s, 18 plans, avec son) et le catalogue de styles
+
+Style COLOSSE : une ville sur le visage d'un géant endormi.
+
+```bash
+export STUDIO_TMP=/chemin/de/travail LARG=612 HAUT=1088 FILS=2; cd blender
+python chut.py temps                                 # durées, sous-titres et sons -> chut.json
+python chut.py essai hook:0,.5 oeil:.8               # essais
+python chut.py rendu [plans]                         # 876 images, reprenable ; deux listes de plans en parallèle
+python montage_chut.py $STUDIO_TMP/ch $STUDIO_TMP/chut.json $STUDIO_TMP/maitre.mp4
+python ../studio/audio/chut.py $STUDIO_TMP/chut.json $STUDIO_TMP/son.wav
+```
+
+`styles.xlsx` : tous les styles, chacun avec un nom à donner pour le commander. Source : `catalogue/styles.py`, puis `cd catalogue && python tableur.py ../styles.xlsx`.

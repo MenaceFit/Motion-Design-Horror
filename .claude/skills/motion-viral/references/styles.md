@@ -331,6 +331,39 @@ L'insolence tient au contraste : le monstre fait trop, l'héroïne fait le minim
 
 Image : liseré chaud au passage ombre/lumière, bande de reflet sur les cheveux (`reflet`), retard de 0,12 s du bandana sur la tête (`lag`), rayon de lune et poussière, deux mondes de couleur par plan (bleu nuit et papier orangé). Attention à la surexposition : lumière principale sous 2,0 avec ces ambiances.
 
+## C undecies. COLOSSE : monde gigantesque et caméra qui plonge (relevé du 27/12/2026)
+
+Référence fournie par l'utilisateur : 332 s, 576×1024, 30 i/s. Ville bâtie sur une porte géante au-dessus des nuages. On reprend la grammaire, jamais le héros, la porte, les huissiers ni les phrases.
+
+| Point | Mesure ou relevé |
+|---|---|
+| Montage | 162 coupes ; plan médian **1,77 s** (80 % entre 0,93 et 3,4 s) |
+| Son | −14,6 LUFS, LRA 6,7 |
+| Caméra | elle ne s'arrête jamais : plongée, suivi, panoramique filé avec fort flou de mouvement |
+| Échelle | un humain minuscule et une chose démesurée dans le même cadre, un plan sur trois |
+| Couleur | une palette par lieu (bleu et or, rose, nuit de lune, couchant, fond marin) |
+| Texte | Poppins blanc, 2 à 5 mots, ombre noire douce, vers 60 à 68 % de la hauteur |
+| Écriture | règle en une phrase, gags secondaires très forts, accident, course, prix à payer |
+
+### Ce que j'en ai tiré (« Chut », `blender/chut.py`, 29,2 s, 18 plans)
+
+- **Le monde est l'idée** : une ville sur le visage d'un géant endormi. L'image 1 la montre de trop près pour qu'on comprenne ; le recul de 1,3 s la révèle.
+- **Un objet qui contredit le monde** : un réveil dans une ville où tout le monde chuchote. Le spectateur devine l'accident avant le héros.
+- **Le volume raconte** : pizzicati à peine audibles, taikos pendant la chute, sonnerie saturée, puis 0,6 s de presque rien avant l'œil.
+- **Une palette par acte** : turquoise et or, froid figé pendant le silence, rouge au réveil, violet pour la chute.
+- **Course en 7 plans de 0,9 à 1,6 s**, sans texte pendant la chute.
+- **Fin qui agrandit encore** : d'autres géants ouvrent les yeux.
+
+| Effet | Recette |
+|---|---|
+| Colosse détaillé et rapide | visage écrit comme une fonction `surface(angle, hauteur)` ; tout ce qui s'y accroche se pose avec `pose_sur` |
+| Veines d'or | Voronoï déformé, bord mince, métal ; la même veine devient émissive au réveil (`eveil`) |
+| Œil géant | iris procédural, pupille animée, paupières en calottes à bord d'amande, cils en cônes courbes assez gros pour s'y suspendre |
+| Contrechamp depuis l'œil | caméra entre la paupière et le héros, globe masqué pour ce plan |
+| Forêt en cheveux | érables instanciés sur le crâne et les sourcils : l'échelle se lit sans chiffre |
+
+Pièges : débris trop près de la caméra (ils masquent le sujet) ; géant trop proche et trop grand dans le contrechamp (on ne lit plus un visage) ; émission forte d'un grand iris qui brûle toute l'image ; deux processus à deux fils ne vont pas deux fois plus vite qu'un seul : compter 8 à 9 s par image à 612×1088.
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.

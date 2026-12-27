@@ -96,6 +96,37 @@ class Heros:
             for j in range(6):k=i*7+j;F.append((k,k+1,k+8,k+7))
         V=np.array(V);n=len(V);F=np.array(F);V=np.vstack([V,V-[0,0,.05]]);F=np.vstack([F,F[:,::-1]+n]);b.met((V,lisse(V,F),F),N,v=0)
         b.met(lathe([(0,0),(.22,0),(.24,.03),(.17,.07),(0,.09)],24),Or,(0,-.90,.36),(PI/2-.2,0,0),v=0);b.met(boite(.11,.05,.14,.02,2),mat('#e23b34',.3,coat=.5),(0,-1.0,.36),(-.2,0,0),v=0);b.fin(s.nom+'_cas',s.cas);s.tq_extra=[s.cas]
+    def _dormeur(s,mains):
+        """livreur en chaussettes : manteau moutarde, echarpe rouge, bonnet de nuit a pompon (s.cas, qui traine derriere le mouvement)"""
+        T=mat('#f2a81d',.82,'toile',.6,.35,.12,sheen=.35);T2=mat('#d98a10',.85,'toile',.7,.35,.12,sheen=.2);E_=mat('#d8322f',.85,'maille',.7,.5,.18,sheen=.5);Cr=mat('#fdf3df',.8,'maille',.6,.4,.12,sheen=.4);Bl=mat('#2f5fae',.8,'maille',.6,.4,.12,sheen=.4);J=mat('#33507f',.85,'toile',.7,.4,.15);Bo=mat('#6a4326',.45,'bois',1.4,.2,.2,coat=.3);Cu=mat('#8a4f2a',.5,'enduit',1.,.3,.2,coat=.2);C=mat('#2b1a1c',.5,'bois',1.6,.3,.25,spec=.4)
+        b=Bati();b.met(tissu(2.06,1.10,2.1,.20,22,.036,1.1,s.g,[(-.70,.035,.24)]),T,(0,0,.98),v=0);V,N,F=tissu(2.16,1.22,.72,.14,18,.02,1.1,s.g+1);k=1+.09*np.clip(-V[:,2]/.36,-1,1);V=V*np.c_[k,k,np.ones(len(V))];b.met((V,lisse(V,F),F),T,(0,0,-.12),v=0,c=.97)
+        b.met(boite(.10,.06,2.0,.03,2),T2,(.10,-.57,.92),v=0)
+        for z in(1.36,.92,.48):
+            b.met(tube([(-.20,-.60,z),(.02,-.66,z),(.24,-.60,z)],.03,6),Cr,v=0);b.met(tube([(-.20,-.64,z),(-.04,-.66,z)],.07,8),Bo,v=0)
+        for q in(-1,1):b.met(tissu(.58,.10,.50,.05,8,.01),T2,(q*.60,-.58,.22),v=0);b.met(tissu(.62,.12,.16,.05,8,.0),T,(q*.60,-.61,.44),v=0)
+        for z,r,a in((1.94,.66,.0),(2.10,.60,.2)):b.met(tube([(r*1.12*math.cos(t),r*.98*math.sin(t)-.02,z+.05*math.sin(2*t+a)) for t in np.linspace(0,2*PI,33)],.20,10,False),E_,v=0)
+        V,N,F=tissu(.44,.16,1.15,.06,12,.02,1.4,s.g);b.met((V,N,F),E_,(-.46,-.66,1.42),(0,.10,0),v=0);[b.met(tube([(-.62+.08*i-.05,-.68,.86),(-.63+.08*i-.05,-.70,.66)],.03,5),Cr,v=0) for i in range(5)]
+        b.met(tube([(.98,-.56,1.98),(.1,-.68,1.1),(-.98,-.60,.25)],.06,8),Cu,v=0);b.met(tube([(.98,.56,1.98),(.1,.62,1.1),(-.98,.60,.25)],.06,8),Cu,v=0);b.met(boite(.42,1.15,.92,.10,3),Cu,(-1.20,.02,-.08),v=0);b.met(boite(.46,1.19,.44,.08,3),Cu,(-1.21,.02,.22),v=0,c=.82);b.met(boite(.06,.2,.2,.03,2),mat('#f2c14a',.25,met=1),(-1.45,-.02,.02),v=0);b.fin(s.nom+'_torse',s.corps)
+        def ma(b,q):b.met(boite(.86,.90,.24,.09,3),Cr,(0,0,-.90),v=0)
+        def pi(b,q):
+            b.met(sculpte([D3(boite(.80,.84,.50,.2,4),(0,.0,.26)),D3(sph(.42,18,(.98,1.05,.60)),(0,-.36,.18))],.045,3),Cr,v=0)
+            for z in(.34,.50):b.met(boite(.86,.88,.09,.04,3),E_,(0,0,z),v=0)
+            b.met(sph(.30,14,(1.15,.9,.62)),E_,(0,-.60,.17),v=0)
+        def ja(b,q):
+            for k in range(4):b.met(boite(1.02,1.02,.15,.06,3),E_ if k%2 else Cr,(0,0,-.84+k*.135),v=0)
+        s.membres(T,J,mains,ma,ja,pi);b=s.tete();R=random.Random(4);P=[]
+        for k in range(15):x=-.66+k*.094;P.append(meche_((x*.8,-.42,1.42),(x*1.04,-.72,1.30),(x*1.12+R.uniform(-.05,.05),-.68,1.02+R.uniform(-.09,.05)),.13))
+        for q in(-1,1):
+            for k in range(7):P.append(meche_((q*.60,-.40+.15*k,1.36),(q*.80,-.42+.15*k,1.0),(q*.76,-.46+.15*k,.52+R.uniform(-.1,.1)),.14))
+        for k in range(9):x=-.6+k*.15;P.append(meche_((x,.5,1.36),(x*1.1,.76,.95),(x*1.05,.66,.38),.16))
+        P.append(D3(boite(1.42,1.24,.55,.2,3),(0,.06,1.24)));b.met(sculpte(P,.036,2),C,v=0)
+        V=[]
+        for i,(r,z) in enumerate(((.80,0),(.86,.07),(.86,.24),(.79,.30))):V.append((r,z))
+        with b.pousse((0,.03,1.34),(.05,0,0)):b.met(lathe([(0,0),(.82,0),(.92,.08),(.92,.26),(.82,.34),(0,.36)],40),Cr,v=0);b.met(lathe([(.80,.30),(.80,.55),(.70,.80),(.5,.95),(0,1.0)],36),Bl,v=0)
+        b.fin(s.nom+'_tete',s.cou);s.face();s.cas=vide(s.nom+'cas',s.cou,(0,.05,1.86));b=Bati();K_=courbe((0,0,0),(.05,.02,.45),(.45,.06,.86),(1.05,.10,.66),(1.32,.12,.05),n=10);rr=np.interp(np.linspace(0,1,len(K_)),[0,.25,.6,1],[.76,.62,.36,.14])
+        b.met(tube(K_,rr,22,False),Bl,v=0)
+        for i in(0,2,4,6):a,e=i*5+2,i*5+8;b.met(tube(K_[a:e],rr[a:e]*np.array([.99,1.03,1.04,1.04,1.03,.99])[:len(rr[a:e])],22,False),Cr,v=0)
+        b.met(sculpte([D3(sph(.13,8),1.36*0+np.array([1.34,.12,-.10])+R.uniform(.12,.2)*np.array([math.cos(i*2.4)*math.sin(i*.37),math.sin(i*2.4)*math.sin(i*.37),math.cos(i*.37)])) for i in range(34)]+[D3(sph(.2,12),(1.34,.12,-.10))],.04,1),E_,v=0);b.fin(s.nom+'_cas',s.cas);s.tq_extra=[s.cas]
     def _directrice(s,mains):
         T=mat('#6b1f4e',.70,'maille',.8,.25,.14,sheen=.5);T2=mat('#4a1438',.75,'maille',.8,.3,.14,sheen=.3);O=mat('#e0a93a',.45,'toile',1.1,.3,.2,sheen=.3);Or=mat('#f2c14a',.22,met=1);Pe=mat('#fdf4e6',.18,coat=.8,sss=.1);H=mat('#17121c',.32,'bois',1.8,.2,.2,coat=.35);R_=mat('#e2374a',.5,'toile',.8,.2,sheen=.3)
         b=Bati();b.met(tissu(1.84,1.0,1.96,.20,20,.020,1.1,s.g,[]),T,(0,0,1.02),v=0);b.met(tissu(1.90,1.08,.62,.10,18,.008),O,(0,0,.56),v=0);b.met(boite(1.93,1.12,.09,.04,3),R_,(0,0,.56),v=0);b.met(sph(.10,14,(1,.6,1)),Pe,(0,-.60,.56),v=0)
