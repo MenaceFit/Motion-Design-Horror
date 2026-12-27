@@ -207,7 +207,7 @@ def _(u,s,t):
 @plan_('saut',1.3,MAT,[(.15,'Reviens !')],[(0,'saut',1),(.2,'vent',1)])
 def _(u,s,t):
     """vu d'en dessous : il plonge vers nous, bras tendus"""
-    z=mix(73.5,61.5,u**1.35);y=mix(-28.5,-30.5,u);x=12.4;G.pose((0,0,0),0,t,tete=(.55,.1*math.sin(s*7),0));rx=mix(.6,1.95,ss(0,.4,u));G.root.rotation_euler=(rx,.18*math.sin(s*5),.25*math.sin(s*3));G.root.location=(x,y+1.1*math.sin(rx),z+.4)
+    z=mix(73.5,61.5,max(0,u)**1.35);y=mix(-28.5,-30.5,u);x=12.4;G.pose((0,0,0),0,t,tete=(.55,.1*math.sin(s*7),0));rx=mix(.6,1.95,ss(0,.4,u));G.root.rotation_euler=(rx,.18*math.sin(s*5),.25*math.sin(s*3));G.root.location=(x,y+1.1*math.sin(rx),z+.4)
     for i,w in enumerate((-1,1)):G.main(i,(w*(1.95+.2*math.sin(s*15+i)),-.75,2.5),(w,.6,-.4));G.tenir(i,'ouvert');G.pied(i,(w*.6,.5*math.sin(s*13+i*PI),.25+.2*math.sin(s*13+i*PI)))
     G.mine(ouv=1.3,pup=.5,bouche='cri',bo=.8,so=.6,sa=.4);bonnet(-.9+.25*math.sin(s*23),.3*math.sin(s*19),0);rev((x-.5+.5*math.sin(s*3),y-1.3,z-mix(3.6,2.7,u)),(s*7,s*5,s*4),1.15);c=np.array([x+1.4,y-2.6,z-mix(5.6,4.1,u)]);cadre(c,(x-.15,y-.3,z-.6),62,mix(-.3,.25,u),f=5,t=t,net=6,tremble=.7)
 @plan_('attrape',1.6,MAT,[(.35,'Je l’ai…')],[(0,'attrape',1),(.5,'soupir',.8)])
