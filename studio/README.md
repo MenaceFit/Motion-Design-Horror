@@ -156,7 +156,7 @@ Moteur : `moteur/toon.js`. Personnages et cuisine : `moteur/toon_persos.js`. Pla
 Style COLOSSE : une ville sur le visage d'un géant endormi.
 
 ```bash
-export STUDIO_TMP=/chemin/de/travail LARG=612 HAUT=1088 FILS=2; cd blender
+export STUDIO_TMP=/chemin/de/travail LARG=612 HAUT=1088 FILS=4 ECH=3; cd blender
 python chut.py temps                                 # durées, sous-titres et sons -> chut.json
 python chut.py essai hook:0,.5 oeil:.8               # essais
 python chut.py rendu [plans]                         # 876 images, reprenable ; deux listes de plans en parallèle
