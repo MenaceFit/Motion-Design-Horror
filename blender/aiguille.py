@@ -245,8 +245,8 @@ def _(u,s,t):
 @plan_('glisse',COMB,HT)
 def _(u,s,t):
     """il glisse sous son ventre et fauche les pattes"""
-    y=mix(-10.0,1.0,.15+.62*outC(u*1.1));x=mix(5.0,-4.4,ss(0,1,u*.92+.04));p=L_(x,-5.0,-.12);G.pose(tuple(p),-PI/2,t,haut=-1.05,pen=-.75,tete=(-.35,0,0));G.pied(1,(.4,-1.75,.05),tilt=-.6);G.pied(0,(-.5,-.55,.05));a=ss(.28,.62,u);G.main(1,(1.5,mix(.6,-1.1,a),mix(.4,1.2,a)),(1,.4,-.4));G.tenir(1,'prise');G.main(0,(-1.5,.6,-.2),(-1,.8,0));epee(G,1,(mix(.8,-.75,a),-.55,mix(.15,.35,a)));P=PT(.2,-4.4,0,s,.05);co=ss(.45,.6,u)
-    P[3]=(P[3][0]+1.6*co,P[3][1]-1.0*co,1.5*co);P[0]=(P[0][0]-1.8*co,P[0][1]-1.4*co,1.9*co);T.pose(tuple(L_(.2,-4.2,3.25-.35*co)),.0,.25,.22*co,.7,t,[tuple(L_(*q)) for q in P],(0,.4));G.mine(ouv=.75,bouche='coin' if u>.5 else 'dents',sa=.7);bon(-.5,0,0);arc(0,L_(.3,-5.4,.95),(PI/2-.25,0,mix(1.4,-1.2,a)),.95,(u-.24)/.40);etinc(s-.5,L_(.4,-5.4,.9),9,dirn=(-.5,-.5,.6),gr=8);pouss(s*.7,tuple(p+[.8,0,0]),.8);jour();cle_(L_(0,-5,0),(-1,-3.6,1.4),90);cadre(tuple(L_(mix(2.0,-2.6,u),-10.4,mix(.45,.6,u))),tuple(L_(mix(1.9,-1.4,u),-4.8,mix(1.35,1.45,u))),54,mix(-.08,.10,u),f=7,t=t,tremble=.9)
+    y=mix(-10.0,1.0,.15+.62*outC(u*1.1));x=mix(3.0,-2.9,u);p=L_(x,-5.0,-.12);G.pose(tuple(p),-PI/2,t,haut=-1.05,pen=-.75,tete=(-.35,0,0));G.pied(1,(.4,-1.75,.05),tilt=-.6);G.pied(0,(-.5,-.55,.05));a=ss(.28,.62,u);G.main(1,(1.5,mix(.6,-1.1,a),mix(.4,1.2,a)),(1,.4,-.4));G.tenir(1,'prise');G.main(0,(-1.5,.6,-.2),(-1,.8,0));epee(G,1,(mix(.8,-.75,a),-.55,mix(.15,.35,a)));P=PT(.2,-4.4,0,s,.05);co=ss(.45,.6,u)
+    P[3]=(P[3][0]+1.6*co,P[3][1]-1.0*co,1.5*co);P[0]=(P[0][0]-1.8*co,P[0][1]-1.4*co,1.9*co);T.pose(tuple(L_(.2,-4.2,3.25-.35*co)),.0,.25,.22*co,.7,t,[tuple(L_(*q)) for q in P],(0,.4));G.mine(ouv=.75,bouche='coin' if u>.5 else 'dents',sa=.7);bon(-.5,0,0);arc(0,L_(.3,-5.4,.95),(PI/2-.25,0,mix(1.4,-1.2,a)),.95,(u-.24)/.40);etinc(s-.5,L_(.4,-5.4,.9),9,dirn=(-.5,-.5,.6),gr=8);pouss(s*.7,tuple(p+[.8,0,0]),.8);jour();cle_(L_(0,-5,0),(-1,-3.6,1.4),90);cadre(tuple(L_(mix(2.0,-2.6,u),-10.4,mix(.45,.6,u))),tuple(L_(mix(1.75,-1.75,u),-4.8,mix(1.35,1.45,u))),60,mix(-.08,.10,u),f=7,t=t,tremble=.9)
 @plan_('saut',COMB,HT)
 def _(u,s,t):
     """vrille au-dessus d'elle, camera qui plonge"""
@@ -272,7 +272,7 @@ def _(u,s,t):
 POR=L_(13.6,-1.35,0)
 @plan_('porte',FINA,HT,hs='GA')
 def _(u,s,t):
-    a=ss(.05,.75,s);W_['porte'].rotation_euler=(0,0,-1.75*a);A.pose(tuple(L_(13.6,-.55-.5*ss(.6,1.3,s),0)),-.35,t,tete=(0,0,0));A.main(1,(1.6,-.7,1.1));A.tenir(1,'ouvert');A.mine(ouv=.8,bouche='plat');p=L_(10.4,-5.4,0);G.pose(tuple(p),PI-.62,t,pen=.05,tete=(.02,0,.06));G.main(1,(1.55,-.1,.0));G.tenir(1,'prise');epee(G,1,(-.55,-.55,-.42));G.mine();G.main(0,(-1.45,-.3,.2));jour(.6);eclaire(RIM,tuple(L_(13.6,-.3,2.0)),tuple(L_(12.6,-6,.5)),'#ffc26a',260*a,1.6);cle_(p,(-2,-2.6,1.8),70);cadre(tuple(L_(mix(9.0,9.5,u),mix(-9.4,-8.6,u),1.55)),tuple(L_(12.0,-2.5,1.55)),44,.0,f=5,t=t,net=5)
+    a=ss(.05,.75,s);W_['porte'].rotation_euler=(0,0,-1.75*a);A.pose(tuple(L_(13.6,mix(1.6,-1.05,ss(.45,1.25,s)),0)) if s>.25 else LOIN,-.35,t,tete=(0,0,0));A.main(1,(1.6,-.7,1.1));A.tenir(1,'ouvert');A.mine(ouv=.8,bouche='plat');p=L_(10.4,-5.4,0);G.pose(tuple(p),PI-.62,t,pen=.05,tete=(.02,0,.06));G.main(1,(1.55,-.1,.0));G.tenir(1,'prise');epee(G,1,(-.55,-.55,-.42));G.mine();G.main(0,(-1.45,-.3,.2));jour(.6);eclaire(RIM,tuple(L_(13.6,-.3,2.0)),tuple(L_(12.6,-6,.5)),'#ffc26a',260*a,1.6);cle_(p,(-2,-2.6,1.8),70);cadre(tuple(L_(mix(9.0,9.5,u),mix(-9.4,-8.6,u),1.55)),tuple(L_(12.0,-2.5,1.55)),44,.0,f=5,t=t,net=5)
 def alma(p,rz,s,t,**k):A.pose(tuple(p),rz,t,**k);A.main(0,(-.62,-1.05,.55),(-1,.4,-.5));A.main(1,(.50,-1.12,.42),(1,.4,-.5));[A.tenir(i,'prise') for i in(0,1)]
 @plan_('vieille',FINA,HT,hs='A')
 def _(u,s,t):
