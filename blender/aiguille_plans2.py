@@ -19,7 +19,7 @@ def cavaliere(h,s,k=1.5):
     for o in MAG.vo:o.scale=(.34,)*3;o.location=(h[0],h[1]+.75*k,h[2]+.72*k+.10*math.sin(s*14));o.rotation_euler=(-.10+.10*math.sin(s*9),.12*math.sin(s*7),0)
 @plan_('dragon',CHA,FO,plus=('foule',))
 def _(u,s,t):
-    foule(s+4,99);h=np.array([mix(1.0,.05,u),mix(2.6,-8.5,u**1.05),mix(3.5,2.2,ss(0,.9,u))]);vole_dragon(h,s,1.95,mix(.30,.85,ss(.38,.78,u)),nez=mix(.42,-.34,ss(.42,.85,u)));cavaliere(h,s,1.95);x=mix(-.75,-1.0,u);y=mix(-6.4,-9.4,u);G.pose((x,y,0),.10,t,tete=(0,.0,0));G.marche(s*17,.72,.5,course=1.);G.corps.rotation_euler[0]=.25;[G.main(i,(w*1.5,-.7+.5*math.sin(s*17+i*PI),2.9)) or G.tenir(i,'ouvert') for i,w in enumerate((-1,1))];G.mine(ouv=1.3,pup=.45,bouche='cri',bo=.8,so=.7,sa=-.7,sueur=(s*2)%1);cle_((x,y,0),(-1.0,-3.0,1.8),70,'#ffd0a0');eclaire(RIM,(4.5,h[1]-6,5),tuple(h),'#ffc890',700,2);cadre((mix(.55,.10,u),mix(-12.2,-12.4,u),mix(.75,1.35,u)),(mix(.1,.05,u),mix(2,-8,u),mix(3.4,1.75,u)),mix(66,72,u),mix(-.12,.10,u),f=9,t=t,net=mix(6,3,u),tremble=.8)
+    foule(s+4,99);h=np.array([mix(1.0,.05,u),mix(2.6,-8.5,max(0,u)**1.05),mix(3.5,2.2,ss(0,.9,u))]);vole_dragon(h,s,1.95,mix(.30,.85,ss(.38,.78,u)),nez=mix(.42,-.34,ss(.42,.85,u)));cavaliere(h,s,1.95);x=mix(-.75,-1.0,u);y=mix(-6.4,-9.4,u);G.pose((x,y,0),.10,t,tete=(0,.0,0));G.marche(s*17,.72,.5,course=1.);G.corps.rotation_euler[0]=.25;[G.main(i,(w*1.5,-.7+.5*math.sin(s*17+i*PI),2.9)) or G.tenir(i,'ouvert') for i,w in enumerate((-1,1))];G.mine(ouv=1.3,pup=.45,bouche='cri',bo=.8,so=.7,sa=-.7,sueur=(s*2)%1);cle_((x,y,0),(-1.0,-3.0,1.8),70,'#ffd0a0');eclaire(RIM,(4.5,h[1]-6,5),tuple(h),'#ffc890',700,2);cadre((mix(.55,.10,u),mix(-12.2,-12.4,u),mix(.75,1.35,u)),(mix(.1,.05,u),mix(2,-8,u),mix(3.4,1.75,u)),mix(66,72,u),mix(-.12,.10,u),f=9,t=t,net=mix(6,3,u),tremble=.8)
 @plan_('voisine',CHA,FO+('ville',),plus=())
 def _(u,s,t):
     h=np.array([0,mix(12,-2,u),9+.6*math.sin(s*6)]);vole_dragon(h,s+1,1.8,.25,lat=1.2);cavaliere(h,s+.3,1.8);v=np.array([h[0],h[1]+1.35,h[2]+1.35]);cle_(v,(-2.2,-3.0,2.0),260,'#ffe0b0',2);contre(v,(2.4,2.4,2.),300,'#ff6ab0');cadre(tuple(v+[mix(.75,-.15,u),mix(-4.1,-3.1,u),mix(2.0,1.55,u)]),tuple(v+[0,.2,1.05]),46,mix(.16,-.04,u),f=4,t=t,tremble=.8)
@@ -32,7 +32,7 @@ def _(u,s,t):
     p=(mix(.9,.2,u),mix(-3.0,-5.4,u),0);h=facteur(p,s,-.12);m=np.array([mix(3.4,.6,u),mix(34,23,u),mix(24,12.5,ss(0,1,u))]);lune(m,9.5,s*.25);MAG.corde(h,m+[-1,-9.2,-1.5],1.5);cle_(p,(-1.8,-3,2.0),170,'#ffd8a0');eclaire(RIM,(1.5,8,8),(0,-5,1),'#ffeeb0',3200,5);cadre((mix(-1.5,-1.0,u),mix(-7.6,-9.4,u),mix(.35,.55,u)),(mix(1.0,.4,u),8,mix(6.4,7.4,u)),mix(76,70,u),mix(.12,-.04,u),f=10,t=t,net=5,tremble=.4)
 @plan_('lune2',NUI,PL+('foule',))
 def _(u,s,t):
-    foule(s+3,99);p=(.6,mix(-1.0,-2.0,u),0);h=facteur(p,s+1,-.12);m=np.array([mix(3,-.5,u),mix(40,27,u),mix(40,17,u**1.2)]);lune(m,13.5,.6+s*.2);MAG.corde(h,m+[-1,-12.6,-4],2);eclaire(KEY,(mix(3,0,u),10,24),(0,-2,0),'#ffeeb0',2600,8);cadre((mix(-7.5,-1.5,u),mix(-16.5,-17.5,u),mix(3.0,8.5,u)),tuple(m*np.array([.8,1,1])+[0,0,mix(-14,-5,u)]),mix(70,74,u),mix(-.22,.05,u),f=14,t=t,net=18,tremble=.5)
+    foule(s+3,99);p=(.6,mix(-1.0,-2.0,u),0);h=facteur(p,s+1,-.12);m=np.array([mix(3,-.5,u),mix(40,27,u),mix(40,17,max(0,u)**1.2)]);lune(m,13.5,.6+s*.2);MAG.corde(h,m+[-1,-12.6,-4],2);eclaire(KEY,(mix(3,0,u),10,24),(0,-2,0),'#ffeeb0',2600,8);cadre((mix(-7.5,-1.5,u),mix(-16.5,-17.5,u),mix(3.0,8.5,u)),tuple(m*np.array([.8,1,1])+[0,0,mix(-14,-5,u)]),mix(70,74,u),mix(-.22,.05,u),f=14,t=t,net=18,tremble=.5)
 def reine(p,s,e=0,k=.36):
     for o in MAG.gi:o.location=(p[0],p[1],p[2]+.06*math.sin(s*5));o.rotation_euler=(-.06,.05*math.sin(s*4),e);o.scale=(k,)*3
 @plan_('gele',GIV,PL+('foule',))
@@ -60,7 +60,7 @@ def _(u,s,t):
     foule(s+5,99);monte(s*3.4+.95,0);braises(1+s*2,t);cle_((0,-3,1),(-2,-4,1),260,'#fff0c0',2);cadre((mix(-1.6,1.2,u),-7.6,mix(.35,.55,u)),(mix(.4,-.2,u),1,mix(3.0,5.4,u)),74,mix(.2,-.12,u),f=9,t=t,net=5,tremble=.6)
 @plan_('fleurs',ROS,PL+('foule',))
 def _(u,s,t):
-    foule(s+5,99);MAG.fleurs(46,mix(1.2,11,u**.8),(0,2),14,sec=lambda p:abs(p[0]-.4*0)<1.2 and p[1]<-3,t=t);z=mix(1.0,7.6,ss(0,1,u));cle_((0,-4,z),(-2,-5,1),500,'#fff0e0',3);cadre((mix(1.5,-1.0,u),mix(-10.4,-11.6,u),z),(0,2,z+mix(.8,-1.0,u)),70,mix(-.22,.14,u),f=9,t=t,net=8,tremble=.4)
+    foule(s+5,99);MAG.fleurs(46,mix(1.2,11,max(0,u)**.8),(0,2),14,sec=lambda p:abs(p[0]-.4*0)<1.2 and p[1]<-3,t=t);z=mix(1.0,7.6,ss(0,1,u));cle_((0,-4,z),(-2,-5,1),500,'#fff0e0',3);cadre((mix(1.5,-1.0,u),mix(-10.4,-11.6,u),z),(0,2,z+mix(.8,-1.0,u)),70,mix(-.22,.14,u),f=9,t=t,net=8,tremble=.4)
 @plan_('maisons',ORO,('place','tour','cadran','verre','nues_haut','foule','mages'))
 def _(u,s,t):
     foule(s+5,99);monte(4+s,0);MAG.maisons(t*1.5,13,back(min(1,(s+.10)/.65)));h=np.array([mix(-9,7,u),mix(22,2,u),mix(16,9,u)]);vole_dragon(h,s*1.4+2,1.3,.5,ry=-.55);cle_((0,-6,1),(-1,-4,1),200,'#fff0c0',2);cadre((mix(-1.8,1.6,u),mix(-9.5,-11,u),mix(.4,1.2,u)),(mix(-1.2,1.0,u),14,mix(8.5,11,u)),76,mix(.24,-.16,u),f=12,t=t,net=16,tremble=.6)
@@ -117,7 +117,7 @@ def _(u,s,t):
     p=tuple(L_(-.6,-8.3,0));d=ss(0,.2,s);almaj(s,t,p,1);J.main(1,(.55,mix(-1.1,-1.85,d),mix(1.0,1.62+.10*math.sin(s*14),d)),(1,.4,-.3),(-1.35,0,0));J.tenir(1,'index');J.main(0,(-1.5,.2,.3),(-1,.8,0));J.mine(ouv=.9,ouvd=.0 if s>.95 else None,so=.1,sa=.3,sod=.4,**dit(t,'coin'));jour(.5);cle_(p,(-1.5,-3,1.6),95,'#ffe8c8');contre(p,(2.2,2.4,2.4),220,'#ff5ab0');cadre(tuple(np.array(p)+[mix(.25,.1,u),mix(-2.7,-2.35,u),1.50]),tuple(np.array(p)+[0,0,1.46]),40,mix(.05,-.03,u),f=2.8,t=t)
 @plan_('monte',GE2,FO+('mages',),plus=('foule',))
 def _(u,s,t):
-    arrete((0,20),7,9);y=mix(-8.6,1.5,u**1.3);p=(0,y,0);G.pose(p,PI,t,tete=(.3,0,0));G.marche(s*18,.78,.5,course=1.);G.corps.rotation_euler[0]=.42;G.mine();cle_(p,(-1.6,-3.0,1.4),120,'#ffe8c8');contre(p,(-2.4,1.8,2.2),160,'#ffd9a8');cadre((mix(.7,.2,u),y-mix(2.0,3.6,u),mix(.35,.9,u)),(0,y+8,mix(2.4,6.5,u)),mix(70,78,u),mix(.10,-.08,u),f=9,t=t,net=3.,tremble=1.)
+    arrete((0,20),7,9);y=mix(-8.6,1.5,max(0,u)**1.3);p=(0,y,0);G.pose(p,PI,t,tete=(.3,0,0));G.marche(s*18,.78,.5,course=1.);G.corps.rotation_euler[0]=.42;G.mine();cle_(p,(-1.6,-3.0,1.4),120,'#ffe8c8');contre(p,(-2.4,1.8,2.2),160,'#ffd9a8');cadre((mix(.7,.2,u),y-mix(2.0,3.6,u),mix(.35,.9,u)),(0,y+8,mix(2.4,6.5,u)),mix(70,78,u),mix(.10,-.08,u),f=9,t=t,net=3.,tremble=1.)
 @plan_('dos',HAU,('tour','cadran','verre','corniche','garde','ville','nues'))
 def _(u,s,t):
     """le dragon fige est devenu un escalier"""
