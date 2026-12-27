@@ -376,6 +376,15 @@ Pièges : débris trop près de la caméra (ils masquent le sujet) ; géant trop
 
 Images de contrôle : `python planches.py <livreur|horlogere|duo> sortie.png 1080 1920 56`.
 
+### Style MIDI : aventure à épisodes avec voix (`blender/aiguille.py`)
+
+- **Voix d'abord.** Prises découpées et posées sur une grille (`aiguille_texte.py`) ; 60 s de voix sur 88 s, jamais plus de 2 s de silence hors choc.
+- **Structure** : accroche muette de 0,7 s puis arrêt net ; règle ; manque du héros ; promesse ; montée ; monstre ; combat de 10 s sur le « drop » ; blague ; révélation ; l'objet de la victoire est la faute ; coupe.
+- **Trois lumières au moins** (ville claire, combat cuivre et acier, révélation violet et or). Un combat tout en orange paraît plat : rééquilibrer le bleu au montage.
+- **Coup final** : 0,36 s de vide sonore, 3 images d'encre noir et blanc, un trait de lame, puis 1,1 s de silence avant l'explosion.
+- **Musique** : choisir le point du morceau qui doit tomber sur l'image, puis en déduire le départ. Baisse de 13 dB sous la voix, bruitages de 7 dB. Contrôle : transcrire le mix final ; toute réplique mal transcrite est à dégager.
+- Pièges : objet de décor au ras de la caméra (lanterne) ; objet tenu devant le visage ; héros à contre-jour dans l'image 1 ; paupière du géant trop fermée.
+
 ### Son de la référence COLOSSE
 
 Relevé complet, bibliothèque nommée et règles de montage : `studio/sons.xlsx` (code : `studio/audio/pack/`). Toujours choisir les bruitages par leur nom dans ce tableur.
