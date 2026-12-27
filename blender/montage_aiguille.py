@@ -11,8 +11,8 @@ F,FG=police(600,70),police(700,150);BLANC=skia.ColorWHITE
 BAS=dict(dos=1540,dame=1500,oups=1560,midi=1500,ouais=1520,attend=1500,endormi=1140)
 SUB=soustitres()
 # --- etalonnage : gamma, saturation, contraste, ombres (BVR), lumieres (BVR)
-JOUR=(.92,1.24,.30,(14,6,2),(-12,2,9));GEL=(.93,1.12,.30,(22,11,-4),(2,2,-2));HAUT=(.92,1.24,.30,(14,6,0),(-8,2,6));COMBAT=(1.0,1.24,.42,(40,12,-8),(-4,0,4));DOUX=(.98,1.16,.32,(26,8,-4),(-8,0,4));OEIL=(1.0,1.18,.38,(36,6,-6),(-6,-2,5));NUIT=(.92,1.30,.34,(34,8,-4),(-14,0,8));VIDE=(.90,1.22,.40,(26,8,0),(-14,-2,8))
-ETAL={**{k:GEL for k in('gele','gele2','quoi','fige','croissant','attend','monte','tour')},**{k:NUIT for k in('lune','lune2')},**{k:VIDE for k in('cadran','minuit','vide')},**{k:HAUT for k in('dos','msaut','dame','corniche','seul','derriere')},**{k:COMBAT for k in('trotteuse','mange','retard','normal','attaque','vole','rien','peur','ouais','arrache','epee','charge','parade','glisse','saut','eclairs','coup','pause','explose')},**{k:DOUX for k in('desole','porte','vieille','combien','soixante','endormi','quica','aigu','ou','quelle')},**{k:OEIL for k in('paupiere','oeil','midi','oups')}}
+JOUR=(.92,1.24,.30,(14,6,2),(-12,2,9));GEL=(.93,1.12,.30,(22,11,-4),(2,2,-2));HAUT=(.92,1.24,.30,(14,6,0),(-8,2,6));COMBAT=(1.0,1.24,.42,(40,12,-8),(-4,0,4));DOUX=(.98,1.16,.32,(26,8,-4),(-8,0,4));OEIL=(1.0,1.18,.38,(36,6,-6),(-6,-2,5));CHAUD=(1.02,1.08,.26,(20,6,0),(-2,0,0));NUIT=(.92,1.30,.34,(34,8,-4),(-14,0,8));VIDE=(.90,1.22,.40,(26,8,0),(-14,-2,8))
+ETAL={**{k:CHAUD for k in('dragon','voisine')},**{k:GEL for k in('gele','gele2','quoi','fige','croissant','attend','monte','tour')},**{k:NUIT for k in('lune','lune2')},**{k:VIDE for k in('cadran','minuit','vide')},**{k:HAUT for k in('dos','msaut','dame','corniche','seul','derriere')},**{k:COMBAT for k in('trotteuse','mange','retard','normal','attaque','vole','rien','peur','ouais','arrache','epee','charge','parade','glisse','saut','eclairs','coup','pause','explose')},**{k:DOUX for k in('desole','porte','vieille','combien','soixante','endormi','quica','aigu','ou','quelle')},**{k:OEIL for k in('paupiere','oeil','midi','oups')}}
 BB={COMBAT:(1.22,1.05,.95),DOUX:(1.18,1.04,.95),OEIL:(1.30,1.06,.93),HAUT:(1.06,1.0,.98)}                              # balance : le cuivre reste chaud, la pierre redevient claire
 # --- chocs : (plan, instant, force, amortissement)
 STOP=21                                                                                                                 # image du plan « stop » ou le temps s'arrete
@@ -26,7 +26,7 @@ VJ=(1-.17*np.clip(R2-.35,0,1.2)**1.2)[...,None];VN=(1-.42*np.clip(R2-.25,0,1.2)*
 G=[cv2.resize(np.random.default_rng(i).normal(0,1.5,(H//2,W//2)).astype(np.float32),(W,H))[...,None] for i in range(5)]
 X=np.linspace(0,1,1024,dtype=np.float32)
 def courbe(e):g,_,c,o,l=e;y=X**g;y=y*(1-c)+c*(y*y*(3-2*y));return np.stack([np.clip(y*255+o[k]*(1-y)**3+l[k]*y*y,0,255) for k in range(3)],1).astype(np.float32)
-LUT={e:courbe(e) for e in(JOUR,GEL,HAUT,COMBAT,DOUX,OEIL,NUIT,VIDE)};PO=np.random.default_rng(7).random((90,5))
+LUT={e:courbe(e) for e in(JOUR,GEL,HAUT,COMBAT,DOUX,OEIL,NUIT,VIDE,CHAUD)};PO=np.random.default_rng(7).random((90,5))
 def bruit(t,k):return np.sin(t*37.1+k*1.7)*.5+np.sin(t*61.7+k*4.1)*.3+np.sin(t*23.3+k*2.9)*.4
 def peint(c,**k):return skia.Paint(AntiAlias=True,Color=c,**k)
 flou=lambda s:skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,s)
