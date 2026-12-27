@@ -44,3 +44,9 @@ while a<1.2 and d>.03:q=t_(min(.24,d));c=np.sin(2*np.pi*np.cumsum(190+520*np.exp
 ecrit('rebond_cartoon',salle(x,.4,.12))
 t=t_(.07);ecrit('tic_texte',np.sin(2*np.pi*(1500+900*np.exp(-t*260))*t)*np.exp(-t*95)+.35*bp(br(.07),4000)*np.exp(-t*300),-6.,.01)
 t=t_(2.6);u=t/2.6;x=balaye(br(2.6),160,2600,.6)*np.sin(np.pi*u)**1.6+.5*sig(98*2**(u*.6))*np.sin(np.pi*u)**2+.3*sum(np.sin(2*np.pi*f*t+f)*np.exp(-((u-.55)/.22)**2) for f in(587,880,1175,1760))/2;ecrit('vague_lumiere',salle(x,2.4,.4))
+x=np.zeros(int(3.6*SR))
+for k in range(4):
+    for a,g,f in((0,1,58),(.27,.7,68)):c=coup(f*1.7,f*.7,.5,34,0)*g;i=int((k*.86+a)*SR);x[i:i+len(c)]+=c[:len(x)-i]
+ecrit('battement_coeur',salle(bp(x,30,240),.5,.12,300))
+t=t_(.13);ecrit('pop',np.sin(2*np.pi*np.cumsum(380+900*(t/.13)**1.5)/SR)*np.minimum(1,t/.003)*np.exp(-t*34),-3.,.01)
+t=t_(.05);x=bp(br(.05),1800,9000)*np.exp(-t*420)+.5*np.sin(2*np.pi*2400*t)*np.exp(-t*300);x=np.r_[x,np.zeros(int(.045*SR)),.55*x];ecrit('clic',x,-4.,.005)

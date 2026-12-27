@@ -21,6 +21,9 @@ def g_(k):return g('Fhrozen/FSD50k',f"clips/{D[k]['s']}/{k}.wav",repo_type='data
 # REFAIRE='nom=recherche@etiquette;...' : seconde passe, 6 candidats, seulement pour ces sons
 X=dict(a.split('=') for a in os.environ.get('REFAIRE','').split(';') if a)
 C={i:ch(*(X.get(r[1],r[2]).split('@')+[''])[:2],6 if X else 3) if not X or r[1] in X else [] for i,r in enumerate(L)}
+# FIXE='nom=id;...' : choix manuel, passe avant tout
+Y=dict(a.split('=') for a in os.environ.get('FIXE','').split(';') if a);X.update(Y)
+if Y:C={i:[Y[r[1]]] if r[1] in Y else [] for i,r in enumerate(L)}
 with TP(2) as p:F=dict(p.map(dl,sorted({k for c in C.values() for k in c})))
 print('telecharges',len(F),flush=True)
 def coupe(y,sr,d):

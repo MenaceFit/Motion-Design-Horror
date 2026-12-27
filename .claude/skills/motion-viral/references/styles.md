@@ -364,6 +364,22 @@ Référence fournie par l'utilisateur : 332 s, 576×1024, 30 i/s. Ville bâtie s
 
 Pièges : débris trop près de la caméra (ils masquent le sujet) ; géant trop proche et trop grand dans le contrechamp (on ne lit plus un visage) ; émission forte d'un grand iris qui brûle toute l'image ; deux processus à deux fils ne vont pas deux fois plus vite qu'un seul : compter 5 à 6 s par image à 612×1088 avec deux processus, FILS=4 et ECH=3.
 
+### Personnages v2 : ce qui les fait passer de « jouet lisse » à « film » (`blender/matieres.py`, `costumes.py`, `planches.py`)
+
+- **Matière lisible à la distance du plan.** Maille tricotée en relief, chevron, rayures, velours côtelé, cuir, bois peint écaillé : le motif est assez gros pour se voir sur un téléphone. Un tissu uni paraît plastique.
+- **Tout est cousu.** Points de couture en vraies petites géométries claires, pièces rapiécées, liserés, boutons, boucles, brandebourgs. Compter 6 à 10 détails par personnage, chacun raconte son métier (lettres dans la sacoche, aiguilles d'horloge dans le chignon).
+- **Trois couleurs fortes par personnage**, dont une rappelée chez l'autre (le rouge : écharpe, pompon, réveil, nœud papillon).
+- **Visage** `fin=1` : iris rayonné, trait de cils effilé, petit nez en volume, joues roses, taches de rousseur. Ne pas cacher un œil derrière une main.
+- **Lumière** : soleil rasant chaud + ombres de feuillage projetées sur le mur ; fond bleu-vert usé contre costume moutarde.
+- **Un accessoire tenu doit toucher les mains** : le placer dans le repère du personnage, puis poser les mains dessus.
+- Pièges : polygone extrudé à l'envers = face noire ; semelle plus large que la chaussure = « planche » ; taches de jean trop grandes.
+
+Images de contrôle : `python planches.py <livreur|horlogere|duo> sortie.png 1080 1920 56`.
+
+### Son de la référence COLOSSE
+
+Relevé complet, bibliothèque nommée et règles de montage : `studio/sons.xlsx` (code : `studio/audio/pack/`). Toujours choisir les bruitages par leur nom dans ce tableur.
+
 ## D. L'emballage
 
 Plusieurs des vidéos TikTok les plus vues ne montrent pas le film plein cadre : elles **filment un ordinateur portable dans le noir** où il joue, avec une phrase fixe en haut (« Entirely claude made btw », « Et tout ça avec Claude », « Client paid 6000$ »). Observé chez 8 comptes : @_rx1_18 (768 k), @willll.ia (507 k), @itskeo5 (1,06 M), @motionlovee (829 k), @rikibosso (668 k), @webloved (3,35 M), @overlocked.hq (546 k), @damianodesu (608 k). Hypothèse, non prouvée : la preuve « c'est réel, sur mon bureau » compte autant que l'animation. Coût : un téléphone, une pièce sombre. Ne pas afficher de gain ou de vues inventés.

@@ -1,0 +1,1010 @@
+[
+{
+"dossier": "01_portes",
+"nom": "porte_claque_lourde",
+"id": "330395",
+"titre": "Wooden Entrance Door Close Slam",
+"auteur": "dav0r",
+"score": 0.7,
+"duree": 0.71,
+"vu": [
+"Door",
+"Sliding door",
+"Knock"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "porte_claque_piece",
+"id": "138084",
+"titre": "wooden_Door_slamming_small_room.wav",
+"auteur": "daboy291",
+"score": 0.34,
+"duree": 3.0,
+"vu": [
+"Door",
+"Speech",
+"Slam"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "porte_grince_ouvre",
+"id": "275471",
+"titre": "creaky wooden door.ogg",
+"auteur": "adharca",
+"score": 0.38,
+"duree": 4.57,
+"vu": [
+"Door",
+"Sliding door",
+"Meow"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "porte_grince_longue",
+"id": "119534",
+"titre": "House_creak_door_squeak.aif",
+"auteur": "vrodge",
+"score": 0.58,
+"duree": 3.87,
+"vu": [
+"Sliding door",
+"Door",
+"Music"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "poignee_cliquetis",
+"id": "345312",
+"titre": "Cottage Door Handles - Assorted Opening, Rattling and Closing",
+"auteur": "EpicWizard",
+"score": 0.7,
+"duree": 2.0,
+"vu": [
+"Door",
+"Sliding door",
+"Slam"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "toc_toc_grave",
+"id": "133889",
+"titre": "Large wood door Knocking",
+"auteur": "aroth4",
+"score": 0.87,
+"duree": 2.86,
+"vu": [
+"Knock",
+"Heart sounds, heartbeat",
+"Music"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "toc_toc_sec",
+"id": "347944",
+"titre": "Knocking on wooden door",
+"auteur": "grizzlypwn",
+"score": 0.79,
+"duree": 0.76,
+"vu": [
+"Knock",
+"Chopping (food)",
+"Door"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "sonnette_ding_dong",
+"id": "361564",
+"titre": "Ding Dong",
+"auteur": "MatthewWong",
+"score": 0.77,
+"duree": 1.76,
+"vu": [
+"Doorbell",
+"Ding-dong",
+"Music"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "trappe_bois",
+"id": "397917",
+"titre": "Close Wooden Door",
+"auteur": "nozefian",
+"score": 0.51,
+"duree": 1.41,
+"vu": [
+"Door",
+"Sliding door",
+"Slam"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "boum_explosion",
+"id": "343452",
+"titre": "Boom 2",
+"auteur": "greenvwbeetle",
+"score": 0.59,
+"duree": 1.76,
+"vu": [
+"Explosion",
+"Burst, pop",
+"Bang"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "explosion_lointaine",
+"id": "383220",
+"titre": "distant explosion.mp3",
+"auteur": "1piemanpie",
+"score": 0.83,
+"duree": 6.87,
+"vu": [
+"Explosion",
+"Burst, pop",
+"Eruption"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "bois_casse",
+"id": "403642",
+"titre": "Wood_Bones_Break_Quick_Dry - 04.wav",
+"auteur": "LamaMakesMusic",
+"score": 0.72,
+"duree": 0.6,
+"vu": [
+"Crack",
+"Breaking",
+"Crunch"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "bois_craque",
+"id": "403643",
+"titre": "Wood_Bones_Break_Quick_Dry - 03.wav",
+"auteur": "LamaMakesMusic",
+"score": 0.54,
+"duree": 0.66,
+"vu": [
+"Crack",
+"Crunch",
+"Crumpling, crinkling"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "metal_choc_lourd",
+"id": "319529",
+"titre": "metal-hammer-hit-01.wav",
+"auteur": "Vehicle",
+"score": 0.75,
+"duree": 0.85,
+"vu": [
+"Clang",
+"Ding",
+"Bell"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "verre_brise",
+"id": "321139",
+"titre": "Breaking glass",
+"auteur": "jsbarrett",
+"score": 0.66,
+"duree": 1.93,
+"vu": [
+"Breaking",
+"Chink, clink",
+"Glass"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "coup_de_feu_sec",
+"id": "404816",
+"titre": "Gunshot.wav",
+"auteur": "straget",
+"score": 0.34,
+"duree": 2.84,
+"vu": [
+"Burst, pop",
+"Explosion",
+"Speech"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "tonnerre",
+"id": "240229",
+"titre": "Thunder clap # 2.wav",
+"auteur": "the_yura",
+"score": 0.66,
+"duree": 8.0,
+"vu": [
+"Thunderstorm",
+"Thunder",
+"Rain"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "whoosh_court",
+"id": "398608",
+"titre": "Whoosh",
+"auteur": "Locky_bee",
+"score": 0.14,
+"duree": 2.0,
+"vu": [
+"Zipper (clothing)",
+"Whoosh, swoosh, swish",
+"Sound effect"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "whoosh_baton",
+"id": "427823",
+"titre": "Whoosh #1",
+"auteur": "Kinoton",
+"score": 0.14,
+"duree": 0.43,
+"vu": [
+"Zipper (clothing)",
+"Whoosh, swoosh, swish",
+"Sound effect"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "souffle_effroi",
+"id": "341908",
+"titre": "Gasp.",
+"auteur": "bacruz666",
+"score": 0.73,
+"duree": 1.03,
+"vu": [
+"Gasp",
+"Sneeze",
+"Sigh"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "soupir",
+"id": "425681",
+"titre": "sigh.mp3",
+"auteur": "Camo1018",
+"score": 0.5,
+"duree": 2.4,
+"vu": [
+"Sigh",
+"Gasp",
+"Speech"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "respiration_peur",
+"id": "163383",
+"titre": "Heavy Breathing",
+"auteur": "Under7dude",
+"score": 0.74,
+"duree": 4.27,
+"vu": [
+"Gasp",
+"Snort",
+"Breathing"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "veste_mouvement",
+"id": "328091",
+"titre": "JacketZipper1.wav",
+"auteur": "shyseraph",
+"score": 0.75,
+"duree": 3.0,
+"vu": [
+"Zipper (clothing)",
+"Fart",
+"Speech"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "fermeture_eclair",
+"id": "164803",
+"titre": "Zipper",
+"auteur": "exterminat",
+"score": 0.94,
+"duree": 2.0,
+"vu": [
+"Zipper (clothing)",
+"Speech",
+"Sneeze"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "pas_bois",
+"id": "234860",
+"titre": "Footsteps_Running_Wooden Floor.wav",
+"auteur": "mlsulli",
+"score": 0.77,
+"duree": 3.81,
+"vu": [
+"Knock",
+"Tap",
+"Walk, footsteps"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "pas_herbe",
+"id": "335176",
+"titre": "Walking_Grass.wav",
+"auteur": "jorgepotter",
+"score": 0.53,
+"duree": 6.0,
+"vu": [
+"Walk, footsteps",
+"Rumble",
+"Outside, rural or natural"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "raclement_gorge",
+"id": "125403",
+"titre": "Man clearing throat, coughing.aif",
+"auteur": "jasonLON",
+"score": 0.73,
+"duree": 2.0,
+"vu": [
+"Throat clearing",
+"Cough",
+"Speech"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "applaudissements",
+"id": "138113",
+"titre": "Small Crowd Applause 1",
+"auteur": "snakebarney",
+"score": 0.85,
+"duree": 7.0,
+"vu": [
+"Applause",
+"Clapping",
+"Speech"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "tintement",
+"id": "417076",
+"titre": "Field recording bicycle bell recording with zoom h2n",
+"auteur": "Garuda1982",
+"score": 0.85,
+"duree": 1.92,
+"vu": [
+"Bicycle bell",
+"Bell",
+"Sound effect"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "ping_cristal",
+"id": "259671",
+"titre": "Glass Bottles rattle and chink",
+"auteur": "LampEight",
+"score": 0.48,
+"duree": 2.0,
+"vu": [
+"Chink, clink",
+"Glass",
+"Sound effect"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "piece_qui_tombe",
+"id": "37225",
+"titre": "coindrop.wav",
+"auteur": "sagetyrtle",
+"score": 0.74,
+"duree": 2.0,
+"vu": [
+"Coin (dropping)",
+"Breaking",
+"Smash, crash"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "engrenage",
+"id": "108849",
+"titre": "Ratchet1.wav",
+"auteur": "orestes910",
+"score": 0.96,
+"duree": 4.0,
+"vu": [
+"Mechanisms",
+"Gears",
+"Ratchet, pawl"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "tic_tac",
+"id": "321582",
+"titre": "clock ticking",
+"auteur": "Sevin7",
+"score": 0.72,
+"duree": 4.86,
+"vu": [
+"Tick-tock",
+"Tick",
+"Clock"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "reveil_sonne",
+"id": "132340",
+"titre": "Old alarm clock (ticking and ringing)",
+"auteur": "PlayPauseAndRewind",
+"score": 0.81,
+"duree": 4.0,
+"vu": [
+"Alarm clock",
+"Clock",
+"Bell"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "cloche_grave",
+"id": "426216",
+"titre": "Churchbell 2",
+"auteur": "derjuli",
+"score": 0.78,
+"duree": 9.0,
+"vu": [
+"Church bell",
+"Bell",
+"Change ringing (campanology)"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "papier_dechire",
+"id": "219102",
+"titre": "Tearing paper",
+"auteur": "Huminaatio",
+"score": 0.56,
+"duree": 2.0,
+"vu": [
+"Tearing",
+"Crunch",
+"Inside, small room"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "raclement",
+"id": "340522",
+"titre": "Metallic_Scraping_Broad_Strokes.wav",
+"auteur": "mickyman5000",
+"score": 0.73,
+"duree": 3.0,
+"vu": [
+"Rub",
+"Sawing",
+"Wood"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "crayon",
+"id": "326043",
+"titre": "pencil writing.wav",
+"auteur": "Freeman213SG",
+"score": 0.31,
+"duree": 5.0,
+"vu": [
+"Writing",
+"Inside, small room",
+"Pant"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "klaxon",
+"id": "118070",
+"titre": "carhorn.wav",
+"auteur": "ipears1",
+"score": 0.82,
+"duree": 0.41,
+"vu": [
+"Vehicle horn, car horn, honking",
+"Vehicle",
+"Car"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "corbeau",
+"id": "361470",
+"titre": "Crow Caw",
+"auteur": "josepharaoh99",
+"score": 0.84,
+"duree": 0.37,
+"vu": [
+"Caw",
+"Crow",
+"Animal"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "chat_miaule",
+"id": "256452",
+"titre": "Cat meow",
+"auteur": "philsapphire",
+"score": 0.91,
+"duree": 1.52,
+"vu": [
+"Meow",
+"Cat",
+"Domestic animals, pets"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "rugissement",
+"id": "389615",
+"titre": "Growl 4",
+"auteur": "_stubb",
+"score": 0.51,
+"duree": 1.11,
+"vu": [
+"Roar",
+"Sound effect",
+"Animal"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "feu_de_camp",
+"id": "400900",
+"titre": "Campfire 2_01.aif",
+"auteur": "bobv2",
+"score": 0.67,
+"duree": 14.0,
+"vu": [
+"Fire",
+"Rain",
+"Raindrop"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "eau_plouf",
+"id": "243519",
+"titre": "water splash",
+"auteur": "audiosmedia",
+"score": 0.55,
+"duree": 3.0,
+"vu": [
+"Slosh",
+"Water",
+"Waves, surf"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "pluie",
+"id": "420469",
+"titre": "Rain.wav",
+"auteur": "glitterglass",
+"score": 0.67,
+"duree": 14.0,
+"vu": [
+"Rain on surface",
+"Rain",
+"Raindrop"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "foule_brouhaha",
+"id": "266191",
+"titre": "chattering crowd.wav",
+"auteur": "cognito perceptu",
+"score": 0.78,
+"duree": 12.0,
+"vu": [
+"Speech",
+"Inside, large room or hall",
+"Inside, public space"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "foule_cri",
+"id": "400182",
+"titre": "Girl Screaming_04.wav",
+"auteur": "tomattka",
+"score": 0.88,
+"duree": 2.08,
+"vu": [
+"Screaming",
+"Sound effect",
+"Speech"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "grillons_nuit",
+"id": "403294",
+"titre": "Crickets",
+"auteur": "bruce965",
+"score": 0.79,
+"duree": 10.84,
+"vu": [
+"Cricket",
+"Insect",
+"Bird"
+]
+},
+{
+"dossier": "01_portes",
+"nom": "serrure_cle",
+"id": "178885",
+"titre": "open wooden doorlocked by safty chain_room reverb.wav",
+"auteur": "martian",
+"score": 0.65,
+"duree": 3.0,
+"vu": [
+"Door",
+"Sliding door",
+"Slam"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "whoosh_rapide",
+"id": "380488",
+"titre": "Sword Swipes",
+"auteur": "Pinball_Wiz",
+"score": 0.18,
+"duree": 1.5,
+"vu": [
+"Whoosh, swoosh, swish",
+"Sound effect",
+"Grunt"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "whoosh_grave",
+"id": "60027",
+"titre": "Slow Swosh 40",
+"auteur": "qubodup",
+"score": 0.31,
+"duree": 0.49,
+"vu": [
+"Zipper (clothing)",
+"Whoosh, swoosh, swish",
+"Sound effect"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "vent_altitude",
+"id": "344887",
+"titre": "Sound Of Strong Wind.mp3",
+"auteur": "thearxx08",
+"score": 0.2,
+"duree": 14.0,
+"vu": [
+"Vehicle",
+"Boat, Water vehicle",
+"Wind noise (microphone)"
+]
+},
+{
+"dossier": "03_souffles",
+"nom": "vent_doux",
+"id": "371719",
+"titre": "F8_wind leaves.mp3",
+"auteur": "Iamgiorgio",
+"score": 0.04,
+"duree": 14.0,
+"vu": [
+"Field recording",
+"Vehicle",
+"White noise"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "froissement_tissu",
+"id": "60380",
+"titre": "clothes into rucksack and zip up 001.WAV",
+"auteur": "uwesoundboiz",
+"score": 0.83,
+"duree": 3.0,
+"vu": [
+"Zipper (clothing)",
+"Squeal",
+"Biting"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "pas_pierre",
+"id": "219673",
+"titre": "Footsteps on Concrete.mp3",
+"auteur": "harrietniamh",
+"score": 0.3,
+"duree": 6.0,
+"vu": [
+"Walk, footsteps",
+"Run",
+"Chop"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "course",
+"id": "316923",
+"titre": "Footsteps Running Away Fading 1",
+"auteur": "Rudmer_Rotteveel",
+"score": 0.25,
+"duree": 2.55,
+"vu": [
+"Crunch",
+"Walk, footsteps",
+"Sound effect"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "page_papier",
+"id": "211246",
+"titre": "PageRustle",
+"auteur": "Tomoyo Ichijouji",
+"score": 0.54,
+"duree": 1.6,
+"vu": [
+"Tearing",
+"Scrape",
+"Zipper (clothing)"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "grattement",
+"id": "81193",
+"titre": "metallicscratching.wav",
+"auteur": "payattention",
+"score": 0.17,
+"duree": 3.0,
+"vu": [
+"Rub",
+"Scratch",
+"Sawing"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "caisse_enregistreuse",
+"id": "209578",
+"titre": "Cash Register Purchase",
+"auteur": "Zott820",
+"score": 0.21,
+"duree": 1.51,
+"vu": [
+"Ding",
+"Cash register",
+"Clang"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "tasse_posee",
+"id": "214191",
+"titre": "ceramicCups3.wav",
+"auteur": "kikuchiyo",
+"score": 0.34,
+"duree": 0.84,
+"vu": [
+"Chink, clink",
+"Coin (dropping)",
+"Glass"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "oiseau_pepiement",
+"id": "182502",
+"titre": "Birds Chirping 02",
+"auteur": "swiftoid",
+"score": 0.7,
+"duree": 3.94,
+"vu": [
+"Chirp, tweet",
+"Bird vocalization, bird call, bird song",
+"Bird"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "ailes_envol",
+"id": "120107",
+"titre": "Bird Wings.aif",
+"auteur": "TOC1",
+"score": 0.33,
+"duree": 3.0,
+"vu": [
+"Bird",
+"Pigeon, dove",
+"Chicken, rooster"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "goutte",
+"id": "273331",
+"titre": "Water Drips/drops",
+"auteur": "acmkyne",
+"score": 0.15,
+"duree": 3.0,
+"vu": [
+"Plop",
+"Drip",
+"Sound effect"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "sous_eau",
+"id": "239044",
+"titre": "more bubbles.flac",
+"auteur": "arseniiv",
+"score": 0.1,
+"duree": 10.0,
+"vu": [
+"Gargling",
+"Drip",
+"Liquid"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "impact_sourd",
+"id": "332668",
+"titre": "big thud2.wav",
+"auteur": "Reitanna",
+"score": 0.01,
+"duree": 0.51,
+"vu": [
+"Heart sounds, heartbeat",
+"Heart murmur",
+"Sound effect"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "impact_bois",
+"id": "349268",
+"titre": "Clatter wood_07.wav",
+"auteur": "Adam_N",
+"score": 0.02,
+"duree": 0.63,
+"vu": [
+"Sound effect",
+"Clapping",
+"Tap"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "metal_clang",
+"id": "164561",
+"titre": "Clang metallic 2.wav",
+"auteur": "Adam_N",
+"score": 0.0,
+"duree": 0.34,
+"vu": [
+"Knock",
+"Thunk",
+"Sound effect"
+]
+},
+{
+"dossier": "02_chocs",
+"nom": "pierre_eboulement",
+"id": "132929",
+"titre": "Explosion and Rubble/Debris",
+"auteur": "CkSned",
+"score": 0.0,
+"duree": 5.0,
+"vu": [
+"Explosion",
+"Burst, pop",
+"Eruption"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "pas_metal",
+"id": "422687",
+"titre": "footsteps on metal floor.wav",
+"auteur": "niamhd00145229",
+"score": 0.01,
+"duree": 1.59,
+"vu": [
+"Breaking",
+"Creak",
+"Crack"
+]
+},
+{
+"dossier": "04_corps",
+"nom": "grincement_corde",
+"id": "352987",
+"titre": "SuperLongDoorCreak.wav",
+"auteur": "edsward",
+"score": 0.08,
+"duree": 4.0,
+"vu": [
+"Squeak",
+"Music",
+"Creak"
+]
+},
+{
+"dossier": "05_objets",
+"nom": "chaine",
+"id": "386213",
+"titre": "Steel - Chain drop",
+"auteur": "ldezem",
+"score": 0.07,
+"duree": 0.38,
+"vu": [
+"Breaking",
+"Chink, clink",
+"Coin (dropping)"
+]
+},
+{
+"dossier": "06_ambiances",
+"nom": "mouette",
+"id": "331685",
+"titre": "GullsChatter.wav",
+"auteur": "LouisDirector",
+"score": 0.05,
+"duree": 4.0,
+"vu": [
+"Speech",
+"Animal",
+"Fowl"
+]
+}
+]

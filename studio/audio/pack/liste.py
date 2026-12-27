@@ -43,7 +43,6 @@ L=[
 ('04_corps','pas_metal','footsteps metal floor@Walk_and_footsteps','Walk|Run|Clang|Thump',6,'39, 303','Armure, échelle'),
 ('04_corps','pas_herbe','footsteps grass@Walk_and_footsteps','Walk|Run|Rustl|Crunch',6,'40 à 43','Champ'),
 ('04_corps','course','running footsteps@Run','Run|Walk',6,'259, 260','Poursuite'),
-('04_corps','battement_coeur','heartbeat','Heart|Throb|Thump',6,'—','Silence avant la chute'),
 ('04_corps','grincement_corde','rope creaking tension@Squeak','Squeak|Creak|Door',4,'98, 99','Nacelle, échelle de corde'),
 ('04_corps','raclement_gorge','throat clearing cough','Throat|Cough|Sneeze',2,'137','Gag du vieux'),
 ('04_corps','applaudissements','applause crowd clapping@Applause','Applause|Clap|Crowd',7,'—','Fin de numéro'),
@@ -64,8 +63,6 @@ L=[
 ('05_objets','caisse_enregistreuse','cash register@Cash_register','Cash|Ding|Coin',3,'236','Gag'),
 ('05_objets','klaxon','car horn@Vehicle_horn_and_car_horn_and_honking','Vehicle horn|Honk|Toot',2,'184, 207','Accent comique'),
 ('05_objets','tasse_posee','cup saucer clink@Chink_and_clink','Chink|Dishes|Glass|Cup',2,'115','Pause thé'),
-('05_objets','pop','pop bubble cork','Pop|Burst|Plop|Cork|Drip',1,'—','Apparition d’un mot'),
-('05_objets','clic','click switch button','Click|Clicking|Switch|Tick',1,'—','Texte, interface'),
 # NATURE
 ('06_ambiances','oiseau_pepiement','bird chirp@Chirp_and_tweet','Bird|Chirp|Tweet',7,'85 à 87','Matin'),
 ('06_ambiances','ailes_envol','wings pigeon flap@Bird','Bird|Flap|Wing|Rustl|Pigeon',3,'157, 158, 253','Envol d’un groupe'),
@@ -83,4 +80,4 @@ L=[
 ('06_ambiances','grillons_nuit','crickets night@Cricket','Cricket|Insect',14,'—','Nuit calme'),
 ]
 # SYNTHESE : fabriques par synth.py
-Y=[('07_cinema','sub_drop','156, 162, 230','Descente de basse sous un choc'),('07_cinema','impact_cinema','0, 162, 281, 292','Coup de grosse caisse très large, réverbéré'),('07_cinema','braam','166, 182','Cuivre grave, entrée de l’ennemi'),('07_cinema','riser_2s','155, 280','Montée de tension avant coupe'),('07_cinema','riser_4s','150 à 156','Montée longue'),('07_cinema','cymbale_inversee','82, 291','Aspiration avant un changement de plan'),('07_cinema','aspiration_silence','222, 331','Tout s’éteint d’un coup'),('07_cinema','fouet_transition','83, 107','Fouetté de caméra'),('07_cinema','scintillement','287 à 289','Contour lumineux de la porte'),('07_cinema','trait_brulant','131 à 134, 293','Le trait rouge qui se grave'),('07_cinema','pulsation_grave','270, 279','Couloir, présence'),('07_cinema','acouphene','—','Après l’explosion ou la sonnerie'),('07_cinema','bourdon_sombre','70 à 76, 278 à 300','Nappe de fond sous dialogue'),('07_cinema','coup_double','329 à 331','Deux coups graves : fin de l’épisode'),('07_cinema','rebond_cartoon','—','Chute de réveil, gag'),('07_cinema','tic_texte','—','Apparition de chaque sous-titre'),('07_cinema','vague_lumiere','239 à 242, 317','Magie, pouvoir qui se déclenche')]
+Y=[('07_cinema','battement_coeur','—','Silence avant la chute, à placer très bas'),('07_cinema','pop','—','Apparition d’un mot ou d’un objet'),('07_cinema','clic','—','Texte, interface, interrupteur'),('07_cinema','sub_drop','156, 162, 230','Descente de basse sous un choc'),('07_cinema','impact_cinema','0, 162, 281, 292','Coup de grosse caisse très large, réverbéré'),('07_cinema','braam','166, 182','Cuivre grave, entrée de l’ennemi'),('07_cinema','riser_2s','155, 280','Montée de tension avant coupe'),('07_cinema','riser_4s','150 à 156','Montée longue'),('07_cinema','cymbale_inversee','82, 291','Aspiration avant un changement de plan'),('07_cinema','aspiration_silence','222, 331','Tout s’éteint d’un coup'),('07_cinema','fouet_transition','83, 107','Fouetté de caméra'),('07_cinema','scintillement','287 à 289','Contour lumineux de la porte'),('07_cinema','trait_brulant','131 à 134, 293','Le trait rouge qui se grave'),('07_cinema','pulsation_grave','270, 279','Couloir, présence'),('07_cinema','acouphene','—','Après l’explosion ou la sonnerie'),('07_cinema','bourdon_sombre','70 à 76, 278 à 300','Nappe de fond sous dialogue'),('07_cinema','coup_double','329 à 331','Deux coups graves : fin de l’épisode'),('07_cinema','rebond_cartoon','—','Chute de réveil, gag'),('07_cinema','tic_texte','—','Apparition de chaque sous-titre'),('07_cinema','vague_lumiere','239 à 242, 317','Magie, pouvoir qui se déclenche')]

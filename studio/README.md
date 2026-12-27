@@ -165,3 +165,15 @@ python ../studio/audio/chut.py $STUDIO_TMP/chut.json $STUDIO_TMP/son.wav
 ```
 
 `styles.xlsx` : tous les styles, chacun avec un nom à donner pour le commander. Source : `catalogue/styles.py`, puis `cd catalogue && python tableur.py ../styles.xlsx`.
+
+## Bruitages et personnages v2
+
+```bash
+cd studio/audio/pack
+python synth.py ../../sorties/pack_sfx                                   # 20 effets de cinéma, sans droits de tiers
+python capte.py cc0.json /chemin/travail ../../sorties/pack_sfx          # sons CC0 de FSD50K (REFAIRE= / FIXE= pour en changer)
+python tableur_sons.py pack.json ../../sons.xlsx ../../sorties/pack_sfx  # le tableur
+cd ../../../blender && python planches.py duo sortie.png 1080 1920 56    # livreur, horlogere ou duo
+```
+
+`cc0.json` : fiches CC0 extraites des métadonnées de FSD50K. `pack.json` garde le numéro Freesound de chaque son retenu. Les musiques de la référence sont protégées : elles ne sont pas dans le dépôt.
