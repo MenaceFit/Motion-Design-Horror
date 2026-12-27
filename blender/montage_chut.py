@@ -8,7 +8,7 @@ ICI=os.path.dirname(os.path.abspath(__file__));PL=P['plans'];DEBUTS=[p['f0'] for
 def police(g,t):f=skia.Font(skia.Typeface.MakeFromFile(f'{ICI}/../studio/polices/poppins-{g}.ttf'),t);f.setEdging(skia.Font.Edging.kAntiAlias);f.setSubpixel(True);return f
 F,FG=police(600,70),police(700,250)
 BLANC=skia.ColorWHITE
-BAS=dict(colis=1500,chut=1560,cinq=1560,regard=1500,attrape=1540,tic=1560,silence=1560,saut=560,autres=1330)      # jamais de texte sur un visage
+BAS=dict(colis=1500,chut=1560,cinq=1560,regard=1500,attrape=1660,tic=1560,silence=1560,saut=420,autres=1330)      # jamais de texte sur un visage
 SUB=[]
 for p in PL:
     s=p['sub']
@@ -53,7 +53,7 @@ def image(f):
     p=PL[bisect.bisect_right(DEBUTS,f)-1];n=p['nom'];i=f-p['f0'];s=i/FPS;t=f/FPS;e=ETAL.get(n,MATIN);nuit=e is NUIT
     if n=='rebond':amp=22*sum(np.exp(-(s-c)*9) for c in(.12,.55) if s>=c)
     else:amp=SECOUSSE.get(n,0)*np.exp(-i/3.4)+TREMBLE.get(n,0)*(min(1,s*4) if n!='oeil' else min(1,s/.25)*np.exp(-max(0,s-1.4)*2))
-    z=1+(.06*np.exp(-i/2.6) if n in COUP else 0)+amp/W*2.4;dx,dy,ro=amp*bruit(t,0),amp*bruit(t,5),amp*.018*bruit(t,9)
+    z=1+(.06*np.exp(-i/2.6) if n in COUP else 0)+amp/W*2.4+(.10*i/54 if n=='dort' else 0);dx,dy,ro=amp*bruit(t,0),amp*bruit(t,5),amp*.018*bruit(t,9)
     M=cv2.getRotationMatrix2D((a.shape[1]/2,a.shape[0]/2),ro,z*W/a.shape[1]);M[0,2]+=W/2-a.shape[1]/2+dx;M[1,2]+=H/2-a.shape[0]/2+dy
     a=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT)
     if nuit:a=cv2.bilateralFilter(a,5,16,3)
