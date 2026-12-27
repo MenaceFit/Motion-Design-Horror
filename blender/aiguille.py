@@ -137,7 +137,7 @@ def _(u,s,t):
     q=np.array([mix(mix(.95,.40,b),.70,w_),mix(mix(-1.55,-1.16,b),-1.35,w_),mix(mix(mix(.6,1.75,a),1.98,b),1.15,w_)]);G.main(1,tuple(q),(1,.3,-.5));G.tenir(1,'prise' if a>.9 else 'ouvert');CRO.location=tuple(h) if a<.95 else tuple(mainm(G,1));CRO.rotation_euler=(.2,.4*b,.3);m=s>1.12;CRO.scale=(1,)*3
     G.main(0,(-1.15,-.55,.35),(-1,.8,0));G.mine(ouv=mix(1,.62,b)*cl(s,1.9),bouche='mache' if m else 'coin',bo=(s*2.6)%1,rx=.7*(1-b),sod=.55*b,so=.1,sa=.1);bon(.05,.12*math.sin(s*3),0);cle_(p,(-1.2,-3.2,1.9),165);contre(p,(2.0,2.8,2.4));k=ss(0,1,u);cadre((mix(-.7,-.25,k),mix(-9.4,-8.4,k),1.55),(mix(.18,-.10,k),-5.5,mix(1.42,1.50,k)),34,-.02,f=3.4,t=t)
 @plan_('montres',VIE,PL+('rang','foule'))
-def _(u,s,t):x=mix(-3.4,3.2,ss(-.05,1.05,u));G.pose((3.55,-7.6,0),-.45,t,pen=.25,tete=(-.1,.2,.1));G.main(0,(-.9,-1.3,1.2));G.mine(ouv=1.2,bouche='o',bo=.2,so=.5,rx=-.7);cle_((x,-7,0),(-.8,-2.8,1.8),120,'#ffe0a8');cadre((x-.25,-9.55,1.22),(x+.30,-6.9,1.22),42,mix(.05,-.03,u),f=2.6,t=t)
+def _(u,s,t):k=min(3,int(s/.5875));x=-1.98+1.42*(k+ss(.60,1.,s/.5875-k)*(k<3))+.05*s;G.pose((3.55,-7.6,0),-.45,t,pen=.25,tete=(-.1,.2,.1));G.main(0,(-.9,-1.3,1.2));G.mine(ouv=1.2,bouche='o',bo=.2,so=.5,rx=-.7);cle_((x,-7,0),(-.8,-2.8,1.8),120,'#ffe0a8');cadre((x-.12,-9.55,1.22),(x+.06,-6.9,1.22),42,mix(.05,-.03,u),f=2.6,t=t)
 @plan_('magie',VIE,PL+('mages',),plus=('foule',))
 def _(u,s,t):
     monte(s,0);p=(0,-6.2,0);braises(s-.9,t);j=max(0,math.sin((s-1.75)*PI/.42))*.34 if 1.75<s<2.17 else 0;ef=ss(.5,1.6,s);G.pose((p[0],p[1],j),.05,t,tete=(.30*ef*(s<2.3),0,.02));[G.main(i,(w*(1.35+.03*math.sin(s*60)),-.45,mix(.2,2.7,ef) if s<2.35 else mix(2.7,-.1,ss(2.35,2.6,s))),(w,.4,-.4)) or G.tenir(i,'prise' if s<2.35 else 'ouvert') for i,w in enumerate((-1,1))]
@@ -178,7 +178,7 @@ def bond(s,i0,dt=.42,rz=2.3,haut=1.):
     bon(-.35*z+.15,.2*math.sin(q*3),0);return p,u,int(q)
 CL=('tour','corniche','garde','cadran','verre','nues','ville','marches')
 @plan_('pigeon1',HAU,CL)
-def _(u,s,t):p,q,i=bond(s+.1,3);G.mine(ouv=1.1,**dit(t,'dents'),so=.4,sa=-.4);cle_(p,(2.4,3,1.8),110);cadre((p[0]+mix(2.6,1.7,u),p[1]+mix(3.4,4.2,u),p[2]+mix(1.7,2.3,u)),(p[0]-.1,p[1]-.3,p[2]+.75),50,.05,f=5,t=t,tremble=.5)
+def _(u,s,t):p,q,i=bond(s+.1,3);G.mine(ouv=1.1,**dit(t,'dents'),so=.4,sa=-.4);cle_(p,(-2.6,2.4,1.8),110);cadre((p[0]-mix(3.2,3.7,u),p[1]+mix(1.6,2.2,u),p[2]+mix(.5,.9,u)),(p[0]+.1,p[1]-.1,p[2]+.70),50,.05,f=5,t=t,tremble=.5)
 @plan_('pigeon2',HAU,CL)
 def _(u,s,t):p,q,i=bond(s+.1,9);G.mine(ouv=1.15,**dit(t,'sourire'),so=.4,ry=-.5);cle_(p,(-2,-2.4,3),60);cadre((p[0]+mix(1.0,.4,u),p[1]-mix(2.1,1.7,u),p[2]+mix(6.2,5.4,u)),(p[0]-.35,p[1]-.1,p[2]+.4),62,mix(-.35,.10,u),f=8,t=t,tremble=.5)
 @plan_('pigeon3',HAU,CL+('dame',))
