@@ -5,7 +5,29 @@ def _c(h,a=1.):h=h.lstrip('#');return skia.Color(int(h[:2],16),int(h[2:4],16),in
 def _tr(c,w):return skia.Paint(AntiAlias=True,Color=_c(c),Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join)
 def _pl(c,a=1.):return skia.Paint(AntiAlias=True,Color=_c(c,a))
 def _ch(d):return skia.Path() if not d else skia.ParsePath.FromSVGString(d) if hasattr(skia.ParsePath,'FromSVGString') else None
-BASE=dict(ouv=1.,ouvd=None,rx=0.,ry=0.,pup=1.,so=0.,sa=0.,sod=None,sad=None,bouche='plat',bo=.5,joue=.35,sueur=0.,cil=0,iris=None,levre=None,poch=0.,taches=0,sourc='#8a5a22',es=.055,hy=.0,larme=0.,ride=0.,blanc='#ffffff',fard=None,moust=None)
+BASE=dict(ouv=1.,ouvd=None,rx=0.,ry=0.,pup=1.,so=0.,sa=0.,sod=None,sad=None,bouche='plat',bo=.5,joue=.35,sueur=0.,cil=0,iris=None,levre=None,poch=0.,taches=0,sourc='#8a5a22',es=.055,hy=.0,larme=0.,ride=0.,blanc='#ffffff',fard=None,moust=None,fin=0,paup=None)
+def _fl(c,a,s):return skia.Paint(AntiAlias=True,Color=_c(c,a),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,s))
+def iris_fin(cv,px,py,r,E,x,t,w,h):
+    """iris rayonnant : anneau sombre, fibres, couronne claire, pupille, reflet de fenetre"""
+    R=r*1.42;c=E['iris'] or '#6b4327';cv.drawCircle(px,py,R*1.05,_pl(K));cv.drawCircle(px,py,R*.97,_pl(c));k=np.random.default_rng(5)
+    cv.save();q=skia.Path();q.addCircle(px,py,R*.97);cv.clipPath(q,True);cv.drawCircle(px,py+R*.55,R*.80,_fl('#ffffff',.42,R*.28))
+    for i in range(46):
+        a=i*2*math.pi/46+k.uniform(-.04,.04);l=k.uniform(.66,.98);z=skia.Paint(AntiAlias=True,Color=_c('#ffffff' if i%2 else K,k.uniform(.10,.30)),Style=skia.Paint.kStroke_Style,StrokeWidth=R*.045);cv.drawLine(px+math.cos(a)*R*.42,py+math.sin(a)*R*.42,px+math.cos(a)*R*l,py+math.sin(a)*R*l,z)
+    cv.drawCircle(px,py-R*.75,R*.75,_fl(K,.38,R*.22));cv.restore();cv.drawCircle(px,py,R*.47*E.get('pupille',1.),_pl('#0d0709'))
+    cv.save();cv.rotate(-8,px,py);cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(px-R*.60,py-R*.66,R*.44,R*.50),R*.12,R*.12),_pl('#ffffff'));cv.restore();cv.drawCircle(px+R*.42,py+R*.42,R*.13,_pl('#ffffff',.8))
+    cv.drawRect(skia.Rect.MakeXYWH(x-w,t-6,2*w,h*.36),_fl('#3a2438',.42,9))
+def contour_fin(cv,p,x,y,s,w,h,t,b,E,o):
+    """paupiere a trait plein et delie, cils effiles, pli, ombre douce, caroncule"""
+    u=skia.Path();u.moveTo(x-w-3,y+8);u.cubicTo(x-w*.86,t-4,x+w*.86,t-4,x+w+3,y+8);u.cubicTo(x+w*.80,t+11,x-w*.80,t+11,x-w-3,y+8);cv.drawPath(u,_pl(K));cv.drawPath(u,_tr(K,3.5));q=_tr(K,3.2);q.setAlphaf(.55);cv.drawPath(p,q)
+    cv.drawCircle(x-s*(w-9),y+7,5,_pl('#e79a8c'))
+    v=skia.Path();v.moveTo(x-w*.86,t+4);v.quadTo(x,t-30,x+w*.86,t+4);q=_tr(E['paup'] or '#7a3d2c',5);q.setAlphaf(.55);cv.drawPath(v,q);cv.drawPath(v,skia.Paint(AntiAlias=True,Color=_c(E['paup'] or '#7a3d2c',.22),Style=skia.Paint.kStroke_Style,StrokeWidth=22,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,8)))
+    for i in range(5 if E['cil'] else 3):                 # cils effiles, vers l'exterieur
+        a=s*(w-1-i*13);yy=y+4-(1-(abs(a)/w)**2)*h*.86;L=(30 if E['cil'] else 17)*(1-.10*i);d=skia.Path();d.moveTo(x+a-4*s,yy+3);d.quadTo(x+a+s*L*.5,yy-L*.25,x+a+s*L*.85,yy-L*.85);d.quadTo(x+a+s*L*.25,yy-L*.35,x+a-10*s,yy-3);d.close();cv.drawPath(d,_pl(K))
+def sourcil_fin(cv,x,s,by,dy,E):
+    """sourcil en poils orientes"""
+    k=np.random.default_rng(3);A=np.array([x-s*50,by+dy+4]);B=np.array([x+s*10,by-16-dy*.2]);C=np.array([x+s*66,by-dy+8])
+    for i in range(64):
+        u=k.uniform(0,1);P=(1-u)**2*A+2*u*(1-u)*B+u*u*C;T=2*(1-u)*(B-A)+2*u*(C-B);T/=np.linalg.norm(T);N_=np.array([T[1],-T[0]]);N_*=np.sign(-N_[1]) or 1;e=11*(1-u)**.35+2.5;P=P+N_*k.uniform(-e,e)*.72;L=k.uniform(15,25);D_=T*.92+N_*(.55*(1-u)-.1);Q=P+D_*L;z=_tr(E['sourc'],k.uniform(3.4,5.4));z.setAlphaf(k.uniform(.75,1));cv.drawLine(float(P[0]),float(P[1]),float(Q[0]),float(Q[1]),z)
 def oeil(cv,x,y,s,E,o):
     """s=-1 gauche ecran ; o = ouverture (0 ferme, 1 normal, 1.35 ecarquille)"""
     w=60*(1+.10*max(0,o-1));h=66*max(o,0)
@@ -20,9 +42,13 @@ def oeil(cv,x,y,s,E,o):
     cv.drawPath(p,_pl(E['blanc']));cv.save();cv.clipPath(p,True)
     cv.drawRect(skia.Rect.MakeXYWH(x-w,t-6,2*w,h*.30),_pl('#7c6f95',.30))
     r=34*E['pup'];px=x+E['rx']*30;py=y-6+E['ry']*26
-    if E['iris']:cv.drawCircle(px,py,r*1.12,_pl(K));cv.drawCircle(px,py,r*.98,_pl(E['iris']));cv.drawCircle(px,py,r*.5,_pl(K))
+    if E['fin']:iris_fin(cv,px,py,r,E,x,t,w,h)
+    elif E['iris']:cv.drawCircle(px,py,r*1.12,_pl(K));cv.drawCircle(px,py,r*.98,_pl(E['iris']));cv.drawCircle(px,py,r*.5,_pl(K))
     else:cv.drawCircle(px,py,r,_pl(K))
-    cv.drawCircle(px-r*.34,py-r*.38,r*.30,_pl('#ffffff'));cv.drawCircle(px+r*.36,py+r*.34,r*.13,_pl('#ffffff',.85));cv.restore()
+    if not E['fin']:cv.drawCircle(px-r*.34,py-r*.38,r*.30,_pl('#ffffff'))
+    if not E['fin']:cv.drawCircle(px+r*.36,py+r*.34,r*.13,_pl('#ffffff',.85))
+    cv.restore()
+    if E['fin']:contour_fin(cv,p,x,y,s,w,h,t,b,E,o);return
     u=skia.Path();u.moveTo(x-w-2,y+7);u.cubicTo(x-w*.86,t-4,x+w*.86,t-4,x+w+2,y+7);cv.drawPath(u,_tr(K,14));q=_tr(K,5);q.setAlphaf(.75);cv.drawPath(p,q)
     if o<.8:v=skia.Path();v.moveTo(x-w*.8,t-13);v.quadTo(x,t-34,x+w*.8,t-13);q=_tr(K,4);q.setAlphaf(.5);cv.drawPath(v,q)
     if E['cil']:
@@ -57,7 +83,7 @@ def bouche(cv,E,x=320,y=462):
         cv.drawOval(skia.Rect.MakeXYWH(x-w*.36,y+h*.62,w*.72,h*.7),_pl('#c8404f'));cv.restore();cv.drawPath(p,_tr(L or K,11))
     elif m=='mache':cv.drawPath(ch((x-30,y+4*math.sin(o*6.3)),(x,y+16,x+30,y-4*math.sin(o*6.3))),t);cv.drawOval(skia.Rect.MakeXYWH(x+40,y-16,34,34),_pl('#e8836b',.35))
 def dessine(**k):
-    E={**BASE,**k};sf=skia.Surface(N,N);cv=sf.getCanvas();cv.clear(skia.ColorTRANSPARENT);y=300+E['hy']*60
+    E={**BASE,**k};H_=2 if E['fin'] else 1;sf=skia.Surface(N*H_,N*H_);cv=sf.getCanvas();cv.clear(skia.ColorTRANSPARENT);cv.scale(H_,H_);y=300+E['hy']*60
     if E['joue']:
         q=skia.Paint(AntiAlias=True,Color=_c('#ff5a4a',E['joue']),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,15))
         for x in(150,490):cv.drawOval(skia.Rect.MakeXYWH(x-46,y+84,92,50),q)
@@ -65,7 +91,7 @@ def dessine(**k):
         for x,yy in((168,392),(196,404),(150,412),(214,388),(438,392),(466,404),(490,392),(420,406)):cv.drawCircle(x,yy+y-300,5.4,_pl('#b5622e',.65))
     for s,x,o,so,sa in((-1,232,E['ouv'],E['so'],E['sa']),(1,408,E['ouv'] if E['ouvd'] is None else E['ouvd'],E['so'] if E['sod'] is None else E['sod'],E['sa'] if E['sad'] is None else E['sad'])):
         oeil(cv,x,y,s,E,o);by=y-92-so*44-12*max(0,o-1);dy=sa*26   # sa>0 : colere, <0 : inquiet
-        p=skia.Path();p.moveTo(x+s*62,by-dy+8);p.quadTo(x+s*10,by-16-dy*.2,x-s*50,by+dy+4);cv.drawPath(p,_tr(E['sourc'],20 if not E['cil'] else 11))
+        p=skia.Path();p.moveTo(x+s*62,by-dy+8);p.quadTo(x+s*10,by-16-dy*.2,x-s*50,by+dy+4);sourcil_fin(cv,x,s,by,dy,E) if E['fin'] else cv.drawPath(p,_tr(E['sourc'],20 if not E['cil'] else 11))
     if E['ride']:
         for s in(-1,1):p=skia.Path();p.moveTo(320+s*96,y+110);p.quadTo(320+s*128,y+140,320+s*122,y+180);q=_tr(K,4);q.setAlphaf(E['ride']);cv.drawPath(p,q)
     bouche(cv,E,y=462+(y-300)*.6)
