@@ -40,8 +40,8 @@ def _(u,s,t):
     foule(s+2,99);z=1.5*math.sin(min(1,s/.34)*PI)*.8 if s<.34 else 0;reine((0,-2.4,z),s);MAG.eclot(MAG.cr,(0,-2.4),10.5,mix(0,12.5,ss(.20,1.,u)),110,(.9,3.4),1.1,rit=.5,av=.35,sec=lambda p:abs(p[0]-mix(0,.42,(-p[1]-2.4)/9))<.62 and p[1]<-2.6);etinc(s-.34,(0,-3.0,.4),8,30);cle_((0,-2.4,0),(-1.6,-3.2,1.8),150,'#fff');contre((0,-2.4,0),(2,3,3),250,'#3affff');cadre((mix(-.9,.45,u),mix(-6.4,-11.6,u),mix(.55,1.05,u)),(0,-2,mix(1.6,2.2,u)),mix(58,64,u),mix(-.14,.08,u),f=7,t=t,net=mix(4,8,u),tremble=.6)
 @plan_('gele2',GIV,PL+('foule','rang'))
 def _(u,s,t):
-    foule(2.9,0);x=mix(-3.4,2.6,u)
-    for i,o in enumerate(MAG.cr[:78]):R=random.Random(i);cx=-4.6+9.2*(i+.5)/78+R.uniform(-.1,.1);dv=(i*7)%3;y=(-7.42,-6.45,-7.62)[dv]+R.uniform(-.1,.1);z=R.uniform(*((.45,1.15),(1.3,2.5),(.25,.7))[dv]);k=back(min(1,max(0,(x+1.9-cx)/1.1)));o.location=(cx,y,0);o.rotation_euler=(.12*(dv!=1),R.uniform(-.28,.28),R.uniform(0,6));o.scale=(max(.001,k*z*.9),)*2+(max(.001,k*z),)
+    foule(2.9,0);x=mix(-1.9,.9,ss(0,1,u))
+    for i,o in enumerate(MAG.cr[:78]):R=random.Random(i);cx=-4.6+9.2*(i+.5)/78+R.uniform(-.1,.1);dv=(i*7)%3;y=(-7.42,-6.45,-7.62)[dv]+R.uniform(-.1,.1);z=R.uniform(*((.45,1.15),(1.3,2.5),(.25,.7))[dv]);k=back(min(1,max(0,(-3.2+8.6*u-cx)/1.1)));o.location=(cx,y,0);o.rotation_euler=(.12*(dv!=1),R.uniform(-.28,.28),R.uniform(0,6));o.scale=(max(.001,k*z*.9),)*2+(max(.001,k*z),)
     cle_((x,-7,0),(-1,-2.8,2),160,'#e8ffff');cadre((x-.5,mix(-10.6,-10.2,u),mix(.7,1.25,u)),(x+.6,-6.8,1.28),50,mix(.12,-.08,u),f=5,t=t,net=3.6,tremble=.4)
 def gros_rouages(s,v=1.,yy=3.):
     for i,(o,(x,y,z,r)) in enumerate(zip(ROUE[:36:1],[(3.2*math.cos(i*2.4+.3)*(1+.055*i),yy+(i%6)*.9-2.*(i%5==0),3.4*math.sin(i*2.4+.3)*(1+.055*i),3.2+(i*7%5)*.9) for i in range(36)])):
