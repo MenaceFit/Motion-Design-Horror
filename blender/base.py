@@ -104,7 +104,7 @@ class Bati:
         if parent:o.parent=parent
         return o
 def vide(nom,parent=None,p=(0,0,0)):o=D.objects.new(nom,None);COL.objects.link(o);o.parent=parent;o.location=p;return o
-def sculpte(pieces,voxel,lissage=5,amp=0,f=3):
+def _sculpte(pieces,voxel,lissage=5,amp=0,f=3):
     """fusionne des volumes en une matiere continue (cheveux, monstre) ; rend (V,N,F)"""
     b=Bati();m=D.materials.new('x')
     for g in pieces:b.met(g,m,v=0)
@@ -114,6 +114,15 @@ def sculpte(pieces,voxel,lissage=5,amp=0,f=3):
     if amp:V=V+N*(amp*bruit(V,f,3))[:,None];N=lisse(V,F)
     return V,N,F
 # ---------- textures ----------
+def sculpte(pieces,voxel,lissage=5,amp=0,f=3):
+    """memorise le resultat sur disque : un personnage se reconstruit en une seconde"""
+    import hashlib;h=hashlib.md5(repr((voxel,lissage,amp,f)).encode())
+    for V,_,F in pieces:h.update(np.ascontiguousarray(np.round(np.asarray(V,float),5)).tobytes());h.update(repr(len(F)).encode())
+    d=TMP+'/sculpt';os.makedirs(d,exist_ok=True);p=f'{d}/{h.hexdigest()}.npz'
+    if os.path.exists(p):z=np.load(p);return z['V'],z['N'],z['F']
+    V,N,F=_sculpte(pieces,voxel,lissage,amp,f);F_=np.array(F)
+    if F_.dtype!=object:np.savez(p+f'.{os.getpid()}.npz',V=V,N=N,F=F_);os.replace(p+f'.{os.getpid()}.npz',p)
+    return V,N,F
 def _img(nom,a,couleur=True):
     p=f'{TMP}/{nom}.png'
     if not os.path.exists(p):

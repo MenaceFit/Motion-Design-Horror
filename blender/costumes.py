@@ -7,6 +7,7 @@ def anneau(rx,ry,z,k=48,p=4.,a0=0,a1=2*PI):
 def net(sx,sy,sz,r=.13,g=0,amp=.012,plis=None,bas=0.,haut=0.):
     """volume de tissu tenu : aretes nettes, creux legers ; bas/haut : evasement"""
     V,N,F=tissu(sx,sy,sz,r,22,amp,1.6,g,plis);z=V[:,2]/sz;k=1+bas*np.clip(-z*2,0,1)**1.5+haut*np.clip(z*2,0,1)**1.5;V=V*np.c_[k,k,np.ones(len(V))];return V,lisse(V,F),F
+CHEV={}                                                                                          # couleur de cheveux par personnage (Alma jeune)
 class Heros2(Heros):
     pn='#e6a083'
     def nez(s,b,r=.092,z=.60):b.met(sph(r,18,(1.05,.95,.88)),mat(s.pn,.44,'grain',.8,.05,.05,sss=.18,spec=.42),(0,-.625,z),v=0)
@@ -85,7 +86,7 @@ class Heros2(Heros):
         b.fin(s.nom+'_cas',s.cas);s.tq_extra=[s.cas]
     # ---------- l'horlogere : chignon d'argent, lunettes rondes, gilet a chevrons, tablier de cuir
     def _horlogere(s,mains):
-        Gi=motif(chevron,'#2f5a55','#1b3a3a',e=.9,sheen=.25,b=.35);Ch=motif(rayures,'#f1e7d3','#b0604a',e=1.05,b=.3,sheen=.1);Cu=motif(cuir,'#6b3c20','#b98552',e=1.0,r=.46,b=.24,coat=.18);Pa=motif(cotele,'#5a4a3c','#2e241c',e=.9,b=.7,sheen=.3);La=mat('#d9a441',.28,'grain',2,.12,.15,met=1);Ac=mat('#aeb6ba',.28,'grain',2,.1,.1,met=1);Fi=mat('#e9d3a0',.75);Fr=mat('#d99a3a',.7);C=mat('#d4d2d6',.42,'bois',2.6,.45,.28,spec=.5,sheen=.2);N=motif(cuir,'#2c1c18','#6b4632',e=1.2,r=.38,b=.3,coat=.4);Bs=mat('#8a5a30',.42,'bois',2.2,.3,.25,coat=.35);Ro=mat('#a8392f',.35,coat=.6)
+        Gi=motif(chevron,'#2f5a55','#1b3a3a',e=.9,sheen=.25,b=.35);Ch=motif(rayures,'#f1e7d3','#b0604a',e=1.05,b=.3,sheen=.1);Cu=motif(cuir,'#6b3c20','#b98552',e=1.0,r=.46,b=.24,coat=.18);Pa=motif(cotele,'#5a4a3c','#2e241c',e=.9,b=.7,sheen=.3);La=mat('#d9a441',.28,'grain',2,.12,.15,met=1);Ac=mat('#aeb6ba',.28,'grain',2,.1,.1,met=1);Fi=mat('#e9d3a0',.75);Fr=mat('#d99a3a',.7);C=mat(CHEV.get(s.nom,'#d4d2d6'),.42,'bois',2.6,.45,.28,spec=.5,sheen=.2);N=motif(cuir,'#2c1c18','#6b4632',e=1.2,r=.38,b=.3,coat=.4);Bs=mat('#8a5a30',.42,'bois',2.2,.3,.25,coat=.35);Ro=mat('#a8392f',.35,coat=.6)
         b=Bati();b.met(net(1.96,1.06,2.06,.15,s.g,.014,[(-.6,.016,.2)]),Ch,(0,0,.98),v=0);b.met(net(2.0,1.10,1.60,.12,s.g+1,.010),Gi,(0,0,.80),v=0)
         b.met(prisme([(-.30,2.03),(0,1.18),(.30,2.03)],.06,.012),Ch,(0,-.548,0),(PI/2,0,0),v=0)
         for q in(-1,1):b.met(prisme([(q*.36,2.04),(q*.015,1.12),(q*.20,1.30),(q*.44,1.50),(q*.58,1.58),(q*.62,2.04)][::q],.07,.018),Gi,(0,-.565,0),(PI/2,0,0),v=0,c=.86);lisere(b,[(q*.60,-.610,1.60),(q*.44,-.610,1.50),(q*.20,-.610,1.30),(q*.02,-.610,1.12)],La,.017);b.met(prisme([(q*.02,2.06),(q*.34,2.10),(q*.36,1.88),(q*.16,1.74)][::q],.05,.012),Ch,(0,-.600,0),(PI/2,0,0),v=0,c=1.06)

@@ -28,7 +28,7 @@ def tricot(c1,c2,nb=22):
     """mailles en V, jointives"""
     x,y=_xy();u=x*nb;f=u%1;d=np.abs(f-.5);v=(y*nb*1.0+d*1.15)%1;h=np.sqrt(np.clip(1-((v-.5)/.52)**2,0,1))*_pas(0,.13,np.minimum(d,.5-d)+.02);q=.82+.3*_tuile(n_,130,2,25);return _m2(_col(c2),_col(c1),h*1.05)*q[...,None],h
 def cuir(c1,c2):
-    g=_tuile(n_,46,3,26);r=1-np.abs(_tuile(n_,26,3,27)-.5)*2;u=_tuile(n_,4,5,28);h=.35*g+.3*(1-r**6);return _m2(_col(c1),_col(c2),.32*_pas(.40,.90,u)+.10*g),h
+    g=_tuile(n_,46,3,26);r=1-np.abs(_tuile(n_,26,3,27)-.5)*2;u=_tuile(n_,4,5,28);h=.35*g+.3*(1-r**6);return _m2(_col(c1),_col(c2),.13*_pas(.35,.95,u)+.06*g),h
 def bois_peint(c='#4f7f8c',c2='#8fb39a',bois='#8a6a4a',us=.5):
     """deux couches de peinture qui s'ecaillent dans le sens du fil ; u : travers, v : fil"""
     n=2048;y,x=np.mgrid[0:n,0:n]/n
