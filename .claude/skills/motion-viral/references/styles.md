@@ -359,7 +359,7 @@ Référence fournie par l'utilisateur : 332 s, 576×1024, 30 i/s. Ville bâtie s
 | Colosse détaillé et rapide | visage écrit comme une fonction `surface(angle, hauteur)` ; tout ce qui s'y accroche se pose avec `pose_sur` |
 | Veines d'or | Voronoï déformé, bord mince, métal ; la même veine devient émissive au réveil (`eveil`) |
 | Œil géant | iris procédural, pupille animée, paupières en calottes à bord d'amande, cils en cônes courbes assez gros pour s'y suspendre |
-| Contrechamp depuis l'œil | caméra entre la paupière et le héros, globe masqué pour ce plan |
+| Plan final à deux échelles | caméra de profil : la paupière, la ville et le héros à gauche, les autres géants étagés à droite (le plus lointain le plus grand), yeux qui s'ouvrent l'un après l'autre. Un premier contrechamp de dos ne montrait qu'une masse sombre |
 | Forêt en cheveux | érables instanciés sur le crâne et les sourcils : l'échelle se lit sans chiffre |
 
 Pièges : débris trop près de la caméra (ils masquent le sujet) ; géant trop proche et trop grand dans le contrechamp (on ne lit plus un visage) ; émission forte d'un grand iris qui brûle toute l'image ; deux processus à deux fils ne vont pas deux fois plus vite qu'un seul : compter 8 à 9 s par image à 612×1088.

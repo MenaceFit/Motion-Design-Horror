@@ -8,7 +8,7 @@ ICI=os.path.dirname(os.path.abspath(__file__));PL=P['plans'];DEBUTS=[p['f0'] for
 def police(g,t):f=skia.Font(skia.Typeface.MakeFromFile(f'{ICI}/../studio/polices/poppins-{g}.ttf'),t);f.setEdging(skia.Font.Edging.kAntiAlias);f.setSubpixel(True);return f
 F,FG=police(600,70),police(700,250)
 BLANC=skia.ColorWHITE
-BAS=dict(chaussettes=1500,colis=1640,chut=1560,cinq=1665,regard=1500,attrape=1660,tic=1560,silence=1560,saut=420,autres=1330)      # jamais de texte sur un visage
+BAS=dict(chaussettes=1500,colis=1640,chut=1560,cinq=1665,regard=1500,attrape=1660,tic=1560,silence=1560,saut=420,autres=1600)      # jamais de texte sur un visage
 SUB=[]
 for p in PL:
     s=p['sub']

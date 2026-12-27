@@ -49,9 +49,9 @@ def monde():
     for i in range(270):a=R.uniform(0,2*PI);r=25+175*R.random()**.75;inst(R.choice(N),(r*math.cos(a),r*math.sin(a),-12+R.uniform(-2.5,2.5)),R.uniform(0,6),R.uniform(.9,2.0)*(1+r/150))
     for i in range(150):
         a=R.uniform(0,2*PI);r=R.uniform(210,900)
-        if math.sin(a)<-.80 and r<560:continue
+        if -.5<(a if a<PI else a-2*PI)<.4 and r<560:continue
         inst(R.choice(N),(r*math.cos(a),r*math.sin(a),-26+R.uniform(-6,4)),R.uniform(0,6),R.uniform(4,7)*(1+r/600))
-    for i in range(90):a=R.uniform(-2.5,-.64);r=R.uniform(230,620);inst(R.choice(N),(r*math.cos(a),r*math.sin(a),-26+R.uniform(-4,3)),R.uniform(0,6),(3.4*(1+r/500),3.4*(1+r/500),2.4))
+    for i in range(90):a=R.uniform(-2.5,.5);r=R.uniform(215,620);inst(R.choice(N),(r*math.cos(a),r*math.sin(a),-26+R.uniform(-4,3)),R.uniform(0,6),(3.4*(1+r/500),3.4*(1+r/500),2.4))
     for i in range(16):a=.35+i*.4+R.uniform(-.1,.1);r=R.uniform(430,620);k=R.uniform(6,10);inst(R.choice(N),(r*math.cos(a),r*math.sin(a),R.uniform(-10,5)),R.uniform(0,6),(k,k,k*R.uniform(1.2,2.2)))
     M=[range_(maison(g),'mai%d'%g) for g in range(10)];VIL=[];VA=[villageois(g,False) for g in range(6)];VB=[villageois(g,True) for g in range(6)]
     def hab(p,rz,k,parent=None):
@@ -125,7 +125,8 @@ def monde():
         L=[q]
         for c in o.children:L+=copie(c,q)
         return L
-    for p,rz,k in(((-62,-235,-26),PI-.30,1.12),((112,-262,-26),PI+.38,1.25),((34,-440,-52),PI+.05,2.05),((-190,-420,-30),PI-.42,1.5)):
+    for an,ra,z,k in((-3.5,265,-30,1.1),(11.5,330,-42,1.25),(-15,390,-40,1.55),(4.5,600,-18,3.7)):
+        a=math.radians(an);p=(3+ra*math.cos(a),-27+ra*math.sin(a),z);rz=PI+math.atan2(math.cos(a),-math.sin(a))+.10
         L=copie(C.r,None);r=L[0];r.location=p;r.rotation_euler=(0,0,rz);r.scale=(k,)*3;LOIN.append((r,[o for o in L if 'pa' in o.name and o.type=='EMPTY']))
         T=[i for i in D.objects if i.name.startswith('er') and i.data in ER and not i.hide_render and i.parent is None][:476]
         for o in T[::2]:q=D.objects.new('erl',o.data);COL.objects.link(q);q.parent=r;q.location=o.location;q.rotation_euler=o.rotation_euler;q.scale=o.scale*1.35
@@ -231,12 +232,12 @@ def _(u,s,t):
     FX['choc']=1;heure(7,0);C.ouvre(40);FX.update(eveil=1.2,lueur=.8,pup=.085,nu=.05);pendu(5+s*1.6,40,.07);G.cou.rotation_euler=(.02,.12*math.sin(s*2.5),.05);G.mine(ouv=1.15*cl(s,1.75),pup=.55,bouche='dents' if s<.25 or s>1.25 else 'coin',bo=.4,so=.6,sa=-.9,sueur=(s*.7)%1);h=np.array(G.root.location);eclaire(KEY,(h[0]-3,h[1]-4,h[2]+2.2),(h[0],h[1],h[2]+1.3),'#ffb27a',45,1.5);cadre((h[0]-mix(.7,.45,u),h[1]-mix(4.0,3.3,u),h[2]+1.55),(h[0]+.05,h[1],h[2]+1.42),40,.03,f=4,t=t)
 @plan_('autres',3.0,NUITR,[(.1,'Le problème…'),(1.15,'c’est qu’il n’était pas seul.')],[(.0,'nuit',1),(1.0,'eveil2',1),(1.4,'eveil2',.9),(1.75,'eveil2',.9),(2.05,'eveil2',1)])
 def _(u,s,t):
-    """contrechamp : de dos, face aux autres dormeurs"""
-    FX['choc']=1;FX.update(eveil=.7,lueur=6,pup=.13,loin=1,nu=.03,trou=1);C.ouvre(40);pendu(7+s*1.5,40,.07);h=np.array(G.root.location)
+    """de profil : l'oeil geant a gauche, le livreur au milieu, les autres dormeurs au fond"""
+    FX['choc']=1;FX.update(eveil=.7,lueur=6,pup=.13,loin=1,nu=.03,trou=0);C.ouvre(40);pendu(7+s*1.5,40,.07);h=np.array(G.root.location)
     for i,(r,L) in enumerate(LOIN):
         g=50*back(ss(0,1,(s-1.0-[0,.4,.75,1.05][i])/.35))
         for q in L:q.rotation_euler=(-math.radians(max(0,g)),0,0)
-    G.mine();eclaire(RIM,(h[0]+2.5,h[1]-2.5,h[2]+2.6),(h[0],h[1],h[2]+1),'#ffa060',130,.8);cadre((h[0]+mix(.35,.72,u),h[1]+mix(1.9,2.7,u),h[2]+mix(.75,.35,u)),(h[0]+mix(.2,.9,u),h[1]-20,h[2]+mix(1.2,2.0,u)),mix(66,70,u),.02,f=10,t=t,net=60)
+    G.mine(ouv=1.3,pup=.4,bouche='dents',bo=.3,so=.7,sa=.6,sueur=(s*.6)%1);eclaire(RIM,(h[0]-3.5,h[1]-3.5,h[2]+3.4),(h[0],h[1],h[2]+1.5),'#ffd2a0',120,1.6);c=(h[0]-mix(5.4,8.6,ss(0,1,u)),h[1]-mix(2.6,3.4,u),h[2]+mix(2.6,2.2,u));q=math.radians(mix(17,10.5,ss(0,.8,u)));cadre(c,(c[0]+30*math.cos(q),c[1]+30*math.sin(q),c[2]+mix(-.6,4.2,u)),mix(56,62,u),.03,f=10,t=t,net=mix(6,40,ss(.25,.5,u)))
 def temps():
     t=0
     for p in PLANS:p['f0']=round(t*FPS);t+=p['dur'];p['f1']=round(t*FPS)
