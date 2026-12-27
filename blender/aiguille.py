@@ -1,5 +1,5 @@
 """« Sans aiguilles ». python aiguille.py essai plan[:u,u] ... | rendu [plans]   (STUDIO_TMP, LARG, HAUT, ECH, FILS, LEVRES=levres.npy, SENS=-1 pour partir de la fin)"""
-from horloge_ville import *
+from toon import *
 from planches import VL,VH
 from aiguille_texte import *
 from chut import chemin,eclaire
@@ -26,14 +26,14 @@ FOULE_=[(0,'marche'),(1,'mange'),(3,'porte'),(5,'cause'),(6,'marche'),(7,'marche
 W0=np.array([260.,-260.,0.])                                                                      # le mur aux batons
 def monde():
     global G,J,A,T,W_,VIL,PIG,EPEE,CRO,MV,COL_,ARC,ETI,ROUE,POU,KEY,RIM,DIAL,DIAL2,ANIM,ACT,JAM
-    CHEV['J']='#7a3a1c';mm=('repos','ouvert','index','prise');G=Heros2('G','livreur','#e9b48e',vis=VL,mains=mm);J=Heros2('J','horlogere','#e2a884',vis={**VH,'sourc':'#5a2c18'},mains=mm,taille=.94);A=Heros2('A','horlogere','#d9a07c',vis={**VH,'ride':.55},mains=mm,taille=.94);T=Trotteuse()
+    mm=('repos','ouvert','index','prise');G=Heros3('G','coursier','#e8a06c',vis=VT,mains=mm);J=Heros3('J','horlogere3','#c9824f',vis=VAT,mains=mm,taille=.94);A=Heros3('A','horlogere3','#c08050',vis={**VAT,'sourc':'#d8d2e0'},mains=mm,taille=.94);T=Trotteuse()
     MV=vide('mv');b=Bati();montre_geo(b,.36,None);b.met(tube(courbe((0,.0,.52),(.25,.1,.75),(.5,.3,.7),(.8,.5,.9),n=8),.012,6),LA(),v=0);b.fin('mv_m',MV)
     CRO=vide('cro');b=Bati();b.met(croissant(.42),mat('#c9803a',.5,'grain',4,.5,.35,coat=.25),v=0);b.fin('cro_m',CRO)
     EPEE=vide('EPEE');b=Bati();aiguille_geo(b,2.35,.115);b.fin('ep_m',EPEE)
     COL_=vide('col');b=Bati();R=random.Random(3);z=0
     for i,(w,h) in enumerate(((.95,.42),(.80,.34),(.86,.46),(.60,.30),(.70,.38),(.42,.30),(.34,.26))):c=(R.uniform(-.07,.07),R.uniform(-.05,.05));a=R.uniform(-.25,.25);b.box(w,w*.8,h,mat(['#c99a62','#b8864e','#d8b27a'][i%3],.8,'enduit',1.4,.2,.12),(*c,z+h/2),(0,0,a),.015,v=.08);[b.box(q[0],q[1],q[2],mat(['#c23b30','#2f7f78','#e8d2a0'][i%3],.6),(*c,z+h/2),(0,0,a),.004) for q in((.05,w*.8+.012,h+.012),(w+.012,.05,h+.012))];z+=h
     b.fin('col_m',COL_)
-    M={(g,q):passant(g,q) for g,q in FOULE_};PI_=[range_(pigeon(g,w),'pig%d'%i) for i,(g,w) in enumerate(((0,.9),(1,-.5),(2,.3),(0,-.9),(1,.6),(2,-.1)))];W_=monde_decor()
+    M={(g,q):passant3(g,q) for g,q in sorted(set(FOULE_)|{(1,'salue'),(7,'marche'),(3,'flotte')})};PI_=[range_(pigeon(g,w),'pig%d'%i) for i,(g,w) in enumerate(((0,.9),(1,-.5),(2,.3),(0,-.9),(1,.6),(2,-.1)))];W_=monde_decor()
     # ---- foule : (corps, visage, p, rz, genre, vitesse)
     VIL=[];R=random.Random(9)
     def hab(g,pose,x,y,rz,k=.34,z=0,gr='foule'):
@@ -70,18 +70,18 @@ def monde():
     for i,(r,n) in enumerate(((.42,16),(.26,12),(.6,20),(.18,10))):b=Bati();[b.met(g,LA() if i%2==0 else mat('#6d6a72',.35,'grain',1.5,.4,.3,met=1),v=0) for g in engrenage(r,.1,n,.6,4)];gs.append(range_(b,'rou%d'%i))
     b=Bati();aiguille_geo(b,2.0,.10);gs.append(range_(b,'rou_l'));b=Bati();montre_geo(b,.24,(3,20),1.);gs.append(range_(b,'rou_m'));ROUE=[inst(gs[i%6 if i%6<4 or i<36 else i%4],(0,0,-300),0,1.) for i in range(72)];POU=[inst(N2[i%4],(0,0,-300),i,.05) for i in range(12)]
     KEY,RIM,DIAL,DIAL2=[(lambda l,o:(setattr(o,'visible_camera',False),COL.objects.link(o),o)[2])(l:=D.lights.new(n,'AREA'),D.objects.new(n,l)) for n in('KEY','RIM','DIAL','DIAL2')]
-    ACT=[*T.obj,MV,CRO,EPEE,COL_,*ARC,*ETI,*ROUE,*POU,W_['globe'],*W_['pau'],*W_['AIG'],W_['porte'],*W_['dame'],CAM,KEY,RIM,DIAL,DIAL2]
+    global MAG;MAG=Magie(W_,M);ACT=[*MAG.obj,*T.obj,MV,CRO,EPEE,COL_,*ARC,*ETI,*ROUE,*POU,W_['globe'],*W_['pau'],*W_['AIG'],W_['porte'],*W_['dame'],CAM,KEY,RIM,DIAL,DIAL2]
     # nettoie : tout objet doit appartenir a un groupe ou etre un acteur
 MAR=[np.array([-7.5+11.5*u+1.0*math.sin(i*1.9),YF-27+18.5*u,86+ (ZL-86-.8)*u]) for i,u in enumerate(np.linspace(0,1,24))]
 LOIN=(0,0,-300)
 def neutre(p):
-    for o in(MV,CRO,EPEE,COL_,*ARC,*ETI,*ROUE,*POU):o.location=LOIN;o.scale=(1,)*3
+    for o in(*MAG.obj,MV,CRO,EPEE,COL_,*ARC,*ETI,*ROUE,*POU):o.location=LOIN;o.rotation_mode='XYZ';o.rotation_euler=(0,0,0);o.scale=(1,)*3
     for o in W_['dame']:o.location=LOIN
     for h in(G,J,A):h.root.rotation_mode='XYZ';h.pose(LOIN,0,0);h.mine();[h.tenir(i,'repos') for i in(0,1)]
     G.cas.rotation_euler=(0,0,0);T.pose((0,0,-300),0,0,0,0,0,[(x,y,-303) for x,y in((-3,-1),(-3,0),(-2,2),(3,-1),(3,0),(2,2))]);[eclaire(o,(0,0,-250),(0,0,-260),'#fff',0) for o in(KEY,RIM,DIAL,DIAL2)]
     W_['globe'].rotation_euler=(0,0,0);W_['pau'][0].rotation_euler=(0,0,0);W_['pau'][1].rotation_euler=(0,0,0);aig(0);W_['porte'].rotation_euler=(0,0,0);FX.clear();FX.update(pup=.2,lueur=.8);foule(0,0)
     EPEE.rotation_mode='QUATERNION'
-def aig(k):W_['AIG'][0].rotation_euler=(0,-math.radians(.5)*(1-k),0);W_['AIG'][1].rotation_euler=(0,-math.radians(6)*(1-k),0)
+def aig(k):W_['AIG'][0].scale=W_['AIG'][1].scale=(1,)*3;W_['AIG'][0].rotation_euler=(0,-math.radians(.5)*(1-k),0);W_['AIG'][1].rotation_euler=(0,-math.radians(6)*(1-k),0)
 def foule(s,stop):
     """la foule vit jusqu'a l'instant stop, puis plus rien"""
     q=min(s,stop)-stop
@@ -117,7 +117,8 @@ def eclate(s,p,v=7.,n=72,ral=1.,k=1.):
 def pouss(s,p,k=1.):
     if s<0:return
     for i,o in enumerate(POU):a=i*2.4;r=.3+2.2*outC(s*1.4)*(.6+.4*math.sin(i*5));o.location=(p[0]+r*math.cos(a)*k,p[1]+r*math.sin(a)*.6*k,p[2]+.12+.5*s);o.rotation_euler=(a,s,a);o.scale=(k*(.025+.05*outC(s*2))*max(.01,1-s/.9),)*3
-def jour(k=1.):eclaire(DIAL,tuple(L_(0,-2.8,20)),tuple(L_(0,-16,0)),'#ffa648',2600*k,30)
+def jour(k=1.):eclaire(DIAL,tuple(L_(0,-2.8,20)),tuple(L_(0,-16,0)),JC.get(PLJ[0],'#ffb870'),1900*k,30)
+PLJ=[''];JC=dict(trotteuse='#8affb0',mange='#ff7ac0',retard='#ff8a5a',attaque='#ff6ac8',vole='#7a9aff',ouais='#8a9aff',arrache='#ffc04a',epee='#ffd27a',charge='#ff7a3a',parade='#ff5ac8',glisse='#5affa8',saut='#ffb43a',eclairs='#4aa0ff',coup='#ff5a3a',pause='#6ab0ff',explose='#ff7ad0')
 def cle_(p,d=(-2.2,-3.2,1.6),e=70,c='#ffd9a8',t=1.6):eclaire(KEY,tuple(np.array(p)+d),tuple(np.array(p)+[0,0,1.2]),c,e,t)
 def contre(p,d=(2.4,2.6,2.6),e=130,c='#7fd8e8',t=1.2):eclaire(RIM,tuple(np.array(p)+d),tuple(np.array(p)+[0,0,1.3]),c,e,t)
 def bon(x=0,y=0,z=0):G.cas.rotation_euler=(x,y,z)
@@ -125,63 +126,18 @@ def cam(H,d,c=(0,0,1.45),fov=38,roll=0,f=4,t=0,net=None,tr=.15):cadre(tuple(np.a
 PT=lambda x,y,z,s,am=.18,sp=7.:[(x+w*(2.6+.5*(k==1)),y+(-1.7,.1,2.0)[k]+am*math.sin(s*sp+k*2.1+w),z+max(0,am*math.sin(s*sp+k*2.1+w+1.2))) for w in(-1,1) for k in range(3)]
 # ---------- LES PLANS
 FO=PL+('foule',)
-@plan_('vie',VIE,FO,plus=('foule',))
-def _(u,s,t):
-    foule(s,.72);x=mix(1.2,-1.4,u);G.pose((x,-7.4,0),-PI/2+.15,t,tete=(.05,.1+1.5*ss(.80,.98,s),0));G.marche(s*9.5,.62,.4);[G.main(i,(w*.85,-1.35,.55)) or G.tenir(i,'ouvert') for i,w in enumerate((-1,1))];COL_.location=tuple(np.array(G.root.location)+[-.62,-.02,.80]);COL_.scale=(.62,)*3;COL_.rotation_euler=(0,.06*math.sin(s*9),0);G.mine(bouche='sourire' if s<.78 else 'plat',ouv=1.25 if s>.78 else .95,rx=.6*(s>.8));bon(.15*math.sin(s*9),.3,0);cle_((x,-7.4,0),(-.9,-3.4,1.9),95,t=2.2);eclaire(RIM,(0,-15,2.5),(0,-3,6.5),'#ffe6c4',1500,7);cadre((mix(1.0,.4,u),mix(-13.4,-12.4,u),1.05),(mix(.2,-.2,u),4,mix(8.6,8.2,u)),66,.03,f=11,t=t,net=6)
-@plan_('fige',FIG,FO+('salueur',))
-def _(u,s,t):
-    p=(-.15,-5.75,0);G.pose(p,.62,t,pen=.12,tete=(.05,.0,.12*math.sin(s*2)));a=math.sin(s*15);G.main(1,(1.2+.3*a,-1.35,2.35),(1,.3,-.6),(-2.6,0,.35*a));G.tenir(1,'ouvert');G.main(0,(-1.25,-.2,.35),(-1,.8,0));G.mine(ouv=.75*cl(s),bouche='coin',rx=.3,so=.2,sod=.7);bon(.1,.1*a,0);cle_((.3,-5.6,0),(.6,-3.4,2.0),190,t=2.2);contre((.6,-5.4,0),(2.6,2.8,3));k=ss(0,1,u);cadre((mix(1.7,1.05,k),mix(-10.2,-9.6,k),mix(1.25,1.5,k)),(.33,-5.5,1.50),mix(42,38,k),.02,f=4,t=t)
 @plan_('croissant',FIG,FO+('gourmand',))
 def _(u,s,t):
     h=np.array([.62,-5.0,0])+rot(0,0,-.22)@np.array([.05,-1.55,4.30])*.34;p=(-.42,-5.75,0);a=ss(.15,.50,s);b=ss(.75,1.10,s);w_=ss(1.28,1.55,s);G.pose(p,.55*(1-b)+.12*b,t,tete=(0,.45*(1-a)-.05*b,.10*b),pen=.05);pr=mix(1,0,b)
     q=np.array([mix(mix(.95,.40,b),.70,w_),mix(mix(-1.55,-1.16,b),-1.35,w_),mix(mix(mix(.6,1.75,a),1.98,b),1.15,w_)]);G.main(1,tuple(q),(1,.3,-.5));G.tenir(1,'prise' if a>.9 else 'ouvert');CRO.location=tuple(h) if a<.95 else tuple(mainm(G,1));CRO.rotation_euler=(.2,.4*b,.3);m=s>1.12;CRO.scale=(1,)*3
     G.main(0,(-1.15,-.55,.35),(-1,.8,0));G.mine(ouv=mix(1,.62,b)*cl(s,1.9),bouche='mache' if m else 'coin',bo=(s*2.6)%1,rx=.7*(1-b),sod=.55*b,so=.1,sa=.1);bon(.05,.12*math.sin(s*3),0);cle_(p,(-1.2,-3.2,1.9),165);contre(p,(2.0,2.8,2.4));k=ss(0,1,u);cadre((mix(-.7,-.25,k),mix(-9.4,-8.4,k),1.55),(mix(.18,-.10,k),-5.5,mix(1.42,1.50,k)),34,-.02,f=3.4,t=t)
-@plan_('montres',VIE,PL+('rang','foule'))
-def _(u,s,t):k=min(3,int(s/.5875));x=-1.98+1.42*(k+ss(.60,1.,s/.5875-k)*(k<3))+.05*s;G.pose((3.55,-7.6,0),-.45,t,pen=.25,tete=(-.1,.2,.1));G.main(0,(-.9,-1.3,1.2));G.mine(ouv=1.2,bouche='o',bo=.2,so=.5,rx=-.7);cle_((x,-7,0),(-.8,-2.8,1.8),120,'#ffe0a8');cadre((x-.12,-9.55,1.22),(x+.06,-6.9,1.22),42,mix(.05,-.03,u),f=2.6,t=t)
-@plan_('magie',VIE,PL+('mages',),plus=('foule',))
-def _(u,s,t):
-    monte(s,0);p=(0,-6.2,0);braises(s-.9,t);j=max(0,math.sin((s-1.75)*PI/.42))*.34 if 1.75<s<2.17 else 0;ef=ss(.5,1.6,s);G.pose((p[0],p[1],j),.05,t,tete=(.30*ef*(s<2.3),0,.02));[G.main(i,(w*(1.35+.03*math.sin(s*60)),-.45,mix(.2,2.7,ef) if s<2.35 else mix(2.7,-.1,ss(2.35,2.6,s))),(w,.4,-.4)) or G.tenir(i,'prise' if s<2.35 else 'ouvert') for i,w in enumerate((-1,1))]
-    if s<1.0:G.mine(ouv=1.2,bouche='sourire',ry=-.8,so=.6)
-    elif s<2.3:G.mine(ouv=0,bouche='dents',bo=.4,so=-.1,sa=.5,sueur=(s*.9)%1)
-    else:G.mine(ouv=.1,ouvd=1.05,bouche='vague',so=.2,sod=.7)
-    bon(-.1,.1*math.sin(s*20)*(s<2.3),0);cle_(p,(-1.6,-3,2),130);contre(p,(2,3,3),160,'#ffcf7a');k=ss(0,1,u);cadre((mix(1.2,.5,k),-10.9,mix(.65,.55,k)),(mix(.2,.0,k),-1.5,mix(3.0,4.1,k)),66,.02,f=8,t=t,net=4.8)
-@plan_('vide',VIE,PL+('mages',))
-def _(u,s,t):
-    monte(3+s,0);p=(0,-6.2,0);a=ss(.15,.65,s);b=ss(1.0,1.35,s);G.pose(p,0,t,pen=.05,tete=(-.22*(1-b)*a,.0,.12*b));G.main(1,(mix(1.45,mix(.62,.42,b),a),mix(-.2,-1.45,a),mix(-.2,mix(.55,1.60,b),a)),(1.,.2,-.9));G.tenir(1,'prise');h=mainm(G,1);MV.location=(h[0]-.05,h[1]-.20,h[2]+.17);MV.rotation_euler=(-.12+.02*math.sin(s*4),0,mix(-.6,0,b)+.10*math.sin(s*3));MV.scale=(.80,)*3;G.main(0,(-1.3,-.2,.1));G.mine(ouv=(.85 if s>1.1 else 1.0)*cl(s,1.8),bouche='vague' if s<1.1 else 'plat',ry=.8*(s<1.1),so=.2,sod=.75 if s>1.1 else .2,sa=-.3);cle_(p,e=140);k=ss(.75,1.5,s);m=np.array(MV.location);cadre((mix(-.35,m[0]-.10,k),mix(-9.0,m[1]-1.25,k),mix(1.65,m[2]+.10,k)),(mix(.05,m[0]+.03,k),-6.4,mix(1.38,m[2],k)),38,mix(-.03,.02,k),net=mix(2.6,1.25,k),f=mix(4,3.2,k),t=t)
-@plan_('colis',VIE,FO,plus=('foule',))
-def _(u,s,t):
-    foule(s+2,99);x=mix(-3.2,2.6,u);p=(x,-8.2,0);G.pose(p,PI/2-.25,t);G.marche(s*9.2,.60,.36,bras=False);G.corps.rotation_euler[0]=-.10;[G.main(i,(w*.62,-1.45,.35)) or G.tenir(i,'ouvert') for i,w in enumerate((-1,1))];w_=.10*math.sin(s*7);COL_.location=(x+.72,-8.38,.76+.03*abs(math.sin(s*9.2)));COL_.rotation_euler=(.03*math.sin(s*5),w_,0);COL_.scale=(.80,)*3;G.cou.rotation_euler=(0,.18*math.sin(s*4.6),-.75);G.mine(ouv=.62*cl(s,1.2),bouche='coin',rx=-.4,sod=.5,so=-.05,sueur=(s*.6)%1);bon(.1,-.3+.2*math.sin(s*9),0);cle_(p,(-1.0,-3,2.2),130);cadre((x+mix(1.2,.5,u),-13.3,1.05),(x+.42,-8.2,1.42),44,.03*math.sin(s*2.4),f=4,t=t,tremble=.4)
-@plan_('oublie',FIG,FO)
-def _(u,s,t):
-    p=(0,-4.6,0);G.pose(p,.1,t,tete=(.35*ss(.9,1.6,s),0,.08));a=ss(.1,.45,s)*(1-ss(1.0,1.3,s));[G.main(i,(w*mix(1.42,1.62,a),mix(-.2,-.9,a),mix(-.2,.95,a)),(w*.4,.9,-.3),(-.9*a,0,w*.5*a)) or G.tenir(i,'ouvert' if a>.1 else 'repos') for i,w in enumerate((-1,1))];G.mine(ouv=.8*cl(s,.4),bouche='plat' if s<1.2 else 'triste',so=.35,sa=-.5,ry=-.5*ss(.9,1.6,s));[setattr(o,'location',LOIN) for o,p_,_ in PIG if math.hypot(p_[0]+.3,p_[1]+5.4)<3.4 and p_[2]>1.9];q=ss(.18,1.0,u)**1.4;cle_(p,(mix(-2.2,-1.5,q),mix(-3.2,-2.4,q),mix(1.6,6.5,q)),mix(110,900,q),t=2.2);contre(p,e=130*(1-ss(.1,.4,q)));cadre(tuple(chemin([0,.5,1],[(.2,-8.2,1.7),(-.3,-10.0,8),(-1.0,-8.2,19)],q)),tuple(chemin([0,.5,1],[(0,-4.6,1.35),(0,-4.4,.9),(0,-4.2,.4)],q)),mix(40,58,q),mix(0,.22,q),f=8,t=t)
-@plan_('tour',HAU,FO+('ville','corniche','garde','nues'))
+@plan_('tour',HAU,FO+('ville','corniche','garde'))
 def _(u,s,t):
     p=(0,-9,0);G.pose(p,PI-.1,t,tete=(.55,0,0));q=ss(.02,.98,u);epee_cadran(PI-.25);cadre(tuple(chemin([0,.18,.45,.75,1],[(.8,-13.2,1.0),(1.0,-13,4),(8,34,46),(10,YF-52,104),(3,YF-31,ZL+9)],q)),tuple(chemin([0,.18,.45,.75,1],[(0,60,62),(0,90,84),(0,YF,116),(0,YF,ZC),(0,YF,ZC-10)],q)),mix(66,60,q),float(np.interp(q,[0,.35,.7,1],[0,-.22,.14,0])),f=16,t=t,net=30)
-@plan_('alma',VIE,FO,hs='J',plus=('foule',))
-def _(u,s,t):
-    foule(s+5,99);y=mix(-6.6,-4.2,ss(1.15,2.0,s));p=(.05,y,0);d=ss(1.9,2.15,s);sa=math.sin(s*13);J.pose(p,.06+.12*math.sin(s*2.2)*(1-d),t,haut=0,tete=(.06*math.sin(s*3),.0,.10*math.sin(s*3.4)),pen=.10*d)
-    if 1.15<s<2.0:J.marche(-s*9,.4,.25,bras=False)
-    r=ss(1.2,1.4,s)*(1-ss(1.7,1.9,s));J.main(1,(mix(1.75+.28*sa,.55,d),mix(-.35,-1.62,d),mix(2.75,1.55,d)),(1,.4,-.3),(mix(-2.8,-1.35,d),0,.3*sa*(1-d)));J.tenir(1,'ouvert' if d<.5 else 'index');J.main(0,(-1.5,-.3,-.1) if d<.5 else (-1.55,.2,.25),(-1,.8,0));bouche=dict(bouche='sourire') if bo(t)<.1 and r<.3 else dict(bouche='ouvert' if r<.3 else 'large',bo=max(.35*r,min(1,.15+bo(t)*.85)));J.mine(ouv=mix(1.05,.12,r)*cl(s,1.4),ouvd=(.08 if d>.6 and s>2.9 else None),so=.35,sod=.5,**bouche);J.cou.rotation_euler[0]-=.28*r;cle_(p,(-1.4,-3.2,1.8),80,'#ffe0b0');contre(p,(2.2,2.6,2.6),200,'#ffb35a');k=ss(0,1,u);cadre((mix(.55,.15,k),mix(-10.6,-8.6,k),1.50),(mix(.12,.0,k),mix(-6,-4,k),mix(1.62,1.60,k)),mix(38,34,k),mix(.03,-.02,k),f=3.2,t=t,net=y*-1-8.6+8.6-(-y)+ (y-mix(-10.6,-8.6,k)))
 @plan_('attend',FIG,('mur',))
 def _(u,s,t):
     p=tuple(W0+[0,-.42,-.0]);c=s<2.0;G.pose((p[0],p[1]-.12,.02),0,t,pen=.42 if c else .30,haut=-.72,tete=(.10+.05*math.sin(s*1.4),.04,.22),resp=2);[G.pied(i,(w*.62,-1.15+(.12*abs(math.sin(s*7)) if i else 0)*0,.0),tilt=(-.35*max(0,math.sin(s*9)) if i else 0)) for i,w in enumerate((-1,1))];G.main(1,(.62,-.92,2.02),(1.2,-.3,-1.6));G.tenir(1,'prise');G.main(0,(-1.0,-1.35,.05),(-1,.4,-.6));G.mine(ouv=.42 if c else (.45 if s<3.1 else .95)*cl(s,.6),bouche='plat' if c else 'triste' if s<2.9 else 'coin',sa=-.1,so=-.2,sod=.1 if c else .3,ry=.0,rx=0 if s<3.1 else 0,poch=.5);bon(.2,.25,0);cle_(p,(-1.8,-3.0,1.9),55);k=ss(0,1,s/2.0) if c else 0;q=outC((s-2.12)/1.3);cadre(tuple(W0+[mix(.25,.1,k),mix(-3.9,-3.6,k),1.42]) if c else tuple(W0+[mix(.1,.5,q),mix(-4.0,-11.6,q),mix(1.5,3.1,q)]),tuple(W0+[.02,-.5,1.18]) if c else tuple(W0+[0,0,mix(1.2,3.1,q)]),34 if c else mix(34,46,q),0 if c else mix(0,.05,q),f=4 if c else 9,t=t)
-@plan_('monte',FIG,FO)
-def _(u,s,t):
-    v=max(0,s-.95);y=-6.6+5.2*v*min(1,v*2);p=(0,y,0);r=ss(.35,.62,s)*(1-ss(.85,1.02,s));G.pose(p,PI+.10*(1-min(1,v*3)),t,tete=(.35*(1-r),-1.25*r,0))
-    if v>0:G.marche(v*15,.7,.4,course=.9);G.corps.rotation_euler[0]=.35
-    else:G.main(1,(.75,-1.15,mix(.6,1.7,ss(0,.3,s))),(1,.4,-.5));G.tenir(1,'poing' if 0 else 'prise');G.main(0,(-1.5,.1,.35),(-1,.8,0))
-    G.mine(ouv=.7,bouche='coin',sod=.6,rx=-.5);bon(-.4*min(1,v*3),.1,0);contre(p,(-2.4,-1.8,2.2),110,'#ffd9a8');cadre((mix(.95,.6,u),mix(-9.8,-8.6,u),mix(.55,.45,u)),(0,mix(-3,6,ss(.4,1,u)),mix(2.4,4.6,ss(.3,1,u))),mix(56,70,ss(.4,1,u)),.03,f=9,t=t,net=4,tremble=.4)
-def bond(s,i0,dt=.42,rz=2.3,haut=1.):
-    """de pigeon en pigeon"""
-    q=max(0,s)/dt;i=min(len(MAR)-2,i0+int(q));u=q-int(q);a,b=MAR[i]+[0,0,.22],MAR[i+1]+[0,0,.22];p=a+(b-a)*ss(.10,.95,u)+[0,0,.95*haut*4*u*(1-u)];d=b-a;r=math.atan2(d[0],-d[1]);G.pose(tuple(p),r+.35*math.sin(q*PI),s,pen=.18+.2*u,tete=(.12,0,.05*math.sin(q*5)));z=4*u*(1-u)
-    for k,w in enumerate((-1,1)):g=(int(q)+k)%2;G.pied(k,(w*.45,-.75*z if g else .85*z,.35*z+(.6*z if g else .2*z)));G.main(k,(w*(1.6+.3*z),-.5*z if g else .6*z,1.0+1.2*z),(w*.4,.9,-.3));G.tenir(k,'ouvert')
-    bon(-.35*z+.15,.2*math.sin(q*3),0);return p,u,int(q)
-CL=('tour','corniche','garde','cadran','verre','nues','ville','marches')
-@plan_('pigeon1',HAU,CL)
-def _(u,s,t):p,q,i=bond(s+.1,3);G.mine(ouv=1.1,**dit(t,'dents'),so=.4,sa=-.4);cle_(p,(-2.6,2.4,1.8),110);cadre((p[0]-mix(3.2,3.7,u),p[1]+mix(1.6,2.2,u),p[2]+mix(.5,.9,u)),(p[0]+.1,p[1]-.1,p[2]+.70),50,.05,f=5,t=t,tremble=.5)
-@plan_('pigeon2',HAU,CL)
-def _(u,s,t):p,q,i=bond(s+.1,9);G.mine(ouv=1.15,**dit(t,'sourire'),so=.4,ry=-.5);cle_(p,(-2,-2.4,3),60);cadre((p[0]+mix(1.0,.4,u),p[1]-mix(2.1,1.7,u),p[2]+mix(6.2,5.4,u)),(p[0]-.35,p[1]-.1,p[2]+.4),62,mix(-.35,.10,u),f=8,t=t,tremble=.5)
-@plan_('pigeon3',HAU,CL+('dame',))
+@plan_('dame',HAU,('tour','corniche','garde','cadran','verre','nues','ville','dame'))
 def _(u,s,t):
     D0=np.array([1.2,YF-15.5,ZL-5.4]);dw=-.22*math.exp(-max(0,s-.38)*4)*math.sin(max(0,s-.38)*16)*(s>.38)
     for o in W_['dame']:o.location=tuple(D0+[0,0,dw-.18*(s>.38)]);o.rotation_euler=(-.15,.5*dw,-.25)
@@ -250,7 +206,7 @@ def _(u,s,t):
 @plan_('saut',COMB,HT)
 def _(u,s,t):
     """vrille au-dessus d'elle, camera qui plonge"""
-    q=ss(0,.95,u);p=L_(mix(-3.6,1.6,q),mix(-6.8,-4.6,q),mix(2.0,6.2,1-(2*q-.9)**2 if q<.9 else .36));an=mix(0,2*PI,ss(.05,.85,u));G.pose(tuple(p),PI/2,t,pen=.35,tete=(-.2,0,0));G.root.rotation_euler=(an,0,PI/2);z0=np.array([0,0,.9]);G.root.location=tuple(p+z0-rot(*G.root.rotation_euler)@z0);[G.pied(k,(w*.5,-.9,.8)) for k,w in enumerate((-1,1))];G.main(1,(1.2,-1.1,2.2),(1,.4,-.4));G.main(0,(-.6,-1.2,1.6),(-1,.4,-.4));G.tenir(1,'prise');d=rot(*G.root.rotation_euler)@np.array([.15,-.9,.45]);tip=epee(G,1,d);G.mine(ouv=.9,bouche='cri',bo=.6,sa=.8);bon(-.4,0,0);face_T(s,t,1.2,-4.2,2.9,.7,-.15,-.3,(-.3,-.5));arc(0,p+[0,0,.9],(0,an*1.0+1.0,.0),1.0,(u-.12)/.75);jour();cle_(p,(-1,-3,2.6),110);eclaire(RIM,tuple(L_(-3,-9,6)),tuple(L_(1,-4,3)),'#ffcf9a',420,2);cadre(tuple(L_(mix(-5.2,-3.6,u),mix(-10.6,-11.4,u),mix(6.4,4.8,u))),tuple(L_(mix(-1.8,.8,u),-4.6,mix(4.8,3.9,u))),56,mix(.22,-.10,u),f=8,t=t,tremble=.7)
+    q=ss(0,.95,u);p=L_(mix(-3.6,1.6,q),mix(-6.8,-4.6,q),mix(2.0,6.2,1-(2*q-.9)**2 if q<.9 else .36));an=mix(0,2*PI,ss(.05,.85,u));G.pose(tuple(p),PI/2,t,pen=.35,tete=(-.2,0,0));G.root.rotation_euler=(an,0,PI/2);z0=np.array([0,0,.9]);G.root.location=tuple(p+z0-rot(*G.root.rotation_euler)@z0);[G.pied(k,(w*.5,-.9,.8)) for k,w in enumerate((-1,1))];G.main(1,(1.2,-1.1,2.2),(1,.4,-.4));G.main(0,(-.6,-1.2,1.6),(-1,.4,-.4));G.tenir(1,'prise');d=rot(*G.root.rotation_euler)@np.array([.15,-.9,.45]);tip=epee(G,1,d);G.mine(ouv=.9,bouche='cri',bo=.6,sa=.8);bon(-.4,0,0);face_T(s,t,1.2,-4.2,2.9,.7,-.15,-.3,(-.3,-.5));arc(0,p+[0,0,.9],(0,an*1.0+1.0,.0),1.0,(u-.12)/.75);jour();cle_(p,(-1,-3,2.6),110);eclaire(RIM,tuple(L_(-3,-9,6)),tuple(L_(1,-4,3)),'#ffcf9a',420,2);cadre(tuple(L_(mix(-5.2,-3.6,u),mix(-10.6,-11.4,u),mix(6.4,4.8,u))),tuple(L_(mix(-1.8,.8,u),-4.6,mix(5.6,4.3,u))),60,mix(.22,-.10,u),f=8,t=t,tremble=.7)
 @plan_('eclairs',COMB,HT)
 def _(u,s,t):
     """trois coups en une seconde"""
@@ -280,7 +236,7 @@ def _(u,s,t):
 @plan_('combien',FINA,HT)
 def _(u,s,t):p=L_(11.2,-5.6,0);G.pose(tuple(p),.55,t,tete=(.0,.10,-.05),pen=-.03);G.main(1,(1.5,.0,-.15));G.main(0,(-1.45,-.1,-.15));epee(G,1,(.35,-.45,-.80)) if 0 else None;G.tenir(1,'prise');epee(G,1,(.45,.30,-.42));G.mine(ouv=1.28,pup=.62,so=.55,sa=-.75,rx=.25,**dit(t,'vague'));bon(.05,.05,0);jour(.6);cle_(p,(-1.2,-3.0,1.6),80);k=ss(0,1,u);cadre(tuple(p+[mix(.8,.6,k),mix(-3.2,-2.5,k),1.45]),tuple(p+[.0,0,1.45]),36,-.02,f=3,t=t)
 @plan_('soixante',FINA,HT,hs='A')
-def _(u,s,t):p=L_(13.3,-2.6,0);alma(p,-.12,s,t,pen=.10,tete=(.02-.10*ss(.9,1.3,s),0,.09));W_['porte'].rotation_euler=(0,0,-1.75);A.mine(ouv=(.70 if s<1.0 else .45)*cl(s,1.9),so=.05,sa=-.55,larme=.6,**dit(t,'triste'));jour(.5);cle_(p,(-1.8,-2.8,1.7),80);contre(p,(1.0,2.0,2.4),150,'#ffc26a');cadre(tuple(p+[-.12,mix(-2.5,-2.1,u),1.50]),tuple(p+[.0,0,1.47]),34,.0,f=2.6,t=t,tremble=.08)
+def _(u,s,t):p=L_(13.3,-2.6,0);alma(p,-.12,s,t,pen=.10,tete=(.02-.10*ss(.9,1.3,s),0,.09));W_['porte'].rotation_euler=(0,0,-1.75);A.mine(ouv=(.70 if s<1.0 else .45)*cl(s,1.9),so=.05,sa=-.55,larme=.6,**dit(t,'triste','o'));jour(.5);cle_(p,(-1.8,-2.8,1.7),80);contre(p,(1.0,2.0,2.4),150,'#ffc26a');cadre(tuple(p+[-.12,mix(-2.5,-2.1,u),1.50]),tuple(p+[.0,0,1.47]),34,.0,f=2.6,t=t,tremble=.08)
 @plan_('endormi',FINA,HT,hs='GA')
 def _(u,s,t):
     q=L_(5.4,-6.2,0);p=L_(3.5,-6.0,0);a=ss(1.15,1.6,s);A.pose(tuple(q),PI-1.10*(1-a)+.35*a-.0,t,pen=.10,tete=(mix(.0,.35,a),0,.0));A.main(0,(-1.0,-.9,.5),(-1,.4,-.5));A.main(1,(mix(.5,.85,a),mix(-1.1,-1.45,a),mix(.4,2.15,a)),(1,.4,-.6));A.tenir(1,'index' if a>.3 else 'repos');A.mine(**dit(t,'plat'),ouv=.8);G.pose(tuple(p),PI+1.0*(1-a)-.2*a,t,tete=(.42*a,0,0));G.main(0,(-1.5,.0,-.1));G.tenir(0,'prise');epee(G,0,(-.25,-.35,.85),.2);G.mine();jour(1.);contre((q+p)/2,(-1,-3.4,2.8),150,'#ffd9a8',2);k=ss(0,1,u);cadre(tuple(L_(mix(4.45,4.3,k),mix(-13.4,-15.6,k),mix(1.5,1.2,k))),tuple(L_(mix(4.45,3.6,k),-3,mix(1.9,5.6,ss(.3,1,u)))),mix(44,58,k),mix(0,.04,k),f=7,t=t,net=mix(5,9,k))
@@ -303,13 +259,14 @@ def _(u,s,t):
 @plan_('oups',ROU,HE,hs='GA')
 def _(u,s,t):
     aig(1);p,q=L_(.35,-9.6,0),L_(1.75,-9.4,0);a=ss(.0,.22,s);G.pose(tuple(p),mix(1.2,.12,a),t,tete=(.05,.05,.08));A.pose(tuple(q),-.45,t,tete=(.0,-.35,.0),pen=.08);G.main(1,(1.35,-.4,.9),(1,.5,-.2));G.tenir(1,'prise');epee(G,1,(-.30,.40,.85));G.main(0,(-.35,-1.02,2.25),(-1,.1,-.6),(-.8,0,0));G.tenir(0,'prise' if s<9 else 'ouvert');G.main(0,(-1.5,.1,-.1));G.mine(ouv=1.2*cl(s,2.2),pup=.6,so=.5,sa=-.7,rx=.0,sueur=(s*.8)%1,**dit(t,'dents'));A.mine(ouv=.62,rx=-.8,bouche='plat',sa=.8,so=-.1);bon(0,.1,0);W_['pau'][0].rotation_euler=(-.80,0,0);W_['pau'][1].rotation_euler=(.60,0,0);W_['globe'].rotation_euler=(.40,0,0);FX.update(pup=.085,lueur=.7);eclaire(DIAL,tuple(L_(0,-3,22)),tuple(L_(1.5,-9,0)),'#ff9258',3600,26);cle_(p,(-1.2,-2.8,1.2),75,'#ffc090');k=ss(0,1,u);cadre(tuple(L_(mix(1.1,1.05,k),mix(-14.0,-13.7,k),mix(.45,.40,k))),tuple(L_(mix(1.0,1.0,k),-9.4,mix(3.1,2.95,k))),mix(76,74,k),.02,f=9,t=t,net=3.6,tremble=.5)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'aiguille_plans2.py')).read(),'aiguille_plans2.py','exec'))
 PLANS_['noir']=None
 # ---------- moteur
 CH=lambda hs:[dict(G=G,J=J,A=A)[c] for c in hs]
 def prepare(p):
     [setattr(o,'hide_render',True) for g in GR.values() for o in g];[setattr(o,'hide_render',False) for g in p['gr'] for o in GR[g]];neutre(p);lumiere(p['L'])
 def pose_(p,f):
-    n=max(1,p['f1']-p['f0']-1);s=(f-p['f0'])/FPS;p['f'](min(1.03,max(-.03,(f-p['f0'])/n)),s,f/FPS);return dict(FX),[dict(h.vis) for h in(G,J,A)],[(o.data.energy,tuple(o.data.color),o.data.size,o.hide_render) for o in(KEY,RIM,DIAL,DIAL2)],[getattr(h,'tenue',[None,None])[:] for h in(G,J,A)]
+    n=max(1,p['f1']-p['f0']-1);s=(f-p['f0'])/FPS;kr,dr=RAL.get(p['nom'],(1,0));s=s*kr+dr;PLJ[0]=p['nom'];p['f'](min(1.03,max(-.03,(f-p['f0'])/n)),s,f/FPS);return dict(FX),[dict(h.vis) for h in(G,J,A)],[(o.data.energy,tuple(o.data.color),o.data.size,o.hide_render) for o in(KEY,RIM,DIAL,DIAL2)],[getattr(h,'tenue',[None,None])[:] for h in(G,J,A)]
 def applique(e):
     fx,vis,li,te=e;W_['pup'].default_value=fx['pup'];W_['lueur'].default_value=fx['lueur']
     for h,v,q in zip((G,J,A),vis,te):h.vis=v;h.peint();[h.tenir(i,x) for i,x in enumerate(q) if x]

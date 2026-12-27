@@ -5,7 +5,7 @@ def _c(h,a=1.):h=h.lstrip('#');return skia.Color(int(h[:2],16),int(h[2:4],16),in
 def _tr(c,w):return skia.Paint(AntiAlias=True,Color=_c(c),Style=skia.Paint.kStroke_Style,StrokeWidth=w,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join)
 def _pl(c,a=1.):return skia.Paint(AntiAlias=True,Color=_c(c,a))
 def _ch(d):return skia.Path() if not d else skia.ParsePath.FromSVGString(d) if hasattr(skia.ParsePath,'FromSVGString') else None
-BASE=dict(ouv=1.,ouvd=None,rx=0.,ry=0.,pup=1.,so=0.,sa=0.,sod=None,sad=None,bouche='plat',bo=.5,joue=.35,sueur=0.,cil=0,iris=None,levre=None,poch=0.,taches=0,sourc='#8a5a22',es=.055,hy=.0,larme=0.,ride=0.,blanc='#ffffff',fard=None,moust=None,fin=0,paup=None)
+BASE=dict(ouv=1.,ouvd=None,rx=0.,ry=0.,pup=1.,so=0.,sa=0.,sod=None,sad=None,bouche='plat',bo=.5,joue=.35,sueur=0.,cil=0,iris=None,levre=None,poch=0.,taches=0,sourc='#8a5a22',es=.055,hy=.0,larme=0.,ride=0.,blanc='#ffffff',fard=None,moust=None,fin=0,paup=None,toon=0)
 def _fl(c,a,s):return skia.Paint(AntiAlias=True,Color=_c(c,a),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,s))
 def iris_fin(cv,px,py,r,E,x,t,w,h):
     """iris rayonnant : anneau sombre, fibres, couronne claire, pupille, reflet de fenetre"""
@@ -28,6 +28,9 @@ def sourcil_fin(cv,x,s,by,dy,E):
     k=np.random.default_rng(3);A=np.array([x-s*50,by+dy+4]);B=np.array([x+s*10,by-16-dy*.2]);C=np.array([x+s*66,by-dy+8])
     for i in range(64):
         u=k.uniform(0,1);P=(1-u)**2*A+2*u*(1-u)*B+u*u*C;T=2*(1-u)*(B-A)+2*u*(C-B);T/=np.linalg.norm(T);N_=np.array([T[1],-T[0]]);N_*=np.sign(-N_[1]) or 1;e=11*(1-u)**.35+2.5;P=P+N_*k.uniform(-e,e)*.72;L=k.uniform(15,25);D_=T*.92+N_*(.55*(1-u)-.1);Q=P+D_*L;z=_tr(E['sourc'],k.uniform(3.4,5.4));z.setAlphaf(k.uniform(.75,1));cv.drawLine(float(P[0]),float(P[1]),float(Q[0]),float(Q[1]),z)
+def sourcil_toon(cv,x,s,by,dy,E):
+    """sourcil d'encre : epais au nez, effile vers la tempe"""
+    by-=16;a=(x-s*74,by+dy*1.25);b=(x+s*8,by-22-dy*.1);c=(x+s*96,by-dy*.7+12);e=17;p=skia.Path();p.moveTo(a[0],a[1]-e);p.quadTo(b[0],b[1]-e,c[0],c[1]-2);p.lineTo(c[0]+s*2,c[1]+3);p.quadTo(b[0],b[1]+e*.9,a[0]-s*2,a[1]+e);p.close();cv.drawPath(p,_pl(E['sourc']));cv.drawPath(p,_tr(E['sourc'],5))
 def oeil(cv,x,y,s,E,o):
     """s=-1 gauche ecran ; o = ouverture (0 ferme, 1 normal, 1.35 ecarquille)"""
     w=60*(1+.10*max(0,o-1));h=66*max(o,0)
@@ -55,6 +58,25 @@ def oeil(cv,x,y,s,E,o):
         for i in range(3):cv.drawLine(x+s*(w-2-i*15),y+2-i*h*.22,x+s*(w+24-i*12),y-16-i*h*.32,_tr(K,9-i))
     if E['poch']:
         for k in(0,1):v=skia.Path();v.moveTo(x-w*.6,b+16+k*13);v.quadTo(x,b+34+k*13,x+w*.6,b+16+k*13);q=_tr('#5a3f58',5-k);q.setAlphaf(E['poch']);cv.drawPath(v,q)
+def oeil_toon(cv,x,y,s,E,o):
+    """oeil d'album : amande blanche cernee de noir, petite pupille, paupiere plate quand il se moque"""
+    w=88*(1+.07*max(0,o-1));h=84*max(1,o)
+    if o<.12:
+        p=skia.Path();p.moveTo(x-w*.86,y+6);p.quadTo(x,y+34,x+w*.86,y+6);cv.drawPath(p,_tr(K,12))
+        if E['cil']:[cv.drawLine(x+s*(w*.80-i*17),y+14+i*5,x+s*(w*1.02-i*15),y+32+i*5,_tr(K,8)) for i in(0,1)]
+        return
+    p=skia.Path();p.moveTo(x-w,y+5);p.cubicTo(x-w*.52,y-h*1.16,x+w*.52,y-h*1.16,x+w,y+5);p.cubicTo(x+w*.48,y+h*.92,x-w*.48,y+h*.92,x-w,y+5);p.close();co=0<o<.92;cv.save()
+    if co:                                                                                          # paupiere : une coupe nette, penchee par l'humeur
+        yl=y-h*.80+(1-o)*h*1.38;d=E['sa']*8*s*-1;c=skia.Path();c.moveTo(x-w-30,yl-d);c.lineTo(x+w+30,yl+d);c.lineTo(x+w+30,y+200);c.lineTo(x-w-30,y+200);c.close();cv.save();cv.clipPath(c,True)
+    cv.drawPath(p,_pl(E['blanc']));cv.save();cv.clipPath(p,True);r=27*E['pup'];px=x+E['rx']*38;py=y-3+E['ry']*24+(10 if co else 0)*(1-o)
+    if E['iris']:cv.drawCircle(px,py,r*1.62,_pl(K));cv.drawCircle(px,py,r*1.36,_pl(E['iris']))
+    cv.drawCircle(px,py,r,_pl('#0d0709'));cv.drawCircle(px-r*.34,py-r*.40,max(3.2,r*.30),_pl('#ffffff'))
+    cv.restore();cv.drawPath(p,_tr(K,9))
+    if co:cv.restore();cv.save();cv.clipPath(p,True);q=_tr(K,15);cv.drawLine(x-w-30,yl-d,x+w+30,yl+d,q)
+    cv.restore()
+    if not co:u=skia.Path();u.moveTo(x-w,y+5);u.cubicTo(x-w*.52,y-h*1.16,x+w*.52,y-h*1.16,x+w,y+5);cv.drawPath(u,_tr(K,14))
+    if E['cil']:
+        for i in(0,1):a=w*(.98-.24*i);yy=y+2-i*h*.36;cv.drawLine(x+s*a,yy,x+s*(a+24),yy-20,_tr(K,10))
 def bouche(cv,E,x=320,y=462):
     m=E['bouche'];o=E['bo'];t=_tr(K,11);L=E['levre']
     def ch(*d):
@@ -89,12 +111,14 @@ def dessine(**k):
         for x in(150,490):cv.drawOval(skia.Rect.MakeXYWH(x-46,y+84,92,50),q)
     if E['taches']:
         for x,yy in((168,392),(196,404),(150,412),(214,388),(438,392),(466,404),(490,392),(420,406)):cv.drawCircle(x,yy+y-300,5.4,_pl('#b5622e',.65))
-    for s,x,o,so,sa in((-1,232,E['ouv'],E['so'],E['sa']),(1,408,E['ouv'] if E['ouvd'] is None else E['ouvd'],E['so'] if E['sod'] is None else E['sod'],E['sa'] if E['sad'] is None else E['sad'])):
-        oeil(cv,x,y,s,E,o);by=y-92-so*44-12*max(0,o-1);dy=sa*26   # sa>0 : colere, <0 : inquiet
-        p=skia.Path();p.moveTo(x+s*62,by-dy+8);p.quadTo(x+s*10,by-16-dy*.2,x-s*50,by+dy+4);sourcil_fin(cv,x,s,by,dy,E) if E['fin'] else cv.drawPath(p,_tr(E['sourc'],20 if not E['cil'] else 11))
+    for s,x,o,so,sa in((-1,232-26*E['toon'],E['ouv'],E['so'],E['sa']),(1,408+26*E['toon'],E['ouv'] if E['ouvd'] is None else E['ouvd'],E['so'] if E['sod'] is None else E['sod'],E['sa'] if E['sad'] is None else E['sad'])):
+        (oeil_toon if E['toon'] else oeil)(cv,x,y,s,E,o);by=y-92-so*44-12*max(0,o-1);dy=sa*26   # sa>0 : colere, <0 : inquiet
+        p=skia.Path();p.moveTo(x+s*62,by-dy+8);p.quadTo(x+s*10,by-16-dy*.2,x-s*50,by+dy+4);sourcil_toon(cv,x,s,by,dy,E) if E['toon'] else sourcil_fin(cv,x,s,by,dy,E) if E['fin'] else cv.drawPath(p,_tr(E['sourc'],20 if not E['cil'] else 11))
     if E['ride']:
         for s in(-1,1):p=skia.Path();p.moveTo(320+s*96,y+110);p.quadTo(320+s*128,y+140,320+s*122,y+180);q=_tr(K,4);q.setAlphaf(E['ride']);cv.drawPath(p,q)
+    if E['toon']:cv.save();cv.translate(320,470);cv.scale(.86,.86);cv.translate(-320,-462)
     bouche(cv,E,y=462+(y-300)*.6)
+    if E['toon']:cv.restore()
     if E['sueur']:
         u=E['sueur']
         for x,a,b in((112,0,1.),(534,.35,.8)):

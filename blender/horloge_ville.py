@@ -163,8 +163,9 @@ def nues(n=130):
 def monde_decor():
     R=random.Random(5);W_={}
     # ---- facades
-    AV=['#c8483a','#2f7f78','#d9a13a','#7a4a78'];F=[];T_=[('Pain chaud','pain'),('Montres',None),('Livres',None),('Fleurs',None),('Potions',None),('Lampes',None)];CO=['#e6b06a','#c9796a','#8fae9a','#d8c79a','#7f98b0','#c78f5a','#b56a5c','#a8b27c']
+    AV=['#c8483a','#2f7f78','#d9a13a','#7a4a78'];F=[];T_=[('Pain chaud','pain'),('Montres',None),('Livres',None),('Fleurs',None),('Potions',None),('Lampes',None)];CO=['#f2a83a','#c8362c','#1fa58c','#f5dfae','#2f7fc0','#e8702a','#d84a6a','#7a4ab0']
     for g in range(8):b=Bati();t=T_[g%6];facade(b,(0,0,0),0,5.6,2+g%2,CO[g],'enduit' if g%3 else 'brique',t[0] if g<6 else None,['#2f6f68','#7a2f2a','#24446a','#4a5a2a'][g%4],['#1f4f4a','#5a1f1c','#1a3050','#343f1c'][g%4],AV[g%4],['#3f7f86','#8a4a3a','#4a6a4a'][g%3],['#a8452f','#4a5f78','#8a4a5a','#3f6f68'][g%4],g=g+1,nuit=1,etal=t[1],taux=.7);F.append(range_(b,'fac%d'%g))
+    W_['F']=F
     with groupe('place'):
         b=Bati();paves(b,-18.5,18.5,-18.5,19,.42,mat('#9c948a',.62,'grain',1.3,.35,.3,coat=.15),.07,3);b.box(60,120,.1,mat('#5f5850',.9,'enduit'),(0,30,-.06),v=0);b.fin('paves')
         K=0
@@ -259,8 +260,8 @@ def monde_decor():
         b.fin('anneau')
         b=Bati()                                                                                   # petit cadran des secondes, a la place du VI
         with b.pousse(tuple(L_(0,-.35,3.75))):
-            b.met(lathe([(0,0),(3.2,0),(3.45,.06),(3.45,.30),(3.2,.36),(3.05,.22),(0,.20)],72),La,(0,0,0),(PI/2,0,0),v=0);b.met(cyl(3.04,3.04,.03,64,.004),motif(vieil_email,e=.3,r=.28,b=.2,coat=.6),(0,-.20,0),(PI/2,0,0),v=0)
-            for i in range(60):a=i*PI/30;g=i%5==0;b.met(boite(.07 if g else .025,.03,.36 if g else .2,.005,1),N_,(2.78*math.sin(a),-.24,2.78*math.cos(a)),(0,a,0),v=0)
+            b.met(lathe([(0,0),(3.2,0),(3.45,.06),(3.45,.30),(3.2,.36),(3.05,.22),(0,.20)],72),La,(0,0,0),(PI/2,0,0),v=0);b.met(cyl(3.04,3.04,.03,64,.004),mat('#123a9c',.22,'grain',.5,.25,.12,coat=.8),(0,-.20,0),(PI/2,0,0),v=0)
+            for i in range(60):a=i*PI/30;g=i%5==0;b.met(boite(.07 if g else .025,.03,.36 if g else .2,.005,1),La,(2.78*math.sin(a),-.24,2.78*math.cos(a)),(0,a,0),v=0)
             b.met(cyl(.20,.20,.4,24,.03),LA(),(0,-.15,0),(PI/2,0,0),v=0)
         b.fin('petit_cadran');GE=[]
         for nom,L,w in(('hG',12.5,1.25),('mG',21.5,.85)):
@@ -282,7 +283,7 @@ def monde_decor():
         from decor import dalles
         b=Bati();b.box(62,9.6,.6,ST,(0,YF-4.5,ZL-.36),v=0);R2=random.Random(2)
         for i in range(31):
-            for j in range(5):b.met(boite(1.94,1.84,.16,.035,2),mat('#b7a287',.62,'grain',1.1,.4,.3,coat=.12),(-30+i*2,YF-8.2+j*1.9,ZL-.075+R2.uniform(-.01,.01)),(0,0,R2.uniform(-.006,.006)),v=.14)
+            for j in range(5):b.met(boite(1.94,1.84,.16,.035,2),mat('#f0dcae' if (i+j)%2 else '#177f86',.42,'grain',1.1,.25,.2,coat=.3),(-30+i*2,YF-8.2+j*1.9,ZL-.075+R2.uniform(-.01,.01)),(0,0,R2.uniform(-.006,.006)),v=.14)
         # caisses a outils, pieces d'horlogerie
         for G_,x,y,z,r in((engrenage(1.5,.3,22,.66,5),-13.2,-.75,1.48,(PI/2-.2,0,.3)),(engrenage(1.0,.26,16,.6,5),-10.9,-.6,1.0,(PI/2-.25,0,.1)),(engrenage(1.2,.28,20,.66,5),10.4,-.8,1.2,(PI/2-.22,0,.5)),(engrenage(.8,.24,14,.6,4),12.4,-2.0,.13,(0,0,0))):[b.met(g,LA(),tuple(L_(x,y,z)),r,v=0) for g in G_]
         for x,y,s in((-15.4,-1.1,1.1),(-16.4,-2.0,.8),(9.0,-1.0,.0)):
