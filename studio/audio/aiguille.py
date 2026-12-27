@@ -36,10 +36,10 @@ for p,a,b,t,_ in VOIX:
     if p not in PRI:PRI[p]=lit(f'{PR}/{p}.wav')
     x=fond(PRI[p][int(max(0,a-.02)*SR):int((b+.10)*SR)],.012,.06);act=np.abs(x[:,0])>.02;x=x/np.sqrt((x[act,0]**2).mean())*db(-19.5);x=filt(x,75);g=0;rv=.02
     if p==T_:                                                                            # mecanique : grave, metal, denture
-        y=ton(x,-3.2);q=np.arange(len(y))/SR;y=y*.75+y*np.sin(2*np.pi*62*q)[:,None]*.26;c=np.copy(y)
+        y=ton(x,-2.4);q=np.arange(len(y))/SR;y=y*.75+y*np.sin(2*np.pi*62*q)[:,None]*.26;c=np.copy(y)
         for d_,k in((.0041,.30),(.0083,.16)):s=int(d_*SR);c[s:]+=k*c[:-s]
         x=np.tanh(filt(c,95,6800)*2.4)/2.4*1.05+.45*filt(x,1500);rv=.10;g=3
-    elif p==G_:y=ton(x,-4.5);s=ton(x,-12);x=np.tanh((.95*y+.75*filt(s,None,700)+.18*x)*2)/1.7;g=4.5;rv=.45
+    elif p==G_:y=ton(x,-4.5);s=ton(x,-12);x=np.tanh((1.0*y+.50*filt(s,None,500)+.30*filt(x,900))*1.6)/1.5;g=5.;rv=.22
     elif t>30.2 and t<33.5:rv=.10;g=2.5
     else:x=x+.18*filt(x,3200)
     pose(x.astype(np.float32),t,g,0,rv,'voix')
@@ -75,7 +75,7 @@ fx('impact_cinema',P('trotteuse')-.32,-4,d=1.);fx('chaine',P('trotteuse',.05),-8
 fx('pulsation_grave',P('retard'),-9);fx('engrenage',P('retard',.3),-14,.7);fx('fouet_transition',P('normal'),-15);fx('froissement_tissu',P('normal',.72),-12);fx('tintement',P('normal',.95),-14)
 avant('whoosh_baton',P('attaque',.34),-6);fx('metal_choc_lourd',P('attaque',.34),-3);fx('pierre_eboulement',P('attaque',.34),-9,d=1.);fx('sub_drop',P('attaque',.34),-8);fx('whoosh_rapide',P('attaque',.40),-9)
 fx('whoosh_grave',P('vole'),-6,1.3);fx('foule_cri',P('vole'),-30,d=.4) if 0 else None;fx('impact_cinema',P('vole',.52),-3);fx('metal_choc_lourd',P('vole',.52),-6,.9);fx('verre_brise',P('vole',.55),-14);[fx('piece_qui_tombe',P('vole',.75+.13*i),-19,.9+.2*i,(-1)**i*.5) for i in range(3)]
-fx('braam',P('rien'),-9,.9);boucle('engrenage',P('rien'),P('ouais'),-16,.7);fx('metal_clang',P('rien',2.2),-13,.7)
+fx('braam',P('rien')-.05,-14,1.1,d=.5);boucle('engrenage',P('rien'),P('ouais'),-22,.7);fx('metal_clang',P('rien',2.2),-13,.7)
 fx('froissement_tissu',P('ouais',.1),-12);fx('ping_cristal',P('ouais',.72),-14,1.3)
 fx('grincement_corde',P('arrache',.02),-10,1.2,d=.42);fx('raclement',P('arrache',.1),-10,1.3,d=.34);fx('metal_clang',P('arrache',.40),-2,1.15,rev=.35);fx('trait_brulant',P('arrache',.42),-9);fx('sub_drop',P('arrache',.40),-8)
 fx('whoosh_baton',P('epee',.06),-5,.85);fx('ping_cristal',P('epee',.32),-6,1.1,rev=.4);fx('metal_clang',P('epee',.32),-15,1.8);avant('riser_2s',P('charge',-.12),-12,d=1.2)
@@ -96,7 +96,7 @@ fx('pas_pierre',P('ou',.05),-15,d=.3);avant('riser_4s',P('quelle'),-17,d=2.6);fx
 fx('whoosh_court',P('quelle',.02),-9);fx('ping_cristal',P('quelle',.10),-17,1.5);fx('goutte',P('quelle',.72),-15)
 # --- l'oeil
 fx('pierre_eboulement',P('oeil',.05),-5,.7);fx('impact_cinema',P('oeil',.02),-5,.8);fx('porte_grince_longue',P('oeil',.75),-6,.5,rev=.4);fx('bourdon_sombre',P('oeil',.3),-7,.8);fx('braam',P('oeil',1.25),-5,.8);fx('sub_drop',P('oeil',1.3),-3);fx('verre_brise',P('oeil',.85),-13,.8);fx('rugissement',P('oeil',1.7),-7,.5,rev=.5);fx('engrenage',P('oeil',2.2),-10,.5);avant('riser_2s',P('midi',.30),-11)
-fx('metal_choc_lourd',P('midi',.30),-5,.7);dong(P('midi',.34),-9,58,4.5);fx('pulsation_grave',P('midi',1.2),-8,.8);fx('sub_drop',P('midi',1.45),-5)
+fx('metal_choc_lourd',P('midi',.30),-5,.7);dong(P('midi',.34),-14,58,2.6);fx('sub_drop',P('midi',1.45),-13)
 fx('fouet_transition',P('oups'),-13);fx('goutte',P('oups',.62),-15,1.2)
 z=P('noir');dong(z,1,52,5);fx('impact_cinema',z,-3,.85);tic(z+.45,-4,0);tic(z+.95,-4,1)
 # --- musique
@@ -109,7 +109,7 @@ if MA!='-':
     mus(A,0,.76,25.0,.005,.03);mus(A,1.0,5.3,10.,.5,.25,480,-1);mus(A,5.3,34.42,0,.01,.05)                               # la montee de A tombe sur le premier pigeon
     mus(B,35.6,61.62,1.8,1.2,.03);mus(B,62.83,66.2,29.03,.005,1.6);mus(A,65.6,78.85,.2,1.6,.10,900,-1)                      # le drop de B tombe sur la charge (54.70)
     mus(B,79.7,86.78,42.3,.01,.02)
-    G=g1([(0,2),(5.3,-1),(18,0),(20.7,1),(20.9,-3),(28,-1),(30,2),(34.4,2),(35.6,-4),(38.8,-2),(46.1,-2),(46.3,1),(48.3,1),(48.5,-3),(53,-2),(54.65,1),(54.7,4),(61.6,4),(62.8,4),(64,-3),(66,-6),(78.8,-5),(79.7,1),(83,3),(83.25,0),(85.6,1),(85.8,-9),(86.7,-4)])
+    G=g1([(0,2),(5.3,-1),(18,0),(20.7,1),(20.9,-3),(28,-1),(30,2),(34.4,2),(35.6,-4),(38.8,-2),(46.1,-2),(46.3,1),(48.3,1),(48.5,-3),(53,-2),(54.65,1),(54.7,4),(61.6,4),(62.8,4),(64,-3),(66,-6),(78.8,-5),(79.7,1),(83,3),(83.12,-5),(85.4,-4),(85.6,1),(85.8,-9),(86.7,-4)])
     k=np.interp(np.arange(len(v)),np.arange(n)*48,G-13.*duck);bus['mus']*=(10**(k/20))[:,None].astype(np.float32)
 # --- salle, coupures nettes, somme
 q=np.arange(int(1.9*SR))/SR;ri=np.stack([R.normal(size=len(q))*np.exp(-q/.42) for _ in range(2)],1);ri=filt(ri,180,5200);ri/=np.sqrt((ri**2).sum(0));rev=np.stack([fftconvolve(bus['rev'][:,c],ri[:,c])[:len(v)] for c in(0,1)],1)*.9

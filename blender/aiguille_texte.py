@@ -20,4 +20,4 @@ def soustitres():
     S=[]
     for p,a,b,t,s in VOIX:
         for i,(d,x) in enumerate(s):S.append((t+d,t+(s[i+1][0] if i+1<len(s) else b-a+.18),x))
-    return sorted(S)
+    S.sort();return [(a,min(b,S[i+1][0]) if i+1<len(S) else b,x) for i,(a,b,x) in enumerate(S)]                       # jamais deux textes a la fois
