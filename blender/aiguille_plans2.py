@@ -12,17 +12,17 @@ CO_M=dict(COMB,ciel=['#ff6aa0','#b03a98','#4a2a90','#18104a'],sol=((-.80,-.36,.3
 for n,L in dict(parade=CO_M,glisse=CO_V,saut=CO_R,coup=CO_R,rien=CO_V,attaque=CO_M,explose=CO_M,trotteuse=CO_V).items():PLANS_[n]['L']=L
 PLANS_['croissant']['L']=PLANS_['attend']['L']=GE2;PLANS_['tour']['L']=GE2
 N0=np.array([-300.,-300.,60.])
-def vole_dragon(h,s,k=1.5,g=.5,am=1.,lat=2.4,ry=0.):
+def vole_dragon(h,s,k=1.5,g=.5,am=1.,lat=2.4,ry=0.,nez=.22):
     """tete en h, le corps ondule derriere elle (vers +Y)"""
-    P=lambda d:(h[0]+am*lat*math.sin(d*.26+s*4.)*min(1,max(0,d)/7)+ry*d,h[1]+d*.93 if d>0 else h[1]+d,h[2]+min(1,max(0,d)/9)*(3.2+2.2*math.sin(d*.34+s*3.)));MAG.dr.pose(P,g,k);return P
+    P=lambda d:(h[0]+am*lat*math.sin(d*.26+s*4.)*min(1,max(0,d)/7)+ry*d,h[1]+d*.93 if d>0 else h[1]+d,h[2]+min(1,max(0,d)/9)*(3.2+2.2*math.sin(d*.34+s*3.)));MAG.dr.pose(P,g,k,nez=nez);return P
 def cavaliere(h,s,k=1.5):
     for o in MAG.vo:o.scale=(.34,)*3;o.location=(h[0],h[1]+.75*k,h[2]+.72*k+.10*math.sin(s*14));o.rotation_euler=(-.10+.10*math.sin(s*9),.12*math.sin(s*7),0)
 @plan_('dragon',CHA,FO,plus=('foule',))
 def _(u,s,t):
-    foule(s+4,99);h=np.array([mix(1.0,.05,u),mix(6.5,-8.7,u**.9),mix(4.4,1.9,ss(0,.9,u))]);vole_dragon(h,s,1.95,mix(.40,1.0,ss(.05,.7,u)));cavaliere(h,s,1.95);x=mix(-.75,-1.0,u);y=mix(-6.4,-9.4,u);G.pose((x,y,0),.10,t,tete=(0,.0,0));G.marche(s*17,.72,.5,course=1.);G.corps.rotation_euler[0]=.25;[G.main(i,(w*1.5,-.7+.5*math.sin(s*17+i*PI),2.9)) or G.tenir(i,'ouvert') for i,w in enumerate((-1,1))];G.mine(ouv=1.3,pup=.45,bouche='cri',bo=.8,so=.7,sa=-.7,sueur=(s*2)%1);cle_((x,y,0),(-1.0,-3.0,1.8),70,'#ffd0a0');eclaire(RIM,(4.5,h[1]-6,5),tuple(h),'#ffc890',700,2);cadre((mix(.55,.10,u),mix(-12.2,-12.4,u),mix(.75,1.35,u)),(mix(.1,.05,u),mix(2,-8,u),mix(3.4,1.75,u)),mix(66,72,u),mix(-.12,.10,u),f=9,t=t,net=mix(6,3,u),tremble=.8)
+    foule(s+4,99);h=np.array([mix(1.0,.05,u),mix(2.6,-8.5,u**1.05),mix(3.5,2.2,ss(0,.9,u))]);vole_dragon(h,s,1.95,mix(.30,.85,ss(.38,.78,u)),nez=mix(.42,-.34,ss(.42,.85,u)));cavaliere(h,s,1.95);x=mix(-.75,-1.0,u);y=mix(-6.4,-9.4,u);G.pose((x,y,0),.10,t,tete=(0,.0,0));G.marche(s*17,.72,.5,course=1.);G.corps.rotation_euler[0]=.25;[G.main(i,(w*1.5,-.7+.5*math.sin(s*17+i*PI),2.9)) or G.tenir(i,'ouvert') for i,w in enumerate((-1,1))];G.mine(ouv=1.3,pup=.45,bouche='cri',bo=.8,so=.7,sa=-.7,sueur=(s*2)%1);cle_((x,y,0),(-1.0,-3.0,1.8),70,'#ffd0a0');eclaire(RIM,(4.5,h[1]-6,5),tuple(h),'#ffc890',700,2);cadre((mix(.55,.10,u),mix(-12.2,-12.4,u),mix(.75,1.35,u)),(mix(.1,.05,u),mix(2,-8,u),mix(3.4,1.75,u)),mix(66,72,u),mix(-.12,.10,u),f=9,t=t,net=mix(6,3,u),tremble=.8)
 @plan_('voisine',CHA,FO+('ville',),plus=())
 def _(u,s,t):
-    h=np.array([0,mix(12,-2,u),9+.6*math.sin(s*6)]);vole_dragon(h,s+1,1.8,.25,lat=1.2);cavaliere(h,s+.3,1.8);v=np.array([h[0],h[1]+1.35,h[2]+1.35]);cle_(v,(-2.2,-3.0,2.0),260,'#ffe0b0',2);contre(v,(2.4,2.4,2.),300,'#ff6ab0');cadre(tuple(v+[mix(1.5,.9,u),mix(-3.4,-2.6,u),mix(.6,1.1,u)]),tuple(v+[0,.2,1.28]),44,mix(.16,-.04,u),f=4,t=t,tremble=.8)
+    h=np.array([0,mix(12,-2,u),9+.6*math.sin(s*6)]);vole_dragon(h,s+1,1.8,.25,lat=1.2);cavaliere(h,s+.3,1.8);v=np.array([h[0],h[1]+1.35,h[2]+1.35]);cle_(v,(-2.2,-3.0,2.0),260,'#ffe0b0',2);contre(v,(2.4,2.4,2.),300,'#ff6ab0');cadre(tuple(v+[mix(.75,-.15,u),mix(-4.1,-3.1,u),mix(2.0,1.55,u)]),tuple(v+[0,.2,1.05]),46,mix(.16,-.04,u),f=4,t=t,tremble=.8)
 def lune(p,r,rz=0):MAG.lu.location=tuple(p);MAG.lu.scale=(r,)*3;MAG.lu.rotation_euler=(.2,rz,.4)
 def facteur(p,s,rz=0):
     for o in MAG.fa:o.scale=(.36,)*3;o.location=(p[0],p[1],p[2]+.05*abs(math.sin(s*9)));o.rotation_euler=(.30,.05*math.sin(s*9),rz)
@@ -103,7 +103,7 @@ def _(u,s,t):
 @plan_('fige',GE2,FO+('mages',),plus=('foule',))
 def _(u,s,t):
     """toc toc : il range un colis dans la gueule du dragon"""
-    monde_magique(STOP+3);h=np.array([1.75,-4.7,1.6]);vole_dragon(h,1.2,1.25,.72);cavaliere(h,.3,1.25);p=(-.50,-8.0,0);a=ss(.0,.28,s);b=ss(.42,.58,s);G.pose(p,mix(1.75,.35,b),t,pen=.12*(1-b),tete=(.05,.0,.12*b));G.main(1,(mix(.9,1.2,b),mix(-1.7,-1.1,b),mix(1.6,2.35,b)+.12*math.sin(s*28)*b),(1,.3,-.6),(-2.4*b,0,0));G.tenir(1,'ouvert');G.main(0,(-1.3,-.3,.3));COL_.location=tuple(np.array([mix(.1,1.55,a),mix(-7.8,-6.6,a),mix(1.0,.92,a)]));COL_.scale=(.55,)*3;COL_.rotation_euler=(0,0,.4);G.mine(ouv=.62*cl(s,.2),bouche='coin' if s>.4 else 'plat',sod=.75,so=.1,rx=.7*(1-b));cle_((0,-7,0),(-1.6,-3.2,2.0),190,'#ffe8c8',2);contre(p,(-1.8,2.6,2.6),220,'#3ad8ff');k=ss(0,1,u);cadre((mix(1.5,-.3,k),mix(-11.9,-11.6,k),mix(.8,1.4,k)),(mix(.35,.15,k),-7.4,mix(1.55,1.62,k)),mix(58,54,k),mix(.14,-.05,k),f=5,t=t,net=4)
+    monde_magique(STOP+3);h=np.array([1.75,-4.7,1.8]);vole_dragon(h,1.2,1.25,.50,nez=-.05);cavaliere(h,.3,1.25);p=(-.50,-8.0,0);a=ss(.0,.28,s);b=ss(.42,.58,s);G.pose(p,mix(1.75,.35,b),t,pen=.12*(1-b),tete=(.05,.0,.12*b));G.main(1,(mix(.9,1.2,b),mix(-1.7,-1.1,b),mix(1.6,2.35,b)+.12*math.sin(s*28)*b),(1,.3,-.6),(-2.4*b,0,0));G.tenir(1,'ouvert');G.main(0,(-1.3,-.3,.3));COL_.location=tuple(np.array([mix(.1,1.55,a),mix(-7.8,-6.6,a),mix(1.0,.92,a)]));COL_.scale=(.55,)*3;COL_.rotation_euler=(0,0,.4);G.mine(ouv=.62*cl(s,.2),bouche='coin' if s>.4 else 'plat',sod=.75,so=.1,rx=.7*(1-b));cle_((0,-7,0),(-1.6,-3.2,2.0),190,'#ffe8c8',2);contre(p,(-1.8,2.6,2.6),220,'#3ad8ff');k=ss(0,1,u);cadre((mix(1.5,-.3,k),mix(-11.9,-11.6,k),mix(.8,1.4,k)),(mix(.35,.15,k),-7.4,mix(1.55,1.62,k)),mix(58,54,k),mix(.14,-.05,k),f=5,t=t,net=4)
 @plan_('almahaut',BEL,HT+('ville',),hs='J')
 def _(u,s,t):
     p=L_(-.6,-8.3,0);J.pose(tuple(p),.1,t,tete=(.05,0,.1*math.sin(s*9)));[J.main(i,(w*(1.3+.35*math.sin(s*17+i)),-.3,3.0),(w,.3,-.4)) or J.tenir(i,'ouvert') for i,w in enumerate((-1,1))];J.mine(ouv=1.1,bouche='ouvert',bo=.6,so=.4);jour(.9);cle_(p,(-2,-3,1.6),150);k=ss(0,1,u);cadre(tuple(L_(mix(-34,-3.2,k),mix(-52,-14.8,k),mix(-24,.6,k))),tuple(L_(mix(0,-.5,k),-6,mix(8,1.9,k))),mix(66,46,k),mix(-.35,.03,k),f=10,t=t,net=mix(60,6.6,k),tremble=.4)

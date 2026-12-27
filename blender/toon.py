@@ -108,25 +108,25 @@ class Dragon:
     """serpent de braise : tete, machoire et anneaux libres, poses sur un chemin P(d) (d : metres derriere la tete)"""
     N_=40;PAS=.62
     def __init__(s):
-        E=mat('#ff4a12',.34,'grain',1.3,.35,.30,coat=.5,emit=.30);E2=mat('#ffc62e',.30,'grain',1.2,.2,.12,coat=.5,emit=.75);No=mat('#5a0f1e',.4,coat=.4,emit=.05);Di=mat('#fff6e0',.25,coat=.6);Gu=mat('#ff3a2a',.35,coat=.6,emit=.55);Oe=mat('#fff8e0',.2,coat=1,emit=.9);Pu=mat('#120508',.2,coat=1);b=Bati();s.S=[]
+        E=mat('#ff4a12',.34,'grain',1.3,.35,.30,coat=.5,emit=.30);E2=mat('#ffc62e',.30,'grain',1.2,.2,.12,coat=.5,emit=.75);No=mat('#5a0f1e',.4,coat=.4,emit=.05);Di=mat('#fff6e0',.25,coat=.6);Gu=mat('#a01a30',.35,coat=.6,emit=.10);Oe=mat('#fff8e0',.2,coat=1,emit=.9);Pu=mat('#120508',.2,coat=1);b=Bati();s.S=[]
         b.met(sculpte([D3(sph(.62,22,(1,.80,1)),(0,0,0))],.06,2),E,v=0);b.met(boite(.84,.60,.20,.08,3),E2,(0,0,-.52),v=0);b.met(prisme([(-.30,.46),(.34,.46),(.44,1.22)],.10,.03),E2,(0,.05,0),(PI/2,0,PI/2),v=0)
         for q in(-1,1):b.met(D3(sph(.26,8,(.35,1.25,.9)),(0,0,0)),No,(q*.56,.1,.10),(0,0,q*.35),v=0)
         me=range_(b,'drs');s.S=[inst(me,LOIN3,0,1.) for _ in range(s.N_)]
         s.t=vide('drt');s.m=vide('drm',s.t,(0,.30,-.28));b=Bati()
-        b.met(sculpte([D3(sph(.95,24,(1,1.05,.80)),(0,.10,.22)),D3(boite(1.05,1.75,.55,.24,4),(0,-1.10,.10)),D3(sph(.42,18,(1.3,.9,.8)),(0,-1.85,.20)),*[D3(sph(.34,16,(1,1.2,.9)),(q*.50,-.42,.62)) for q in(-1,1)]],.05,3),E,v=0)
+        b.met(sculpte([D3(sph(.95,24,(1,1.05,.80)),(0,.10,.22)),D3(boite(1.05,1.75,.46,.20,4),(0,-1.10,.05)),D3(sph(.36,18,(1.3,.9,.72)),(0,-1.85,.12)),*[D3(sph(.20,14,(1,1.1,.8)),(q*.24,-2.02,.30)) for q in(-1,1)],*[D3(sph(.46,18,(1,1.1,1)),(q*.50,-.38,.78)) for q in(-1,1)]],.05,3),E,v=0)
         for q in(-1,1):
-            b.met(D3(sph(.27,20),(q*.58,-.62,.58)),Oe,v=0);b.met(D3(sph(.13,16,(.8,.6,1.5)),(q*.68,-.84,.60)),Pu,v=0);b.met(meche_((q*.34,-.98,.74),(q*.62,-.86,1.02),(q*1.02,-.30,1.02),.15),E2,v=0)
+            b.met(D3(sph(.40,24),(q*.53,-.60,.90)),Oe,v=0);b.met(D3(sph(.17,18,(.72,.5,1.45)),(q*.50,-.925,.92)),Pu,v=0);b.met(D3(sph(.055,10),(q*.50-.07,-1.02,1.05)),Di,v=0);b.met(meche_((q*.10,-1.04,1.02),(q*.55,-1.02,1.38),(q*1.10,-.42,1.42),.20),E2,v=0)
             b.met(tube(courbe((q*.45,.30,.72),(q*.62,.95,1.45),(q*1.15,1.75,1.70),n=10),np.linspace(.20,.03,21),12),E2,v=0);b.met(tube(courbe((q*.60,.55,.95),(q*1.0,.75,1.35),(q*1.30,.70,1.75),n=6),np.linspace(.11,.02,13),10),E2,v=0)
-            b.met(sph(.10,12,(1,.7,.7)),No,(q*.26,-2.20,.34),v=0);b.met(tube(courbe((q*.42,-2.0,.12),(q*1.35,-2.35,.35),(q*2.1,-1.4,.05),n=12),np.linspace(.07,.015,25),8),E2,v=0)
+            b.met(sph(.075,12,(1,.6,.7)),No,(q*.24,-2.20,.34),v=0);b.met(tube(courbe((q*.42,-2.0,.12),(q*1.35,-2.35,.35),(q*2.1,-1.4,.05),n=12),np.linspace(.07,.015,25),8),E2,v=0)
             for k in range(6):y=-2.05+k*.27;b.met(cyl(.01,.095,.36 if k else .52,10,.0),Di,(q*(.40+.02*k),y,-.46 if k else -.62),v=0)
             for k in range(5):b.met(meche_((q*.72,.15+.16*k,.40-.20*k),(q*1.25,.62+.10*k,.55-.24*k),(q*1.55,1.30,.62-.38*k),.17),No if k%2 else E2,v=0)
-        b.met(sph(.55,18,(.85,1.7,.25)),Gu,(0,-.72,-.22),v=0);b.fin('drtm',s.t);b=Bati();b.met(sculpte([D3(boite(.92,1.75,.34,.16,4),(0,-1.10,-.18)),D3(sph(.36,16,(1.2,.8,.6)),(0,-1.86,-.14))],.05,3),E,v=0);b.met(boite(.70,1.6,.16,.07,3),E2,(0,-1.05,-.36),v=0);b.met(sph(.42,16,(.75,1.9,.28)),mat('#ff5a7a',.3,coat=.6,emit=.4),(0,-1.0,.02),v=0)
+        Go=mat('#3a0614',.5,coat=.3,emit=.02);b.met(sph(.55,18,(.80,1.75,.22)),Go,(0,-.80,-.235),v=0);b.met(sph(.60,18,(.95,.7,.42)),Go,(0,.02,-.30),v=0);[b.met(tube([(-.36+.05*k,-1.75+.32*k,-.33),(0,-1.80+.32*k,-.38),(.36-.05*k,-1.75+.32*k,-.33)],.022,8),Gu,v=0) for k in range(4)];b.fin('drtm',s.t);b=Bati();b.met(sculpte([D3(boite(.92,1.75,.34,.16,4),(0,-1.10,-.18)),D3(sph(.36,16,(1.2,.8,.6)),(0,-1.86,-.14))],.05,3),E,v=0);b.met(boite(.70,1.6,.16,.07,3),E2,(0,-1.05,-.36),v=0);b.met(sph(.42,16,(.75,1.9,.28)),mat('#ff5a7a',.3,coat=.6,emit=.4),(0,-1.0,.02),v=0)
         for q in(-1,1):
             for k in range(5):y=-1.95+k*.30;b.met(cyl(.09,.01,.32 if k else .46,10,.0),Di,(q*.36,y,-.02),v=0)
         for k in range(5):b.met(meche_((-.24+.12*k,-1.95,-.30),(-.3+.15*k,-2.05,-.72),(-.34+.17*k,-1.75,-1.15),.09),No if k%2 else E2,v=0)
         b.fin('drmm',s.m);s.obj=[s.t,s.m,*s.S]
-    def pose(s,P,gueule=.4,k=1.,n=None,roul=0.):
-        n=n or s.N_;p=np.array(P(0),float);d=np.array(P(-.4),float)-p if np.linalg.norm(np.array(P(-.4),float)-p)>1e-4 else p-np.array(P(.6),float);d/=np.linalg.norm(d);s.t.location=tuple(p);q=Vector(tuple(-d)).to_track_quat('Y','Z').to_euler();s.t.rotation_euler=(q[0],q[1]+roul,q[2]);s.t.scale=(k,)*3;s.m.rotation_euler=(gueule,0,0)
+    def pose(s,P,gueule=.4,k=1.,n=None,roul=0.,nez=0.):
+        n=n or s.N_;p=np.array(P(0),float);d=np.array(P(-.4),float)-p if np.linalg.norm(np.array(P(-.4),float)-p)>1e-4 else p-np.array(P(.6),float);d/=np.linalg.norm(d);s.t.location=tuple(p);q=Vector(tuple(-d)).to_track_quat('Y','Z').to_euler();s.t.rotation_euler=(q[0],q[1]+roul,q[2]);s.t.scale=(k,)*3;s.m.location=(0,.30,-.28);s.m.scale=(1,)*3;s.m.rotation_euler=(gueule,0,0);nez and s.t.rotation_euler.rotate_axis('X',nez)
         for i,o in enumerate(s.S):
             if i>=n:o.location=LOIN3;continue
             a=(.75+i*s.PAS)*k;p=np.array(P(a),float);d=np.array(P(a-.2),float)-np.array(P(a+.2),float);d/=max(1e-6,np.linalg.norm(d));o.location=tuple(p);o.rotation_euler=Vector(tuple(-d)).to_track_quat('Y','Z').to_euler();z=k*(1.06*min(1,.80+.05*i)*(1-.78*max(0,(i-n*.40)/(n*.60))**1.2));o.scale=(z,z*1.05,z)
