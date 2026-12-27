@@ -166,19 +166,19 @@ python ../studio/audio/chut.py $STUDIO_TMP/chut.json $STUDIO_TMP/son.wav
 
 `styles.xlsx` : tous les styles, chacun avec un nom à donner pour le commander. Source : `catalogue/styles.py`, puis `cd catalogue && python tableur.py ../styles.xlsx`.
 
-## « Sans aiguilles » (88 s, 47 plans, avec voix)
+## « Sans aiguilles » (81,6 s, 65 plans, avec voix)
 
 Style MIDI : Félix, livreur sans magie, est le seul à bouger dans une ville où il est toujours 11 h 59.
 
 ```bash
 export STUDIO_TMP=/chemin/de/travail LARG=576 HAUT=1024 FILS=2 ECH=3 LEVRES=/chemin/levres.npy; cd blender
 python aiguille.py essai croissant:.5 oeil:.9         # essais -> $STUDIO_TMP/aie
-python aiguille.py rendu                              # 2 082 images, reprenable ; SENS=-1 pour un second processus qui part de la fin
+python aiguille.py rendu                              # 1 958 images, reprenable ; SENS=-1 pour un second processus qui part de la fin
 python montage_aiguille.py $STUDIO_TMP/ai maitre.mp4  # DEB= et FIN= pour monter par segments
 python ../studio/audio/aiguille.py <prises> <musique A> <musique B> son.wav     # '-' '-' : version sans musique
 ```
 
-`aiguille_texte.py` est la seule grille de temps : plans, répliques et sous-titres. Les prises de voix et les musiques ne sont pas dans le dépôt.
+Plans de l'ouverture et nouveaux plans : `aiguille_plans2.py` ; personnages, dragon et magie : `toon.py`. `aiguille_texte.py` est la seule grille de temps : plans, répliques et sous-titres. Les prises de voix et les musiques ne sont pas dans le dépôt.
 
 ## Bruitages et personnages v2
 

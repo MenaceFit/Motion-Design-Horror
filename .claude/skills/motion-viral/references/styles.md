@@ -385,6 +385,16 @@ Images de contrôle : `python planches.py <livreur|horlogere|duo> sortie.png 108
 - **Musique** : choisir le point du morceau qui doit tomber sur l'image, puis en déduire le départ. Baisse de 13 dB sous la voix, bruitages de 7 dB. Contrôle : transcrire le mix final ; toute réplique mal transcrite est à dégager.
 - Pièges : objet de décor au ras de la caméra (lanterne) ; objet tenu devant le visage ; héros à contre-jour dans l'image 1 ; paupière du géant trop fermée.
 
+#### Version 2 : ce que le retour « pas assez dynamique » a appris
+
+- **Ouverture** : 0,5 à 1 s par plan pendant 10 s, et chaque coupe change à la fois de lieu, d'échelle, de couleur et d'idée. Un même décor sous dix cadrages reste perçu comme lent.
+- **Image 1 = une menace avec un visage.** Un monstre vu de face doit montrer ses yeux : les sortir du crâne, vers l'avant, pencher le museau vers le bas, et vérifier la vignette à 300 px.
+- **Visage dessiné** (`toon=1` dans `visage.py`) : gros blanc cerné de noir, petite pupille, paupière plate, pas de nez. Costume en trois aplats francs.
+- **Coupe filée** (`FILE` dans le montage) : dernière image et deux premières images étirées dans le même sens, plus un éclair et une secousse. Réservé à une coupe sur deux environ.
+- **La musique commande** : le vide du morceau tombe sur l'arrêt du temps, son « drop » sur le plan suivant ; second « drop » sur la charge, troisième sur la révélation.
+- Accélérer un ancien plan sans le réécrire : table `RAL` (facteur, décalage).
+- Piège : une remise à zéro générale des objets déplace aussi les enfants (mâchoire, aiguilles) ; les repositionner à chaque pose.
+
 ### Son de la référence COLOSSE
 
 Relevé complet, bibliothèque nommée et règles de montage : `studio/sons.xlsx` (code : `studio/audio/pack/`). Toujours choisir les bruitages par leur nom dans ce tableur.
