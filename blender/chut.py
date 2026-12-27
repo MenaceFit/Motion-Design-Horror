@@ -208,8 +208,8 @@ def _(u,s,t):
 def _(u,s,t):
     """vu d'en dessous : il plonge vers nous, bras tendus"""
     z=mix(73.5,61.5,max(0,u)**1.35);y=mix(-28.5,-30.5,u);x=12.4;G.pose((0,0,0),0,t,tete=(.55,.1*math.sin(s*7),0));rx=mix(.6,1.95,ss(0,.4,u));G.root.rotation_euler=(rx,.18*math.sin(s*5),.25*math.sin(s*3));G.root.location=(x,y+1.1*math.sin(rx),z+.4)
-    for i,w in enumerate((-1,1)):G.main(i,(w*(1.95+.2*math.sin(s*15+i)),-.75,2.5),(w,.6,-.4));G.tenir(i,'ouvert');G.pied(i,(w*.6,.5*math.sin(s*13+i*PI),.25+.2*math.sin(s*13+i*PI)))
-    G.mine(ouv=1.3,pup=.5,bouche='cri',bo=.8,so=.6,sa=.4);bonnet(-.9+.25*math.sin(s*23),.3*math.sin(s*19),0);rev((x-.5+.5*math.sin(s*3),y-1.3,z-mix(3.6,2.7,u)),(s*7,s*5,s*4),1.15);c=np.array([x+1.4,y-2.6,z-mix(5.6,4.1,u)]);cadre(c,(x-.15,y-.3,z-.6),62,mix(-.3,.25,u),f=5,t=t,net=6,tremble=.7)
+    for i,w in enumerate((-1,1)):G.main(i,(w*(1.95+.2*math.sin(s*15+i)),-.75,2.5),(w,.6,-.4),(-1.2,0,0));G.tenir(i,'ouvert');G.pied(i,(w*.6,.5*math.sin(s*13+i*PI),.25+.2*math.sin(s*13+i*PI)))
+    G.mine(ouv=1.3,pup=.5,bouche='cri',bo=.8,so=.6,sa=.4);bonnet(-.45+.2*math.sin(s*23),.3*math.sin(s*19),0);rev((x-.5+.5*math.sin(s*3),y-1.3,z-mix(3.6,2.7,u)),(s*7,s*5,s*4),1.15);c=np.array([x+1.4,y-2.6,z-mix(5.6,4.1,u)]);cadre(c,(x-.15,y-.3,z-.6),62,mix(-.3,.25,u),f=5,t=t,net=6,tremble=.7)
 @plan_('attrape',1.6,MAT,[(.35,'Je l’ai…')],[(0,'attrape',1),(.5,'soupir',.8)])
 def _(u,s,t):
     a=.55*math.exp(-s*2.2);C.ouvre(-1.6*math.exp(-s*4)*abs(math.sin(s*9)));pendu(s*1.8,0,a,0);G.mine(ouv=1.3 if s<.3 else (0 if s<1.05 else .9),pup=.6,bouche='dents' if s<.3 else 'sourire',so=.3,sa=-.4,sueur=(s*.6)%1);h=np.array(G.root.location);k=ss(.0,1,u);cadre((h[0]+mix(.6,2.2,k),h[1]-mix(4.6,8.6,k),h[2]+mix(1.6,.6,k)),(h[0]+mix(.1,-.2,k),h[1],h[2]+mix(1.25,1.9,k)),mix(38,42,k),.02,f=5,t=t)
