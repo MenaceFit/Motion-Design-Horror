@@ -8,7 +8,7 @@ D,OUT=sys.argv[1:3];PL=plans();N=PL[-1]['f1'];W,H=1080,1920;DEBUTS=[p['f0'] for 
 ICI=os.path.dirname(os.path.abspath(__file__))
 def police(g,t):f=skia.Font(skia.Typeface.MakeFromFile(f'{ICI}/../studio/polices/poppins-{g}.ttf'),t);f.setEdging(skia.Font.Edging.kAntiAlias);f.setSubpixel(True);return f
 F,FG=police(600,70),police(700,150);BLANC=skia.ColorWHITE
-BAS=dict(dos=1540,dame=1500,oups=1560,midi=1500,ouais=1520,attend=1500,endormi=1140)
+BAS=dict(dos=1540,dame=1500,oups=1560,midi=1500,ouais=1520,attend=1150,endormi=1140)
 SUB=soustitres()
 # --- etalonnage : gamma, saturation, contraste, ombres (BVR), lumieres (BVR)
 JOUR=(.92,1.24,.30,(14,6,2),(-12,2,9));GEL=(.93,1.12,.30,(22,11,-4),(2,2,-2));HAUT=(.92,1.24,.30,(14,6,0),(-8,2,6));COMBAT=(1.0,1.24,.42,(40,12,-8),(-4,0,4));DOUX=(.98,1.16,.32,(26,8,-4),(-8,0,4));OEIL=(1.0,1.18,.38,(36,6,-6),(-6,-2,5));CHAUD=(1.02,1.08,.26,(20,6,0),(-2,0,0));NUIT=(.92,1.30,.34,(34,8,-4),(-14,0,8));VIDE=(.90,1.22,.40,(26,8,0),(-14,-2,8))
@@ -65,7 +65,7 @@ def image(f):
     if wi:                                                                                                            # coupe filee : l'image part dans un sens, la suivante arrive du meme
         kf=(1,.42)[i] if i<2 else .75;sg=(1 if i<2 else -1)*230*kf;a=cv2.warpAffine(a,np.float32([[1,0,wi[0]*sg],[0,1,wi[1]*sg]]),(W,H),borderMode=cv2.BORDER_REFLECT);b_=max(3,int(330*kf));a=cv2.blur(a,(b_,1) if wi[0] else(1,b_))
     a+=.50*(a-cv2.GaussianBlur(a,(0,0),1.6))+.16*(a-cv2.resize(cv2.GaussianBlur(cv2.resize(a,(W//6,H//6),interpolation=cv2.INTER_AREA),(0,0),7),(W,H)))
-    if n=='mange':a*=.80
+    if n=='mange':a*=.90
     if e in BB:a=a*np.float32(BB[e])
     L=LUT[e];q=(np.clip(a,0,255)*(1023/255)).astype(np.int32);a=np.dstack([L[q[...,k],k] for k in range(3)]);m=(a@np.float32([.10,.60,.30]))[...,None];sat=e[1]
     if n=='stop' and i>=STOP:w=min(1,(i-STOP)/3);sat*=1-.08*w;a=a*(1-.08*w)+np.float32([24,12,-4])*w

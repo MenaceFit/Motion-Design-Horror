@@ -38,8 +38,8 @@ for p,a,b,t,_ in VOIX:
     if p==T_:                                                                            # mecanique : grave, metal, denture
         y=ton(x,-2.4);q=np.arange(len(y))/SR;y=y*.75+y*np.sin(2*np.pi*62*q)[:,None]*.26;c=np.copy(y)
         for d_,k in((.0041,.30),(.0083,.16)):s=int(d_*SR);c[s:]+=k*c[:-s]
-        x=np.tanh(filt(c,95,6800)*2.4)/2.4*1.05+.45*filt(x,1500);rv=.10;g=3
-    elif p==G_:y=ton(x,-4.5);s=ton(x,-12);x=np.tanh((1.0*y+.50*filt(s,None,500)+.30*filt(x,900))*1.6)/1.5;g=5.;rv=.22
+        x=np.tanh(filt(c,95,6800)*2.4)/2.4*1.05+.45*filt(x,1500);rv=.10;g=4.5
+    elif p==G_:y=ton(x,-4.5);s=ton(x,-12);x=np.tanh((1.0*y+.50*filt(s,None,500)+.30*filt(x,900))*1.6)/1.5;g=7.5;rv=.16
     elif t>29.9 and t<32.9:rv=.10;g=2.5
     else:x=x+.18*filt(x,3200)
     pose(x.astype(np.float32),t,g,0,rv,'voix')
@@ -82,7 +82,7 @@ fx('impact_cinema',P('trotteuse',-.02),-3,d=1.);fx('chaine',P('trotteuse',.05),-
 fx('pulsation_grave',P('retard'),-9);fx('engrenage',P('retard',.3),-14,.7);fx('fouet_transition',P('normal'),-15);fx('froissement_tissu',P('normal',.72),-12);fx('tintement',P('normal',.95),-14)
 avant('whoosh_baton',P('attaque',.34),-6);fx('metal_choc_lourd',P('attaque',.34),-3);fx('pierre_eboulement',P('attaque',.34),-9,d=1.);fx('sub_drop',P('attaque',.34),-8);fx('whoosh_rapide',P('attaque',.40),-9)
 fx('whoosh_grave',P('vole'),-6,1.3);fx('impact_cinema',P('vole',.52),-3);fx('metal_choc_lourd',P('vole',.52),-6,.9);fx('verre_brise',P('vole',.55),-14);[fx('piece_qui_tombe',P('vole',.75+.13*i),-19,.9+.2*i,(-1)**i*.5) for i in range(3)]
-fx('braam',P('rien')-.05,-14,1.1,d=.5);boucle('engrenage',P('rien'),P('ouais'),-22,.7);fx('metal_clang',P('rien',1.15),-11,.7);[fx('whoosh_court',P('peur',.29*i),-14,1.4+.1*i,(-1)**i*.4) for i in range(3)];fx('goutte',P('peur',.35),-13);tic(P('peur',.87),-7,0)
+fx('braam',P('vole',.45),-14,1.1,d=.35);boucle('engrenage',P('rien'),P('ouais'),-22,.7);fx('metal_clang',P('rien',1.15),-11,.7);[fx('whoosh_court',P('peur',.29*i),-14,1.4+.1*i,(-1)**i*.4) for i in range(3)];fx('goutte',P('peur',.35),-13);tic(P('peur',.87),-7,0)
 fx('froissement_tissu',P('ouais',.1),-12);fx('ping_cristal',P('ouais',.72),-14,1.3)
 fx('grincement_corde',P('arrache',.02),-10,1.2,d=.42);fx('raclement',P('arrache',.1),-10,1.3,d=.34);fx('metal_clang',P('arrache',.40),-2,1.15,rev=.35);fx('trait_brulant',P('arrache',.42),-9);fx('sub_drop',P('arrache',.40),-8)
 fx('whoosh_baton',P('epee',.06),-5,.85);fx('ping_cristal',P('epee',.32),-6,1.1,rev=.4);fx('metal_clang',P('epee',.32),-15,1.8);avant('riser_2s',P('charge',-.12),-12,d=1.2)
@@ -116,13 +116,13 @@ if MA!='-':
     mus(B,0,15.87,27.17,.003,.01);mus(B,15.87,18.13,43.04,.01,.02,700,-3);mus(B,18.13,32.96,45.30,.002,.10)             # 15.87 : la musique s'arrete avec le temps ; 18.13 : son drop
     mus(B,33.0,58.0,2.15,.4,.02);mus(B,59.05,62.4,28.2,.005,1.5);mus(A,61.4,74.1,.2,1.3,.10,1400,0)                      # second drop : la charge (51.77)
     mus(B,74.15,80.2,44.63,.01,.02)                                                                                         # dernier drop : l'oeil s'ouvre
-    G=g1([(0,5),(15.85,5),(15.9,-2),(18.1,0),(18.13,5),(19.9,4.5),(20.3,1.5),(24,2),(27.8,3.5),(28.7,6),(32.9,6),(33.0,0),(42,1),(43.9,2),(51.6,3),(51.77,6.5),(57.9,6.5),(59,6),(60.5,1),(62,-1),(74,0),(74.15,4),(76.6,6),(76.85,-2),(78.95,-2),(79.1,4),(79.3,0),(80.1,2)])
+    G=g1([(0,5),(15.85,5),(15.9,-2),(18.1,0),(18.13,5),(19.9,4.5),(20.3,1.5),(24,2),(27.8,3.5),(28.7,6),(32.9,6),(33.0,0),(42,1),(43.9,2),(51.6,3),(51.77,6.5),(57.9,6.5),(59,6),(60.5,1),(62,-1),(74,0),(74.15,4),(76.6,6),(76.85,-5),(78.95,-5),(79.1,4),(79.3,0),(80.1,2)])
     k=np.interp(np.arange(len(v)),np.arange(n)*48,G-12.5*duck);bus['mus']*=(10**(k/20))[:,None].astype(np.float32)
 # --- salle, coupures nettes, somme
 q=np.arange(int(1.9*SR))/SR;ri=np.stack([R.normal(size=len(q))*np.exp(-q/.42) for _ in range(2)],1);ri=filt(ri,180,5200);ri/=np.sqrt((ri**2).sum(0));rev=np.stack([fftconvolve(bus['rev'][:,c],ri[:,c])[:len(v)] for c in(0,1)],1)*.9
 k=np.interp(np.arange(len(v)),np.arange(n)*48,-7.5*duck);y=bus['sfx']*(10**((k-4)/20))[:,None]+rev*db(-5);tt=np.arange(len(v))/SR
 for a,b in((P('explose',-.03),P('explose',.05)),(P('charge')-.13,P('charge')-.005)):y*=(1-.94*((tt>a)&(tt<b)))[:,None]                      # le vide juste avant le choc
-y=y+v*db(4.5)+bus['mus'];y=y[:N].astype(np.float64);y=fond(y,.002,.18);niv=np.sqrt((y**2).mean());y=np.tanh(y*1.15)/1.15
+y=y+v*db(4.5)+bus['mus'];y=y[:N].astype(np.float64);y*=(10**(np.interp(np.arange(N)/SR,(0,15.8,15.9,18.1,18.13,32.8,33.2,43.8,44,51.6,51.77,59.4,60.5,74.1,74.2,76.6,76.9),(4,4,2,2,3.5,3,1.5,1.5,1,1,-2,-2,1.5,1.5,-1,-1,1))/20))[:,None];y=fond(y,.002,.18);niv=np.sqrt((y**2).mean());y=np.tanh(y*1.15)/1.15
 sf.write(OUT,y/max(1,np.abs(y).max()/.98),SR,subtype='PCM_24')
 r=lambda x,a,b:20*np.log10(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())+1e-9)
 if MA!='-':
