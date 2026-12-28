@@ -65,9 +65,10 @@ def image(f):
     if wi:                                                                                                            # coupe filee : l'image part dans un sens, la suivante arrive du meme
         kf=(1,.42)[i] if i<2 else .75;sg=(1 if i<2 else -1)*230*kf;a=cv2.warpAffine(a,np.float32([[1,0,wi[0]*sg],[0,1,wi[1]*sg]]),(W,H),borderMode=cv2.BORDER_REFLECT);b_=max(3,int(330*kf));a=cv2.blur(a,(b_,1) if wi[0] else(1,b_))
     a+=.50*(a-cv2.GaussianBlur(a,(0,0),1.6))+.16*(a-cv2.resize(cv2.GaussianBlur(cv2.resize(a,(W//6,H//6),interpolation=cv2.INTER_AREA),(0,0),7),(W,H)))
+    if n=='mange':a*=.80
     if e in BB:a=a*np.float32(BB[e])
     L=LUT[e];q=(np.clip(a,0,255)*(1023/255)).astype(np.int32);a=np.dstack([L[q[...,k],k] for k in range(3)]);m=(a@np.float32([.10,.60,.30]))[...,None];sat=e[1]
-    if n=='stop' and i>=STOP:w=min(1,(i-STOP)/3);sat*=1-.25*w;a=a*(1-.08*w)+np.float32([24,12,-4])*w
+    if n=='stop' and i>=STOP:w=min(1,(i-STOP)/3);sat*=1-.08*w;a=a*(1-.08*w)+np.float32([24,12,-4])*w
     a=m+(a-m)*sat;s6=cv2.resize(np.clip(a,0,255),(W//6,H//6),interpolation=cv2.INTER_AREA);h=np.clip(s6-(176 if som else 190),0,None)*1.5;h=cv2.GaussianBlur(h,(0,0),7)+.8*cv2.GaussianBlur(h,(0,0),26);a+=.42*cv2.resize(h,(W,H))*(1-np.clip(a,0,255)/300)
     gel=n in('quoi','fige','croissant','attend','monte') or(n=='stop' and i>=STOP);tp=t*(.04 if gel else 1);d=np.zeros((H//3,W//3),np.float32);v=2.6 if som else 1.
     for q0,q1,q2,q3,q4 in PO:
